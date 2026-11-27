@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autumn Lane Guesthouse: Self-catering farm cottages with a wood-fired hot tub (concept demo)</title>
+<meta name="description" content="Five self-catering units on Minie Farm, a working wine farm in Paarl, with a pool, a private wood-fired hot tub and power that stays on during load-sheddin">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{primary:'#6B2A2A',secondary:'#C98A3B',accent:'#5E6B33',text:'#2A1E1A',bg:'#F3F4EC'}},fontFamily:{head:['Playfair Display','serif'],body:['Lato','sans-serif']}}}}</script>
+<style>:root{--primary:#6B2A2A;--secondary:#C98A3B;--accent:#5E6B33;--text:#2A1E1A;--bg:#F3F4EC}
+html{scroll-behavior:smooth;scroll-padding-top:80px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{font-family:'Lato',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+.font-head{font-family:'Playfair Display',Georgia,serif;font-weight:600}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;font-weight:700;border-radius:4px;transition:background .2s}
+.btn-accent{background:var(--accent);color:#fff} .btn-accent:hover{filter:brightness(.92)}
+.btn-outline{border:1.5px solid var(--primary);color:var(--primary)} .btn-outline:hover{background:rgba(0,0,0,.05)}
+.navlink{padding:.5rem 0;font-weight:600} .navlink:hover{color:var(--accent)}
+.placeholder{border:1.5px dashed var(--accent);padding:.75rem 1rem;border-radius:6px;font-size:.95rem;background:rgba(255,255,255,.5)}
+.placeholder-inline{color:var(--accent);font-style:italic}
+.faq{border-bottom:1px solid rgba(0,0,0,.15);padding:1.1rem 0} .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none} .faq summary::after{content:'+';font-size:1.6rem;line-height:1;color:var(--accent)} .faq[open] summary::after{content:'–'}
+.ticks li{padding-left:1.6rem;position:relative} .ticks li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700}
+.formcard{background:#fff} .field{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font-weight:400;border:1.5px solid #B9C2BC;border-radius:6px;padding:.7rem .8rem;background:#fff;color:var(--text)}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:600} .check input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.footer a{text-decoration:underline} .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.arch{border-radius:999px 999px 6px 6px} .btn-primary{background:var(--primary);color:#fff} .btn-primary:hover{background:#561f1f}
+.section-alt{background:#E9EADC} .section-dark{background:var(--primary);color:#F3F4EC} .section-dark .ticks li::before{color:var(--secondary)}
+.section-cta{background:#E9EADC} .unit{background:var(--bg);border-radius:6px;overflow:hidden;transition:opacity .25s}
+.unit[data-dim="true"]{opacity:.28} .tag{margin-left:6px;font-size:.8rem;font-weight:700;color:var(--bg);background:var(--accent);padding:2px 8px;border-radius:999px}
+.chip{border:1.5px solid var(--primary);color:var(--primary);padding:8px 16px;border-radius:999px;font-weight:700} .chip[aria-pressed="true"]{background:var(--primary);color:#fff}
+.quote{background:rgba(243,244,236,.1);border:1px solid rgba(243,244,236,.35);border-radius:6px} .footer{background:var(--text);color:#E9EADC} .formcard{border-radius:6px}</style>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+<header class="bg-[var(--bg)] sticky top-0 inset-x-0 z-30 text-[var(--primary)]">
+  <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between" aria-label="Main">
+    <a href="#" class="font-head text-2xl">Autumn Lane Guesthouse</a>
+    <ul class="hidden md:flex gap-8 items-center"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Hot Tub &amp; Pool</a></li><li><a href="#explore" class="navlink">The Farm</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent !py-2">Find your cottage</a></li></ul>
+    <button id="menu-btn" class="md:hidden p-2" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="menu" class="hidden md:hidden bg-[var(--bg)] text-[var(--text)] px-6 pb-6 shadow-lg">
+    <ul class="flex flex-col gap-3"><li><a href="#stay" class="navlink">Cottages</a></li><li><a href="#features" class="navlink">Hot Tub &amp; Pool</a></li><li><a href="#explore" class="navlink">The Farm</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent mt-2">Find your cottage</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="pt-10 md:pt-14 pb-20" aria-labelledby="hero-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-7">
+      <p class="text-lg text-[var(--accent)] mb-5">On Minie Farm, a working wine farm in Paarl</p>
+      <h1 id="hero-h" class="font-head text-5xl md:text-[5.2rem] leading-[0.98] text-[var(--primary)]">Self-catering farm cottages with a wood-fired hot tub</h1>
+      <p class="mt-7 text-lg md:text-xl max-w-xl">Five private units on a working Paarl wine farm, from romantic suites for two to a six-sleeper manor house. Book directly with your host.</p>
+      <div class="mt-9 flex flex-wrap gap-3">
+        <a href="#stay" class="btn btn-primary">Find your cottage</a>
+        <a href="https://wa.me/27833579596" class="btn btn-outline">WhatsApp the host</a>
+      </div>
+    </div>
+    <div class="md:col-span-5">
+      <img src="https://images.unsplash.com/photo-1699394577167-63e4ee738b43?auto=format&fit=crop&w=1200&q=80" alt="A pool surrounded by a lush green hillside" class="arch w-full aspect-[3/4] object-cover" width="1200" height="1600">
+    </div>
+  </div>
+</section>
+
+<section class="py-20 section-alt" aria-labelledby="ps-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 id="ps-h" class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Five lovely cottages, scattered across five websites</h2>
+      <p class="text-lg leading-relaxed">Until now, Autumn Lane&#x27;s units lived on different booking platforms, each with different photos and descriptions. It was hard to compare them, or to know they all share the same farm, pool and host.</p>
+    </div>
+    <div>
+      <h2 class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">All five units, side by side, one message to book</h2>
+      <p class="text-lg leading-relaxed">Compare every unit at a glance, from the honeymoon-style Porto Blanc to the family-sized Manor House, and send your dates straight to the host on WhatsApp. No commission, no confusion.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stay" class="py-20 section-alt" aria-labelledby="stay-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="md:flex md:items-end md:justify-between gap-8 mb-10">
+      <div>
+        <h2 id="stay-h" class="font-head text-4xl md:text-5xl text-[var(--primary)]">Find your cottage</h2>
+        <p class="text-lg mt-3 max-w-xl">Five self-catering units on one farm. Choose your group size to see which fit.</p>
+      </div>
+      <div class="mt-6 md:mt-0 flex flex-wrap gap-2" role="group" aria-label="Filter cottages by number of guests">
+        <button type="button" class="chip" aria-pressed="true" data-guests="0">All</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="2">2 guests</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="5">3–5 guests</button>
+        <button type="button" class="chip" aria-pressed="false" data-guests="6">6 guests</button>
+      </div>
+    </div>
+    <div id="units" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="unit" data-min="1" data-max="2">
+        <img src="https://images.unsplash.com/photo-1787507470165-d77594fa264b?auto=format&fit=crop&w=900&q=80" alt="A bed with patterned bedding against a floral headboard" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Autumn Lane (Herfslaan)</h3>
+          <p class="mt-1 font-bold">Sleeps 2 </p>
+          <p class="mt-2">King bed · bath and shower · kitchenette</p>
+          <p class="placeholder-inline mt-2">[Rate from R—]</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="5">
+        <img src="https://images.unsplash.com/photo-1767887733835-1d37fe563dc3?auto=format&fit=crop&w=900&q=80" alt="Red flowers on a windowsill with a bench" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Soleil Suite</h3>
+          <p class="mt-1 font-bold">Sleeps 2–5 </p>
+          <p class="mt-2">King bed plus a children&#x27;s room</p>
+          <p class="placeholder-inline mt-2">[Rate from R—]</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="6">
+        <img src="https://images.unsplash.com/photo-1689805000702-5d702a1d211b?auto=format&fit=crop&w=900&q=80" alt="Aerial view of a countryside farm with a swimming pool" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Minie Farm Manor House</h3>
+          <p class="mt-1 font-bold">Sleeps up to 6 </p>
+          <p class="mt-2">2 bedrooms, sleeps 6</p>
+          <p class="placeholder-inline mt-2">[Rate from R—]</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="2">
+        <img src="https://images.unsplash.com/photo-1667526273488-378aa6f5f113?auto=format&fit=crop&w=900&q=80" alt="A glass of wine on a table at sunset" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Le Héritage Porto Rouge</h3>
+          <p class="mt-1 font-bold">Sleeps 2 </p>
+          <p class="mt-2">Free-standing, queen bed</p>
+          <p class="placeholder-inline mt-2">[Rate from R—]</p>
+        </div>
+      </article>
+      <article class="unit" data-min="1" data-max="2">
+        <img src="https://images.unsplash.com/photo-1541972184324-d7e22e823db4?auto=format&fit=crop&w=900&q=80" alt="Two people holding wine glasses at sunset" class="w-full aspect-[4/3] object-cover" loading="lazy" width="900" height="675">
+        <div class="p-5">
+          <h3 class="font-head text-2xl text-[var(--primary)]">Le Héritage Porto Blanc</h3>
+          <p class="mt-1 font-bold">Sleeps 2 <span class="tag">Adults only</span></p>
+          <p class="mt-2">Free-standing, queen bed</p>
+          <p class="placeholder-inline mt-2">[Rate from R—]</p>
+        </div>
+      </article>
+    </div>
+    <p id="unit-status" class="sr-only" aria-live="polite"></p>
+    <p class="placeholder mt-6">[Exact sleeping arrangements, which units have access to the hot tub, and rates to be confirmed with host]</p>
+  </div>
+</section>
+<section id="features" class="py-20" aria-labelledby="feat-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10">
+    <h2 id="feat-h" class="font-head text-4xl text-[var(--primary)]">Shared by every cottage</h2>
+    <div><h3 class="font-head text-2xl mb-2">Wood-fired hot tub</h3><p>Light the fire in the late afternoon, and by sunset the water is ready. [Host to confirm access per unit]</p></div>
+    <div><h3 class="font-head text-2xl mb-2">Pool and power</h3><p>A swimming pool on the farm, and units that aren't affected by load-shedding.</p></div>
+  </div>
+</section>
+
+<section id="explore" class="py-20 section-dark" aria-labelledby="ex-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <h2 id="ex-h" class="font-head text-4xl md:text-5xl mb-4">Winelands Weekends</h2>
+        <p class="text-lg mb-5">A working wine-farm base for exploring Paarl&#x27;s estates and restaurants.</p>
+        <ul class="ticks space-y-2"><li>On a working wine farm on Sonstraal Road</li><li>Close to Paarl wine estates</li><li>LekkeSlaap 4.6/5 from 116 reviews</li></ul>
+      </div>
+      <div class="md:col-span-7">
+        <p class="font-head text-7xl md:text-8xl leading-none">4.7<span class="text-3xl md:text-4xl"> / 5</span></p>
+        <p class="mt-2 text-lg">from 23 Google reviews</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-8"><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 1 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 2 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 3 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20" aria-labelledby="faq-h">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 id="faq-h" class="font-head text-4xl md:text-5xl text-[var(--primary)] mb-8">Questions guests ask</h2>
+    <details class="faq"><summary class="font-head text-xl">Is the hot tub private?</summary><p class="mt-3 text-lg">Guests have access to a private wood-fired hot tub. [Host to confirm which units and how bookings work]</p></details><details class="faq"><summary class="font-head text-xl">What happens during load-shedding?</summary><p class="mt-3 text-lg">The units aren&#x27;t affected by load-shedding, so the lights and the kettle stay on.</p></details><details class="faq"><summary class="font-head text-xl">Are children welcome?</summary><p class="mt-3 text-lg">Yes, in most units. The Soleil Suite and Manor House suit families. Le Héritage Porto Blanc is adults-only.</p></details><details class="faq"><summary class="font-head text-xl">What are check-in and check-out times?</summary><p class="mt-3 text-lg">Check-in is between 14:00 and 19:00, and check-out is by 10:00.</p></details><details class="faq"><summary class="font-head text-xl">Are there animals on the farm?</summary><p class="mt-3 text-lg">Yes, there are dogs on the premises, so please let us know if anyone in your group is nervous around dogs.</p></details>
+  </div>
+</section>
+
+<section id="book" class="py-20 section-cta" aria-labelledby="book-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 id="book-h" class="font-head text-4xl md:text-5xl mb-4">Pick your cottage, light the fire, stay a while</h2>
+      <p class="text-lg mb-6">Send your dates and group size, and the host will suggest the unit that suits you best.</p>
+      <p class="text-lg">Prefer to call? <a class="underline" href="tel:+27833579596">+27 83 357 9596</a></p>
+    </div>
+    <form id="enquiry" class="formcard p-6 md:p-8 grid sm:grid-cols-2 gap-4" novalidate>
+      <label class="field sm:col-span-2"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Arrive</span><input type="date" name="arrive" required></label>
+      <label class="field"><span>Depart</span><input type="date" name="depart" required></label>
+      <label class="field"><span>Guests</span><input type="number" name="guests" min="1" max="20" value="2" required></label>
+      <label class="field sm:col-span-2"><span>Cottage</span><select name="unit"><option>Not sure, please suggest</option><option>Autumn Lane (Herfslaan)</option><option>Soleil Suite</option><option>Minie Farm Manor House</option><option>Le Héritage Porto Rouge</option><option>Le Héritage Porto Blanc (adults only)</option></select></label>
+      <label class="field sm:col-span-2"><span>Anything else? (optional)</span><textarea name="note" rows="3"></textarea></label>
+      <p id="form-error" class="sm:col-span-2 text-sm font-bold" role="alert" hidden></p>
+      <button type="submit" class="btn btn-accent sm:col-span-2 justify-center">Send enquiry on WhatsApp</button>
+      <p class="sm:col-span-2 text-sm">Opens WhatsApp with your details filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="py-12 footer">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+    <div><p class="font-head text-2xl mb-2">Autumn Lane Guesthouse</p><p>Minie Farm, Sonstraal Road, Paarl, 7646, Western Cape</p></div>
+    <div><p><a href="tel:+27833579596">+27 83 357 9596</a></p><p><a href="https://wa.me/27833579596">WhatsApp</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJ3_2S0ZKnzR0RF7tUEqjRdxU">Google Maps</a></p><p class="mt-2">Check-in 14:00–19:00 · Check-out 10:00</p></div>
+    <div><p class="font-bold">Concept demo prepared by Lesley, InterSacks Digital, for Autumn Lane Guesthouse.</p><p class="mt-1">Not the official website. Details shown are from public listings and need owner confirmation.</p></div>
+  </div>
+  <p class="max-w-6xl mx-auto px-6 mt-8 text-xs opacity-80">Photo by <a href="https://unsplash.com/@_varrdhan?utm_source=intersacks_demo&amp;utm_medium=referral">Harsh Vardhan Yadav</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@axelfahr?utm_source=intersacks_demo&amp;utm_medium=referral">Axel Fahr</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@dougglaslopez?utm_source=intersacks_demo&amp;utm_medium=referral">Douglas Lopez</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@mintchap?utm_source=intersacks_demo&amp;utm_medium=referral">Brad Switzer</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@toxicsmoker?utm_source=intersacks_demo&amp;utm_medium=referral">Toxic Smoker</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a> · Photo by <a href="https://unsplash.com/@traveleroohlala?utm_source=intersacks_demo&amp;utm_medium=referral">Meg von Haartman</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a></p>
+</footer>
+<script>
+const t=document.getElementById('menu-btn'),m=document.getElementById('menu');
+t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));m.classList.toggle('hidden',o);});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.setAttribute('aria-expanded','false');m.classList.add('hidden');}));
+const f=document.getElementById('enquiry'),err=document.getElementById('form-error');
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+ if(!d.get('name')||!d.get('arrive')||!d.get('depart')){err.textContent='Add your name and both dates so we can check availability.';err.hidden=false;return;}
+ if(d.get('depart')<=d.get('arrive')){err.textContent='Your departure date needs to be after your arrival date.';err.hidden=false;return;}
+ err.hidden=true;
+ const lines=['Hi! Booking enquiry from the website:','Name: '+d.get('name'),'Dates: '+d.get('arrive')+' to '+d.get('depart'),'Guests: '+d.get('guests')];
+ if(d.has('unit'))lines.push('Cottage: '+d.get('unit'));
+ if(d.has('bath'))lines.push('Bathroom: '+d.get('bath'));
+ if(d.has('purpose'))lines.push('Visit: '+d.get('purpose'));
+ if(d.get('spa'))lines.push('Interested in spa treatments');
+ if(d.get('pet'))lines.push('Bringing a pet');
+ if(d.get('note'))lines.push('Note: '+d.get('note'));
+ window.open('https://wa.me/27833579596?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+
+const chips=document.querySelectorAll('.chip'),units=document.querySelectorAll('.unit'),st=document.getElementById('unit-status');
+chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');
+ const g=+c.dataset.guests;let n=0;units.forEach(u=>{const fit=g===0||+u.dataset.max>=g;u.dataset.dim=String(!fit);if(fit)n++;});
+ st.textContent=n+' cottages fit '+(g===0?'any group size':c.textContent);}));
+</script>
+</body>
+</html>

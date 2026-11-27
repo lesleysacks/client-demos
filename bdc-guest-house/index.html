@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDC Guest House: A comfortable, no-surprises stay in Paarl (concept demo)</title>
+<meta name="description" content="Air-conditioned rooms, free Wi-Fi and parking on Klein Drakenstein Road, a few minutes from central Paarl. See every room type clearly, then book directly ">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{primary:'#1F3B4D',secondary:'#D6E2EA',accent:'#B5501A',text:'#17222B',bg:'#FFFFFF'}},fontFamily:{head:['Outfit','serif'],body:['Inter','sans-serif']}}}}</script>
+<style>:root{--primary:#1F3B4D;--secondary:#D6E2EA;--accent:#B5501A;--text:#17222B;--bg:#FFFFFF}
+html{scroll-behavior:smooth;scroll-padding-top:80px} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+.font-head{font-family:'Outfit',Georgia,serif;font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.4rem;font-weight:700;border-radius:4px;transition:background .2s}
+.btn-accent{background:var(--accent);color:#fff} .btn-accent:hover{filter:brightness(.92)}
+.btn-outline{border:1.5px solid var(--primary);color:var(--primary)} .btn-outline:hover{background:rgba(0,0,0,.05)}
+.navlink{padding:.5rem 0;font-weight:600} .navlink:hover{color:var(--accent)}
+.placeholder{border:1.5px dashed var(--accent);padding:.75rem 1rem;border-radius:6px;font-size:.95rem;background:rgba(255,255,255,.5)}
+.placeholder-inline{color:var(--accent);font-style:italic}
+.faq{border-bottom:1px solid rgba(0,0,0,.15);padding:1.1rem 0} .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none} .faq summary::after{content:'+';font-size:1.6rem;line-height:1;color:var(--accent)} .faq[open] summary::after{content:'–'}
+.ticks li{padding-left:1.6rem;position:relative} .ticks li::before{content:'✓';position:absolute;left:0;color:var(--accent);font-weight:700}
+.formcard{background:#fff} .field{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.95rem}
+.field input,.field select,.field textarea{font-weight:400;border:1.5px solid #B9C2BC;border-radius:6px;padding:.7rem .8rem;background:#fff;color:var(--text)}
+.check{display:flex;gap:.6rem;align-items:center;font-weight:600} .check input{width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.footer a{text-decoration:underline} .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.factsheet{box-shadow:0 18px 40px -18px rgba(31,59,77,.45)} .factsheet dt{color:#4A5C68} .factsheet dd{font-weight:600;color:var(--primary)}
+.btn{border-radius:999px} .tile{background:var(--secondary);border-radius:14px}
+.roomtable th,.roomtable td{padding:14px 16px;border-bottom:1px solid #C9D6DF} .roomtable thead th{color:var(--primary);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--secondary);color:var(--primary);font-weight:600;font-size:.9rem}
+.section-alt{background:var(--secondary)} .section-cta{background:var(--primary);color:#fff} .section-cta .formcard{color:var(--text)}
+.quote{background:#fff;border-radius:14px} .footer{background:var(--text);color:#D6E2EA} .formcard{border-radius:18px}</style>
+</head>
+<body>
+<a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+<header class="bg-[var(--bg)] sticky top-0 inset-x-0 z-30 text-[var(--primary)]">
+  <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between" aria-label="Main">
+    <a href="#" class="font-head text-2xl">BDC Guest House</a>
+    <ul class="hidden md:flex gap-8 items-center"><li><a href="#stay" class="navlink">Rooms</a></li><li><a href="#features" class="navlink">Amenities</a></li><li><a href="#explore" class="navlink">Location</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent !py-2">Check availability</a></li></ul>
+    <button id="menu-btn" class="md:hidden p-2" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+  <div id="menu" class="hidden md:hidden bg-[var(--bg)] text-[var(--text)] px-6 pb-6 shadow-lg">
+    <ul class="flex flex-col gap-3"><li><a href="#stay" class="navlink">Rooms</a></li><li><a href="#features" class="navlink">Amenities</a></li><li><a href="#explore" class="navlink">Location</a></li><li><a href="#faq" class="navlink">FAQ</a></li><li><a href="#book" class="btn btn-accent mt-2">Check availability</a></li></ul>
+  </div>
+</header>
+<main id="main">
+
+<section class="pt-10 md:pt-16 pb-16" aria-labelledby="hero-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-12 gap-10 items-center">
+    <div class="md:col-span-6">
+      <p class="text-lg text-[var(--primary)] mb-4">On Klein Drakenstein Road, Paarl</p>
+      <h1 id="hero-h" class="font-head text-4xl md:text-6xl font-bold leading-[1.05] text-[var(--primary)]">A comfortable, no-surprises stay in Paarl</h1>
+      <p class="mt-6 text-lg max-w-lg">Air-conditioned rooms, free Wi-Fi and parking, a few minutes from central Paarl. See exactly what you&#x27;re booking, then confirm with us on WhatsApp.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#book" class="btn btn-accent">Check availability</a>
+        <a href="tel:+27835783362" class="btn btn-outline">Call +27 83 578 3362</a>
+      </div>
+      <p class="mt-6 text-sm">Rated <strong>4.8</strong> out of 5 from 75 Google reviews</p>
+    </div>
+    <div class="md:col-span-6 relative">
+      <img src="https://images.unsplash.com/photo-1730751686920-7ac05bcdb549?auto=format&fit=crop&w=1400&q=80" alt="A neatly made bed with a white headboard" class="w-full aspect-[4/3] object-cover rounded-2xl" width="1400" height="1050">
+      <dl class="factsheet md:absolute md:-bottom-8 md:-left-10 mt-4 md:mt-0 bg-white rounded-xl p-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm">
+        <div><dt>Air-conditioning</dt><dd>Every room</dd></div>
+        <div><dt>Wi-Fi</dt><dd>Free</dd></div>
+        <div><dt>Parking</dt><dd>Free, on site</dd></div>
+        <div><dt>Check-in</dt><dd>From 15:00</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 section-alt" aria-labelledby="ps-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12">
+    <div>
+      <h2 id="ps-h" class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Booking a guesthouse shouldn&#x27;t feel like a gamble</h2>
+      <p class="text-lg leading-relaxed">When the only information is a short listing on a booking site, it&#x27;s hard to know which room has its own bathroom, where to park or what time you can check in. Guests deserve to know before they arrive.</p>
+    </div>
+    <div>
+      <h2 class="font-head text-3xl md:text-4xl mb-4 text-[var(--primary)]">Every room, clearly explained, and the host one message away</h2>
+      <p class="text-lg leading-relaxed">Our new site shows each room type with what&#x27;s included, where the bathroom is and who it suits best. Your enquiry goes straight to us on WhatsApp, so you get a real answer quickly.</p>
+    </div>
+  </div>
+</section>
+
+<section id="stay" class="py-20" aria-labelledby="stay-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <h2 id="stay-h" class="font-head text-3xl md:text-5xl font-bold text-[var(--primary)] mb-3">Know your room before you arrive</h2>
+    <p class="text-lg max-w-2xl mb-8">Every room type is listed with its bathroom arrangement, so you can choose between privacy and best value.</p>
+    <div class="overflow-x-auto">
+      <table class="roomtable w-full text-left">
+        <caption class="sr-only">Room types at BDC Guest House</caption>
+        <thead><tr><th scope="col">Room</th><th scope="col">Bathroom</th><th scope="col">Beds</th><th scope="col">Best for</th><th scope="col">From</th></tr></thead>
+        <tbody><tr><th scope="row">[Room name]</th><td><span class="pill">En-suite</span></td><td>[Bed size]</td><td>Couples, longer stays</td><td class="placeholder-inline">[Rate]</td></tr><tr><th scope="row">[Room name]</th><td><span class="pill">Shared (with 1 room)</span></td><td>[Bed size]</td><td>Best value, solo travellers</td><td class="placeholder-inline">[Rate]</td></tr><tr><th scope="row">[Room name]</th><td><span class="pill">[En-suite / shared]</span></td><td>[Beds]</td><td>Families, small teams</td><td class="placeholder-inline">[Rate]</td></tr></tbody>
+      </table>
+    </div>
+    <p class="placeholder mt-4">[Room types, bathroom arrangement (en-suite or shared), bed sizes and rates to be confirmed with owner]</p>
+    <div id="features" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
+      <div class="tile p-6">
+        <svg class="w-8 h-8 mb-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        <h3 class="font-head text-xl font-semibold text-[var(--primary)] mb-2">Air-conditioned rooms</h3>
+        <p>Cool in summer, comfortable all year, so you get a proper night&#x27;s sleep after a long day in the Winelands heat.</p>
+      </div>
+      <div class="tile p-6">
+        <svg class="w-8 h-8 mb-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>
+        <h3 class="font-head text-xl font-semibold text-[var(--primary)] mb-2">Free Wi-Fi</h3>
+        <p>Reliable enough to answer emails, join a video call or stream something before bed. [Confirm speed]</p>
+      </div>
+      <div class="tile p-6">
+        <svg class="w-8 h-8 mb-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17V9l2-4h8l2 4v8M7 13h2m6 0h2"/></svg>
+        <h3 class="font-head text-xl font-semibold text-[var(--primary)] mb-2">Free parking</h3>
+        <p>Park on site and keep your car close, which matters for contractors and anyone travelling with luggage.</p>
+      </div>
+      <div class="tile p-6">
+        <svg class="w-8 h-8 mb-4 text-[var(--accent)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+        <h3 class="font-head text-xl font-semibold text-[var(--primary)] mb-2">Central Paarl base</h3>
+        <p>On Klein Drakenstein Road, a few minutes from central Paarl, with wine farms and Paarl Mountain close by.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="explore" class="py-20 section-alt" aria-labelledby="ex-h">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-12 gap-10 items-start">
+      <div class="md:col-span-5">
+        <h2 id="ex-h" class="font-head text-4xl md:text-5xl mb-4">Paarl on Your Doorstep</h2>
+        <p class="text-lg mb-5">A practical base for work, family visits and Winelands weekends.</p>
+        <ul class="ticks space-y-2"><li>On Klein Drakenstein Road, a few minutes from central Paarl</li><li>Paarl Mountain and wine farms close by</li><li>About 50 km from Cape Town International</li></ul>
+      </div>
+      <div class="md:col-span-7">
+        <p class="font-head text-7xl md:text-8xl leading-none">4.8<span class="text-3xl md:text-4xl"> / 5</span></p>
+        <p class="mt-2 text-lg">from 75 Google reviews</p>
+        <div class="grid sm:grid-cols-3 gap-4 mt-8"><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 1 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 2 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure><figure class="quote p-6"><blockquote class="text-lg">“[Guest review 3 placeholder: a real Google review, quoted with the guest's permission]”</blockquote><figcaption class="mt-3 text-sm">[First name], Google review</figcaption></figure></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="py-20" aria-labelledby="faq-h">
+  <div class="max-w-3xl mx-auto px-6">
+    <h2 id="faq-h" class="font-head text-4xl md:text-5xl text-[var(--primary)] mb-8">Questions guests ask</h2>
+    <details class="faq"><summary class="font-head text-xl">Do all rooms have their own bathroom?</summary><p class="mt-3 text-lg">Not all. Some rooms are en-suite and some share a bathroom. Each room on this site is clearly marked, so you can choose what suits you. [Owner to confirm per room]</p></details><details class="faq"><summary class="font-head text-xl">Is there parking?</summary><p class="mt-3 text-lg">Yes, free parking is available on site.</p></details><details class="faq"><summary class="font-head text-xl">What are check-in and check-out times?</summary><p class="mt-3 text-lg">Check-in is from 15:00 and check-out is by 12:00. Let us know your arrival time and we&#x27;ll be ready for you.</p></details><details class="faq"><summary class="font-head text-xl">Is BDC good for work trips?</summary><p class="mt-3 text-lg">Yes. Free Wi-Fi, air-conditioning and on-site parking make it a practical base for contractors and business visitors. Ask us about longer stays.</p></details><details class="faq"><summary class="font-head text-xl">How far are you from Cape Town International Airport?</summary><p class="mt-3 text-lg">About 50 km, usually under an hour&#x27;s drive outside peak traffic.</p></details>
+  </div>
+</section>
+
+<section id="book" class="py-20 section-cta" aria-labelledby="book-h">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-start">
+    <div>
+      <h2 id="book-h" class="font-head text-4xl md:text-5xl mb-4">Need a bed in Paarl? Send us a quick message</h2>
+      <p class="text-lg mb-6">Share your dates, how many guests and whether you&#x27;d like an en-suite room. We&#x27;ll confirm availability fast.</p>
+      <p class="text-lg">Prefer to call? <a class="underline" href="tel:+27835783362">+27 83 578 3362</a></p>
+    </div>
+    <form id="enquiry" class="formcard p-6 md:p-8 grid sm:grid-cols-2 gap-4" novalidate>
+      <label class="field sm:col-span-2"><span>Your name</span><input name="name" autocomplete="name" required></label>
+      <label class="field"><span>Arrive</span><input type="date" name="arrive" required></label>
+      <label class="field"><span>Depart</span><input type="date" name="depart" required></label>
+      <label class="field"><span>Guests</span><input type="number" name="guests" min="1" max="20" value="2" required></label>
+      <label class="field"><span>Bathroom preference</span><select name="bath"><option>No preference</option><option>En-suite</option><option>Shared is fine (best value)</option></select></label>
+        <label class="field"><span>Reason for visit</span><select name="purpose"><option>Work trip</option><option>Visiting family</option><option>Holiday</option><option>Other</option></select></label>
+      <label class="field sm:col-span-2"><span>Anything else? (optional)</span><textarea name="note" rows="3"></textarea></label>
+      <p id="form-error" class="sm:col-span-2 text-sm font-bold" role="alert" hidden></p>
+      <button type="submit" class="btn btn-accent sm:col-span-2 justify-center">Send enquiry on WhatsApp</button>
+      <p class="sm:col-span-2 text-sm">Opens WhatsApp with your details filled in. Nothing is sent until you press send.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="py-12 footer">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8 text-sm">
+    <div><p class="font-head text-2xl mb-2">BDC Guest House</p><p>14a Klein Drakenstein Road, Paarl, 7646, Western Cape</p></div>
+    <div><p><a href="tel:+27835783362">+27 83 578 3362</a></p><p><a href="https://wa.me/27835783362">WhatsApp</a> · <a href="https://www.google.com/maps/place/?q=place_id:ChIJz-g87cSpzR0Ruoa_2SEYoCE">Google Maps</a></p><p class="mt-2">Check-in 15:00 · Check-out 12:00</p></div>
+    <div><p class="font-bold">Concept demo prepared by Lesley, InterSacks Digital, for BDC Guest House.</p><p class="mt-1">Not the official website. Details shown are from public listings and need owner confirmation.</p></div>
+  </div>
+  <p class="max-w-6xl mx-auto px-6 mt-8 text-xs opacity-80">Photo by <a href="https://unsplash.com/@taylorcole?utm_source=intersacks_demo&amp;utm_medium=referral">Taylor Cole</a> on <a href="https://unsplash.com/?utm_source=intersacks_demo&amp;utm_medium=referral">Unsplash</a></p>
+</footer>
+<script>
+const t=document.getElementById('menu-btn'),m=document.getElementById('menu');
+t.addEventListener('click',()=>{const o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));m.classList.toggle('hidden',o);});
+m.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{t.setAttribute('aria-expanded','false');m.classList.add('hidden');}));
+const f=document.getElementById('enquiry'),err=document.getElementById('form-error');
+f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f);
+ if(!d.get('name')||!d.get('arrive')||!d.get('depart')){err.textContent='Add your name and both dates so we can check availability.';err.hidden=false;return;}
+ if(d.get('depart')<=d.get('arrive')){err.textContent='Your departure date needs to be after your arrival date.';err.hidden=false;return;}
+ err.hidden=true;
+ const lines=['Hi! Booking enquiry from the website:','Name: '+d.get('name'),'Dates: '+d.get('arrive')+' to '+d.get('depart'),'Guests: '+d.get('guests')];
+ if(d.has('unit'))lines.push('Cottage: '+d.get('unit'));
+ if(d.has('bath'))lines.push('Bathroom: '+d.get('bath'));
+ if(d.has('purpose'))lines.push('Visit: '+d.get('purpose'));
+ if(d.get('spa'))lines.push('Interested in spa treatments');
+ if(d.get('pet'))lines.push('Bringing a pet');
+ if(d.get('note'))lines.push('Note: '+d.get('note'));
+ window.open('https://wa.me/27835783362?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');});
+</script>
+</body>
+</html>
