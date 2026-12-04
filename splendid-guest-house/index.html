@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splendid Guest House, Paarl | Feel at Home Away from Home</title>
+<meta name="description" content="Splendid Guest House on Klein Drakenstein Road, Paarl. Comfortable rooms in the Cape Winelands. Book directly with the host on WhatsApp: 068 686 6943.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Splendid Guest House, Paarl">
+<meta property="og:description" content="Feel at home away from home. Comfortable rooms on Klein Drakenstein Road, Paarl. Book on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1730751686920-7ac05bcdb549?auto=format&fit=crop&w=1200&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  HOW TO EDIT THIS PAGE (plain English)
+  ------------------------------------------------------------
+  Most things the owner will want to change live in the SITE
+  object in the <script> at the bottom of this file:
+  phone, WhatsApp number, address, rooms, prices and FAQs.
+  Anything marked [confirm] still needs checking with the owner.
+
+  Colours (taken from the gate sign: navy, gold and cream):
+    --cream  #F7F0E1  page background
+    --navy   #1B2A4A  headings, header, buttons
+    --gold   #C9A24A  highlights on navy
+    --goldtx #7A5A14  gold text on cream (passes contrast)
+  ============================================================
+-->
+<style>
+  :root{--cream:#F7F0E1;--cream2:#EFE4CC;--navy:#1B2A4A;--navy2:#24365C;--gold:#C9A24A;--goldtx:#7A5A14;--ink:#1E2430;--white:#FFFDF8}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 "DM Sans",system-ui,sans-serif}
+  img{max-width:100%;height:auto;display:block;background:#E9DDC2}
+  a{color:inherit}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.1;margin:0}
+  h2{font-size:clamp(1.9rem,4vw,2.8rem)}
+  .hero-grid>*,.loc-grid>*,.book-grid>*{min-width:0}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;max-width:100%;flex-wrap:wrap;align-items:center;gap:.5em;padding:.9em 1.4em;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:1rem;font-family:inherit}
+  .btn-wa{background:#1F7A45;color:#fff}
+  .btn-wa:hover{background:#17633a}
+  .btn-navy{background:var(--navy);color:var(--white)}
+  .btn-navy:hover{background:var(--navy2)}
+  .btn-line{border-color:var(--navy);color:var(--navy);background:transparent}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:8px 12px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--white)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+  .brand b{font-family:Fraunces,serif;font-size:1.45rem;color:var(--gold)}
+  .brand small{font-size:.72rem;letter-spacing:.04em;opacity:.85;margin-top:3px}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;color:var(--gold)}
+  .hdr-cta{padding:.6em 1.1em;font-size:.92rem}
+  #menuBtn{display:none;background:none;border:0;color:var(--white);font-size:1.6rem;cursor:pointer}
+  @media (max-width:820px){
+    nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--navy);padding:8px 22px 20px}
+    nav.open{display:block}
+    nav ul{flex-direction:column;gap:14px}
+    #menuBtn{display:block}
+    .hdr-cta span{display:none}
+  }
+
+  /* Hero */
+  .hero{padding:48px 0 70px;background:linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center}
+  .tag{font-family:Fraunces,serif;font-style:italic;color:var(--goldtx);font-size:1.25rem;margin:0 0 12px}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.4rem)}
+  .hero p.lead{font-size:1.15rem;max-width:34em;margin:20px 0 28px}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+  .hero-photo{position:relative}
+  .hero-photo img{border-radius:22px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 30px 60px -30px rgba(27,42,74,.55)}
+  .frame{position:absolute;inset:16px -16px -16px 16px;border:2px solid var(--gold);border-radius:22px;z-index:-1}
+  .addr{margin-top:22px;font-size:.95rem}
+  @media (max-width:820px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}.hero-photo img{aspect-ratio:4/3}.frame{display:none}}
+
+  /* Sections */
+  section{padding:76px 0}
+  .intro{max-width:40em;margin:14px 0 40px}
+  .why{background:var(--navy);color:var(--white)}
+  .why h2{color:var(--white)}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+  .why-grid div{border-top:2px solid var(--gold);padding-top:16px}
+  .why-grid h3{color:var(--gold);font-size:1.25rem;margin-bottom:6px}
+  @media (max-width:900px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.why-grid{grid-template-columns:1fr}}
+
+  .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .room{background:var(--white);border-radius:18px;overflow:hidden;border:1px solid #E4D7B8}
+  .room img{aspect-ratio:3/2;object-fit:cover;width:100%}
+  .room .body{padding:20px 22px 24px}
+  .room h3{font-size:1.35rem}
+  .room ul{padding-left:1.1em;margin:10px 0 14px}
+  .price{font-weight:700;color:var(--goldtx)}
+  @media (max-width:900px){.rooms{grid-template-columns:1fr}}
+
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .loc-grid iframe{width:100%;height:340px;border:0;border-radius:18px}
+  .dist{list-style:none;padding:0;margin:20px 0}
+  .dist li{display:flex;justify-content:space-between;border-bottom:1px solid #DCCDA9;padding:10px 0}
+  @media (max-width:820px){.loc-grid{grid-template-columns:1fr}}
+
+  .faq{max-width:780px}
+  details{background:var(--white);border:1px solid #E4D7B8;border-radius:14px;padding:4px 20px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--navy)}
+  details p{margin:0 0 16px}
+
+  .book{background:var(--cream2)}
+  .book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
+  form{background:var(--white);padding:28px;border-radius:20px;border:1px solid #E4D7B8;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{font-weight:500;font-size:.95rem;display:flex;flex-direction:column;gap:6px}
+  input,select,textarea{font:inherit;padding:.7em .8em;border:1.5px solid #CBB98F;border-radius:10px;background:#fff;color:var(--ink)}
+  .full{grid-column:1/-1}
+  @media (max-width:820px){.book-grid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+  footer{background:var(--navy);color:var(--white);padding:44px 0 30px;font-size:.95rem}
+  footer .cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+  footer b{font-family:Fraunces,serif;color:var(--gold);font-size:1.3rem}
+  .concept{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:.82rem;opacity:.8}
+  .wa-float{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:#1F7A45;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="Splendid Guest House, home"><b>Splendid</b><small>GUEST HOUSE · PAARL</small></a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#why">Why stay</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-wa hdr-cta js-wa" href="#">💬 <span>WhatsApp</span></a>
+    <button id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO: headline and tagline from the gate sign -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="tag">Feel at home, away from home</p>
+        <h1>A warm, comfortable stay in Paarl</h1>
+        <p class="lead">Clean, cosy rooms on Klein Drakenstein Road, close to town and the Cape Winelands. Send us your dates on WhatsApp and the host will reply personally.</p>
+        <div class="cta-row">
+          <a class="btn btn-wa js-wa" href="#">💬 Book on WhatsApp</a>
+          <a class="btn btn-line js-tel" href="#">📞 <span class="js-phone">068 686 6943</span></a>
+        </div>
+        <p class="addr">📍 <span class="js-addr">103 Klein Drakenstein Road, Paarl, 7646</span></p>
+      </div>
+      <div class="hero-photo">
+        <div class="frame" aria-hidden="true"></div>
+        <!-- Replace with the owner's own room photo -->
+        <img src="https://images.unsplash.com/photo-1730751686920-7ac05bcdb549?auto=format&fit=crop&w=1200&q=80" alt="A neatly made double bed with crisp white linen" width="1200" height="1500">
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS: filled from SITE.rooms in the script below -->
+  <section id="rooms">
+    <div class="wrap">
+      <h2>Our rooms</h2>
+      <p class="intro">Every room is prepared fresh for your arrival. Choose the one that suits your trip, then message us to check availability. <em>[Room names, beds, bathrooms and rates to confirm with the owner.]</em></p>
+      <div class="rooms" id="roomList"></div>
+    </div>
+  </section>
+
+  <!-- WHY STAY -->
+  <section class="why" id="why">
+    <div class="wrap">
+      <h2>Why guests choose Splendid</h2>
+      <p class="intro" style="opacity:.9">A small guest house where the host knows your name and your arrival time.</p>
+      <div class="why-grid">
+        <div><h3>Home comforts</h3><p>Crisp linen, comfortable beds and a quiet room to rest after a long day.</p></div>
+        <div><h3>Book direct</h3><p>Message the host on WhatsApp. No booking fees, and a real answer quickly.</p></div>
+        <div><h3>Easy to find</h3><p>On Klein Drakenstein Road with secure gated parking. [confirm parking]</p></div>
+        <div><h3>Paarl on your doorstep</h3><p>Minutes from town, wine farms and Paarl Mountain, under an hour from Cape Town.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="wrap loc-grid">
+      <div>
+        <h2>Where we are</h2>
+        <p class="intro" style="margin-bottom:0"><span class="js-addr">103 Klein Drakenstein Road, Paarl, 7646</span>. A practical base for family visits, work trips and Winelands weekends.</p>
+        <ul class="dist">
+          <li><span>Central Paarl</span><span>A few minutes' drive</span></li>
+          <li><span>Paarl Mountain Nature Reserve</span><span>Short drive</span></li>
+          <li><span>Franschhoek</span><span>About 30 min</span></li>
+          <li><span>Cape Town International Airport</span><span>About 50 min</span></li>
+        </ul>
+        <a class="btn btn-navy" href="https://maps.app.goo.gl/FoTtfyykbBytXhbr6" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <iframe title="Map showing Splendid Guest House, Paarl" loading="lazy" src="https://maps.google.com/maps?q=-33.7331963,18.9931374&z=15&output=embed"></iframe>
+    </div>
+  </section>
+
+  <!-- FAQ: filled from SITE.faq -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap faq">
+      <h2 style="margin-bottom:24px">Good to know</h2>
+      <div id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- ENQUIRY: the form opens WhatsApp with the details already typed -->
+  <section class="book" id="book">
+    <div class="wrap book-grid">
+      <div>
+        <h2>Check availability</h2>
+        <p class="intro">Fill in your dates and we'll open WhatsApp with your message ready to send. The host replies personally.</p>
+        <p>Prefer to call? <a class="js-tel" href="#"><strong class="js-phone">068 686 6943</strong></a></p>
+      </div>
+      <form id="enq" novalidate>
+        <label>Your name<input name="name" required autocomplete="name"></label>
+        <label>Guests<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+        <label>Check-in<input type="date" name="in" required></label>
+        <label>Check-out<input type="date" name="out" required></label>
+        <label class="full">Anything we should know? (optional)<textarea name="note" rows="3" placeholder="Arrival time, work trip, special occasion…"></textarea></label>
+        <button class="btn btn-wa full" type="submit">💬 Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><b>Splendid Guest House</b><br><span class="js-addr">103 Klein Drakenstein Road, Paarl, 7646</span></div>
+      <div>WhatsApp / call: <a class="js-tel" href="#"><span class="js-phone">068 686 6943</span></a><br>Check-in and check-out times: [confirm]</div>
+    </div>
+    <p class="concept">Concept demo prepared by InterSacks Digital for Splendid Guest House. Not the official website. Photos: <a href="https://unsplash.com/@taylorcole">Taylor Cole</a>, <a href="https://unsplash.com/@anniespratt">Annie Spratt</a>, <a href="https://unsplash.com/@ra_993388">SR LEE</a> on <a href="https://unsplash.com">Unsplash</a>.</p>
+  </div>
+</footer>
+
+<a class="wa-float js-wa" href="#" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4Z"/></svg></a>
+
+<script>
+/* ============================================================
+   SITE DETAILS — edit here. Plain text only.
+   ============================================================ */
+const SITE = {
+  name: "Splendid Guest House",
+  phoneDisplay: "068 686 6943",
+  phoneTel: "+27686866943",
+  whatsapp: "27686866943",          // country code + number, no + or spaces
+  address: "103 Klein Drakenstein Road, Paarl, 7646",
+  rooms: [                           // add, remove or edit rooms here
+    { name: "Double Room", img: "photo-1766431066492-9bec8410a57b", alt: "Cosy bedroom with a made double bed and bedside table",
+      points: ["Double bed [confirm]", "En-suite bathroom [confirm]", "Tea and coffee [confirm]"], price: "From R[confirm] per night" },
+    { name: "Twin / Single Room", img: "photo-1765464184843-105e144bd54b", alt: "Bright bedroom with a single bed by the window",
+      points: ["Two single beds or one single [confirm]", "Good for work trips", "Free Wi-Fi [confirm]"], price: "From R[confirm] per night" },
+    { name: "Family Room", img: "photo-1730751686920-7ac05bcdb549", alt: "Neatly made bed with white linen and cushions",
+      points: ["Sleeps up to [confirm]", "Space for the whole family", "Parking for one car [confirm]"], price: "From R[confirm] per night" }
+  ],
+  faq: [
+    ["How do I book?", "Send us your dates on WhatsApp or call 068 686 6943. The host will confirm availability and the rate for your stay."],
+    ["What are check-in and check-out times?", "[Confirm with owner] Let us know your arrival time and we'll be ready for you."],
+    ["Is there parking?", "The property is gated with off-street parking. [Confirm number of bays]"],
+    ["Is breakfast included?", "[Confirm with owner whether breakfast is available or included.]"],
+    ["How far are you from Cape Town?", "About 60 km, roughly 50 minutes by car outside peak traffic."]
+  ]
+};
+
+/* ---------- Nothing below needs editing ---------- */
+const wa = (msg) => "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(msg || "Hi Splendid Guest House, I'd like to check availability.");
+document.querySelectorAll(".js-wa").forEach(a => { a.href = wa(); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-tel").forEach(a => a.href = "tel:" + SITE.phoneTel);
+document.querySelectorAll(".js-phone").forEach(s => s.textContent = SITE.phoneDisplay);
+document.querySelectorAll(".js-addr").forEach(s => s.textContent = SITE.address);
+
+document.getElementById("roomList").innerHTML = SITE.rooms.map(r => `
+  <article class="room">
+    <img src="https://images.unsplash.com/${r.img}?auto=format&fit=crop&w=900&q=80" alt="${r.alt}" width="900" height="600" loading="lazy">
+    <div class="body"><h3>${r.name}</h3><ul>${r.points.map(p => `<li>${p}</li>`).join("")}</ul>
+      <p class="price">${r.price}</p>
+      <a class="btn btn-navy" href="${wa("Hi, I'd like to ask about the " + r.name + " at Splendid Guest House.")}" target="_blank" rel="noopener">Ask about this room</a></div>
+  </article>`).join("");
+
+document.getElementById("faqList").innerHTML = SITE.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+const btn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+btn.addEventListener("click", () => { const o = nav.classList.toggle("open"); btn.setAttribute("aria-expanded", o); });
+nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); }));
+
+document.getElementById("enq").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  if (!f.get("name") || !f.get("in") || !f.get("out")) { alert("Please add your name and both dates."); return; }
+  const msg = `Hi Splendid Guest House, my name is ${f.get("name")}. I'd like to book for ${f.get("guests")} guest(s), check-in ${f.get("in")}, check-out ${f.get("out")}.` + (f.get("note") ? ` ${f.get("note")}` : "");
+  window.open(wa(msg), "_blank", "noopener");
+});
+</script>
+</body>
+</html>
