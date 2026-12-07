@@ -1,607 +1,971 @@
 <!DOCTYPE html>
-<html lang="en-ZA">
+<html lang="en-ZA" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GOAT Records — Built for Greatness. Powered by Sound. | Paarl Record Label</title>
-<meta name="description" content="GOAT Records is a record label from Paarl, Western Cape. Meet the roster, book an artist for your event, and shop official merch." />
+<meta name="description" content="GOAT Records is a record label from Paarl, Western Cape, founded by Justin Yak Energy. Meet the roster, watch the videos, book an artist and shop official merch." />
 <meta name="robots" content="noindex" />
 <meta property="og:title" content="GOAT Records — Built for Greatness. Powered by Sound." />
-<meta property="og:description" content="Record label from Paarl, Western Cape. Artists, shows, bookings and merch." />
+<meta property="og:description" content="Record label from Paarl, Western Cape. Artists, videos, shows, bookings and merch." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="https://lesleysacks.github.io/client-demos/goat-records/img/luda-g.webp" />
-<meta name="theme-color" content="#0B0B0C" />
+<meta property="og:image" content="https://lesleysacks.github.io/client-demos/goat-records/img/young-og.webp" />
+<meta name="theme-color" content="#070708" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;500;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
 <!--
-  ===========================================================================
-  GOAT RECORDS — CONCEPT DEMO (prepared by InterSacks Digital, Paarl)
-  Rebuilt from the original site lesleysacks.github.io/GOAT-RECORDS-main.
-  The original repo is untouched; this is a separate, single-file copy.
+  =============================================================================
+  GOAT RECORDS — CONCEPT DEMO v2 (prepared by InterSacks Digital, Paarl)
+  Rebuilt from lesleysacks.github.io/GOAT-RECORDS-main (original repo untouched).
 
-  HOW TO EDIT: almost everything you will want to change lives in the
-  "SITE CONTENT" block inside the <script> near the bottom of this file
-  (search for "SITE CONTENT"). Change the text between the quotes and save.
-  ===========================================================================
+  HOW THIS FILE IS ORGANISED
+  1. SITE CONTENT (the block that starts with  <script type="application/json" id="site-content">)
+     -> Every word, price, show, video, photo and link lives there. Edit only that block
+        for day-to-day changes. Rules: keep the "quotes", keep commas between items,
+        no comma after the last item in a list.
+  2. STYLES (<style>) -> colours and fonts are the first lines ( :root ).
+  3. APP (<script type="module">) -> the interactive parts. No need to touch it.
+
+  QUICK RECIPES
+  - Add a show: copy one { ... } block inside "events", paste it, change the details.
+      date = "YYYY-MM-DD", time = "21:00". Shows move to "Past" by themselves.
+  - Add a music video: copy a block inside "videos" and paste the YouTube ID
+      (the part after watch?v= in the YouTube link). "artists" links it to artist ids.
+  - Change a price: edit the number in "merch" (no R, no spaces).
+  - Add the phone number: "phone" in "contact". WhatsApp buttons switch on by themselves.
+  =============================================================================
 -->
 <style>
-  /* COLOURS & FONTS — change the brand look here */
+  /* ---------- COLOURS & FONTS (dark = studio, light = lights on) ---------- */
   :root{
-    --ink:#0B0B0C;        /* page background (near-black) */
-    --ink-2:#141416;      /* cards */
-    --line:#2A2A2E;       /* borders */
-    --red:#E3170A;        /* GOAT red (buttons, accents) */
-    --red-deep:#8E0E06;
-    --bone:#F2EDE4;       /* main text */
-    --mute:#A19C94;       /* secondary text */
-    --display:'Anton', Impact, sans-serif;
-    --body:'Archivo', system-ui, sans-serif;
+    --red:#E3170A; --red-hot:#FF2A1B; --cyan:#00EAFF; --amber:#FFB347;
+    --display:'Bebas Neue',Impact,sans-serif; --cond:'Barlow Condensed',sans-serif; --body:'Barlow',system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  html[data-theme="dark"]{
+    --bg:#070708; --bg-2:#0E0E11; --card:#131317; --line:#25252B; --text:#F2EDE4; --mute:#9C978F;
+    --glow-a:rgba(227,23,10,.30); --glow-b:rgba(255,179,71,.14); --glow-c:rgba(0,234,255,.07); --spot:rgba(255,190,120,.10);
+    color-scheme:dark;
+  }
+  html[data-theme="light"]{
+    --bg:#F4EFE6; --bg-2:#EAE3D7; --card:#FFFFFF; --line:#D9D0C2; --text:#141414; --mute:#5F5A53;
+    --glow-a:rgba(227,23,10,.10); --glow-b:rgba(255,179,71,.22); --glow-c:rgba(0,180,210,.06); --spot:rgba(255,255,255,.55);
+    color-scheme:light;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--ink);color:var(--bone);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .6s var(--ease),color .6s var(--ease)}
   img{display:block;max-width:100%}
   a{color:inherit}
+  button{font:inherit;color:inherit}
   :focus-visible{outline:2px solid var(--red);outline-offset:3px}
-  .wrap{width:min(1200px,92vw);margin-inline:auto}
-  .eyebrow{font:600 .75rem/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--red)}
-  h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.95}
-  h2{font-size:clamp(2.6rem,7vw,5rem)}
-  section{padding:clamp(4.5rem,10vw,8rem) 0;position:relative}
-  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
-  .sec-head p{color:var(--mute);max-width:42ch}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.6rem;font:800 .85rem/1 var(--body);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer;transition:transform .2s,background .2s}
-  .btn:hover{transform:translateY(-2px);background:#ff2a1b}
-  .btn.ghost{background:transparent;border-color:var(--bone);color:var(--bone)}
-  .btn.ghost:hover{background:var(--bone);color:var(--ink)}
-  .grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .wrap{width:min(1240px,92vw);margin-inline:auto;position:relative}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:.92}
+  h2{font-size:clamp(3rem,8vw,6.2rem)}
+  .eyebrow{font:500 .78rem/1 var(--cond);letter-spacing:.45em;text-transform:uppercase;color:var(--red)}
+  section{position:relative;padding:clamp(5rem,11vw,9rem) 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.6rem}
+  .head p{color:var(--mute);max-width:44ch}
+  .head h2{margin-top:.9rem}
 
-  /* NAV */
-  .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  .nav.solid{background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-color:var(--line)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{font-family:var(--display);font-size:1.6rem;letter-spacing:.04em;text-decoration:none}
-  .logo span{color:var(--red)}
-  .nav ul{display:flex;gap:2rem;list-style:none}
-  .nav ul a{text-decoration:none;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-  .nav ul a:hover{color:var(--bone)}
-  .burger{display:none;background:none;border:0;color:var(--bone);width:44px;height:44px;cursor:pointer}
-  .burger span{display:block;height:2px;background:currentColor;margin:6px 8px;transition:.3s}
-  @media(max-width:860px){
-    .nav ul{position:fixed;inset:72px 0 auto;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .35s}
-    .nav ul.open{transform:none}
-    .nav ul a{display:block;padding:1.1rem 4vw;font-size:1rem;border-top:1px solid var(--line)}
-    .burger{display:block}
-    .nav .btn{display:none}
+  /* ---------- STUDIO AMBIENCE ---------- */
+  .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .ambient i{position:absolute;border-radius:50%;filter:blur(90px);will-change:transform}
+  .ambient i:nth-child(1){width:55vw;height:55vw;left:-15vw;top:-10vw;background:var(--glow-a);animation:drift1 22s ease-in-out infinite alternate}
+  .ambient i:nth-child(2){width:45vw;height:45vw;right:-12vw;top:30vh;background:var(--glow-b);animation:drift2 26s ease-in-out infinite alternate}
+  .ambient i:nth-child(3){width:40vw;height:40vw;left:30vw;bottom:-20vw;background:var(--glow-c);animation:drift1 30s ease-in-out infinite alternate-reverse}
+  .spot{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(520px circle at var(--mx,50%) var(--my,30%),var(--spot),transparent 60%);transition:background .2s}
+  .vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;box-shadow:inset 0 0 220px rgba(0,0,0,.65)}
+  html[data-theme="light"] .vignette{box-shadow:inset 0 0 200px rgba(120,90,50,.12)}
+  @keyframes drift1{to{transform:translate(12vw,10vh) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-14vw,-8vh) scale(.9)}}
+  .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--red),var(--amber));z-index:80;transform-origin:left;width:100%}
+
+  /* ---------- INTRO: entering the studio ---------- */
+  .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:none}
+  .intro .door{position:absolute;top:0;bottom:0;width:50.5%;background:#050506;transition:transform 1.1s var(--ease) .55s}
+  .intro .door.l{left:0;border-right:1px solid #1d1d22}.intro .door.r{right:0;border-left:1px solid #1d1d22}
+  .intro.open .door.l{transform:translateX(-101%)}.intro.open .door.r{transform:translateX(101%)}
+  .intro .sign{position:relative;z-index:2;text-align:center;transition:opacity .5s .5s}
+  .intro.open .sign{opacity:0}
+  .onair{display:inline-flex;align-items:center;gap:.6rem;font:700 .9rem/1 var(--cond);letter-spacing:.4em;padding:.7rem 1.1rem .7rem 1.3rem;border:2px solid #3a0d09;color:#3a0d09;border-radius:4px;animation:onair 1.6s steps(1) forwards}
+  @keyframes onair{0%{color:#3a0d09;border-color:#3a0d09}30%,100%{color:#fff;border-color:var(--red);background:var(--red);box-shadow:0 0 40px var(--red),0 0 90px rgba(227,23,10,.5)}}
+  .intro small{display:block;margin-top:1rem;color:#77726b;font:500 .75rem var(--cond);letter-spacing:.35em}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .35s,border-color .35s,transform .35s;border-bottom:1px solid transparent}
+  .nav.solid{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav.hide{transform:translateY(-100%)}
+  .nav .wrap{display:flex;align-items:center;gap:1.4rem;height:74px}
+  .logo{font-family:var(--display);font-size:1.9rem;letter-spacing:.06em;text-decoration:none;margin-right:auto}
+  .logo b{color:var(--red);font-weight:400}
+  .links{display:flex;gap:1.6rem;list-style:none}
+  .links a{text-decoration:none;font:500 .9rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);position:relative;padding:.3rem 0}
+  .links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease)}
+  .links a:hover,.links a.on{color:var(--text)}
+  .links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+  .icon-btn{position:relative;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;transition:border-color .3s,transform .3s,box-shadow .3s}
+  .icon-btn:hover{border-color:var(--red);transform:translateY(-2px)}
+  .icon-btn svg{width:20px;height:20px}
+  .mic.live{box-shadow:0 0 0 4px rgba(227,23,10,.15),0 0 24px rgba(227,23,10,.5);border-color:var(--red)}
+  .mic .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.4s infinite}
+  html[data-theme="light"] .mic .dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+  @keyframes blink{50%{opacity:.25}}
+  .badge-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font:700 .7rem/20px var(--body);text-align:center;padding:0 5px}
+  .burger{display:none}
+  @media(max-width:980px){
+    .links{position:fixed;inset:74px 0 auto;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);clip-path:inset(0 0 100% 0);transition:clip-path .5s var(--ease)}
+    .links.open{clip-path:inset(0 0 0 0)}
+    .links a{display:block;padding:1.1rem 4vw;font-size:1.15rem;border-top:1px solid var(--line)}
+    .links a::after{display:none}
+    .burger{display:grid}
   }
 
-  /* HERO */
-  .hero{min-height:100svh;display:grid;align-items:end;padding:0 0 clamp(3rem,7vw,5rem);overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:center/cover no-repeat;filter:saturate(1.1)}
-  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,12,.35) 0%,rgba(11,11,12,.55) 45%,var(--ink) 100%),linear-gradient(90deg,rgba(11,11,12,.85),transparent 70%)}
-  .hero .wrap{position:relative;display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:end}
-  .hero h1{font-size:clamp(4.2rem,14vw,11rem);margin:1rem 0 1.2rem}
-  .hero h1 em{font-style:normal;color:var(--red)}
-  .hero p.lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:40ch;color:#d8d2c8}
-  .hero .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
-  .feat-card{background:rgba(20,20,22,.8);border:1px solid var(--line);backdrop-filter:blur(6px)}
-  .feat-card img{aspect-ratio:1;object-fit:cover;width:100%}
-  .feat-card .fc-body{padding:1.2rem}
-  .feat-card .tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-weight:700}
-  .feat-card h3{font-size:2.2rem;margin:.3rem 0}
-  .feat-stats{display:flex;gap:1.4rem;margin-top:.8rem}
-  .feat-stats b{display:block;font-family:var(--display);font-size:1.4rem;font-weight:400}
-  .feat-stats small{color:var(--mute);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
-  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.feat-card{display:grid;grid-template-columns:120px 1fr}.feat-card img{height:100%}}
+  /* ---------- BUTTONS ---------- */
+  .btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.7rem;font:700 .95rem/1 var(--cond);letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid var(--red);background:var(--red);color:#fff;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .3s;isolation:isolate}
+  .btn::before{content:"";position:absolute;inset:0;background:var(--text);transform:translateY(101%);transition:transform .4s var(--ease);z-index:-1}
+  .btn:hover::before{transform:none}
+  .btn:hover{color:var(--bg);box-shadow:0 10px 40px rgba(227,23,10,.35)}
+  .btn.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+  .btn.small{padding:.7rem 1.1rem;font-size:.8rem}
+  .btn[disabled]{opacity:.45;pointer-events:none}
 
-  /* MARQUEE */
-  .marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--red);color:#fff}
-  .marquee div{display:flex;gap:3rem;white-space:nowrap;padding:.9rem 0;font-family:var(--display);font-size:1.4rem;letter-spacing:.06em;animation:roll 28s linear infinite;width:max-content}
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:grid;align-items:center;padding:110px 0 70px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none;mix-blend-mode:overlay}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+  .hero-pre{font:500 .78rem var(--cond);letter-spacing:.5em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:.8rem}
+  .rec{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:blink 1.2s infinite}
+  .hero-title{font-family:var(--display);font-size:clamp(4.6rem,13vw,12.5rem);line-height:.86;letter-spacing:.04em;margin:1.2rem 0 1.4rem}
+  .glitch{position:relative;display:inline-block}
+  .glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%}
+  .glitch::before{color:var(--red);clip-path:polygon(0 30%,100% 30%,100% 55%,0 55%);animation:glitch1 3.5s infinite}
+  .glitch::after{color:var(--cyan);clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%);animation:glitch2 4s infinite}
+  .glitch.burst::before{animation:burst .45s steps(2) 2}.glitch.burst::after{animation:burst .45s steps(2) reverse 2}
+  .glitch.flicker{animation:flick 6s infinite}
+  @keyframes glitch1{0%,90%,100%{transform:translate(0)}92%{transform:translate(-3px,1px)}94%{transform:translate(3px,-1px)}96%{transform:translate(-2px,0)}}
+  @keyframes glitch2{0%,88%,100%{transform:translate(0)}90%{transform:translate(3px,2px)}93%{transform:translate(-3px,-1px)}95%{transform:translate(2px,1px)}}
+  @keyframes burst{0%{transform:translate(-6px,2px) skewX(8deg)}50%{transform:translate(6px,-3px) skewX(-8deg)}100%{transform:translate(-2px,1px)}}
+  @keyframes flick{0%,97%,100%{opacity:1}97.5%{opacity:.6}98.5%{opacity:1}99%{opacity:.75}}
+  .hero-title .outline{color:transparent;-webkit-text-stroke:2px var(--text)}
+  .hero-sub{font:300 clamp(1rem,2.2vw,1.3rem) var(--cond);letter-spacing:.25em;text-transform:uppercase;color:var(--mute);min-height:1.6em}
+  .caret{display:inline-block;width:.6ch;background:var(--red);animation:blink 1s steps(1) infinite;margin-left:2px}
+  .ctas{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.2rem}
+  .eq{display:flex;align-items:end;gap:4px;height:34px;margin-top:2.6rem}
+  .eq span{width:5px;background:linear-gradient(var(--amber),var(--red));border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+  @keyframes eq{from{height:12%}to{height:100%}}
+  .eq small{margin-left:.8rem;align-self:center;font:500 .75rem var(--cond);letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+
+  .founder-card{position:relative;transform-style:preserve-3d;transition:transform .2s}
+  .founder-card .frame{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .founder-card img{width:100%;aspect-ratio:4/5;max-height:62vh;object-fit:cover;object-position:center 25%;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+  .founder-card:hover img{transform:scale(1.1)}
+  .founder-card .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.85))}
+  .founder-card .cap{position:absolute;left:0;right:0;bottom:0;padding:1.3rem;z-index:2;color:#fff}
+  .founder-card .cap small{font:700 .72rem var(--cond);letter-spacing:.35em;color:var(--red);text-transform:uppercase}
+  .founder-card .cap h3{font-size:clamp(2.2rem,4vw,3rem)}
+  .founder-card .cap p{font:500 .85rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#ddd}
+  .founder-card .tag{position:absolute;top:1rem;left:-1rem;z-index:3;background:var(--red);color:#fff;font:700 .75rem var(--cond);letter-spacing:.3em;padding:.5rem .9rem;transform:translateZ(40px)}
+  .scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 .7rem var(--cond);letter-spacing:.4em;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+  .scroll-cue i{width:1px;height:46px;background:linear-gradient(var(--red),transparent);animation:cue 2s infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.founder-card{max-width:420px}.scroll-cue{display:none}}
+
+  .marquee{overflow:hidden;background:var(--red);color:#fff;border-block:1px solid var(--red)}
+  .marquee div{display:flex;width:max-content;animation:roll 30s linear infinite;font:400 1.7rem/1 var(--display);letter-spacing:.08em;padding:.95rem 0;gap:2.5rem;white-space:nowrap}
+  .marquee:hover div{animation-play-state:paused}
   @keyframes roll{to{transform:translateX(-50%)}}
-  @media(prefers-reduced-motion:reduce){.marquee div{animation:none}}
 
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-  .about-grid p{color:#d8d2c8;margin-bottom:1.1rem;font-size:1.05rem}
-  .about-grid .kicker{font-family:var(--display);font-size:clamp(1.6rem,3vw,2.2rem);text-transform:uppercase;color:var(--bone);line-height:1.1}
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:2rem}
-  .stats div{padding:1.4rem 0}
-  .stats b{font-family:var(--display);font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--red);display:block;line-height:1}
-  .stats small{color:var(--mute);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
-  @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+  /* ---------- REVEAL TRANSITIONS ---------- */
+  [data-reveal]{transition:opacity .9s var(--ease),transform .9s var(--ease),clip-path 1.1s var(--ease),filter .9s var(--ease)}
+  [data-reveal="up"]{opacity:0;transform:translateY(40px)}
+  [data-reveal="left"]{opacity:0;transform:translateX(-50px)}
+  [data-reveal="right"]{opacity:0;transform:translateX(50px)}
+  [data-reveal="scale"]{opacity:0;transform:scale(.92);filter:blur(6px)}
+  [data-reveal="wipe"]{clip-path:inset(0 100% 0 0)}
+  [data-reveal].in{opacity:1;transform:none;clip-path:inset(0 0 0 0);filter:none}
+  .split span{display:inline-block;opacity:0;transform:translateY(60%) rotate(4deg);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+  .split.in span{opacity:1;transform:none}
 
-  /* ARTISTS */
-  .artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .artist{background:var(--ink);position:relative;overflow:hidden;cursor:pointer}
-  .artist img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .6s,filter .6s;filter:grayscale(.35)}
-  .artist:hover img,.artist:focus-within img{transform:scale(1.05);filter:none}
-  .artist .meta{position:absolute;inset:auto 0 0;padding:1.2rem;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-  .artist h3{font-size:1.9rem}
-  .artist .genres{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  .artist .badge{position:absolute;top:1rem;left:1rem;background:var(--red);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.16em;padding:.35rem .6rem;text-transform:uppercase}
-  .artist .badge.up{background:var(--bone);color:var(--ink)}
-  .artist button{all:unset;position:absolute;inset:0}
-  .artist button:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+  /* ---------- FOUNDER ---------- */
+  .founder{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+  .founder .portrait{position:relative}
+  .founder .portrait img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;filter:grayscale(.15) contrast(1.05)}
+  .founder .portrait::before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--red);z-index:-1}
+  .founder .role{font:700 1rem var(--cond);letter-spacing:.3em;text-transform:uppercase;color:var(--red);margin:1rem 0 1.4rem}
+  .founder p{color:var(--mute);font-size:1.08rem;margin-bottom:1rem;max-width:56ch}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:2rem;border-top:1px solid var(--line)}
+  .facts div{padding:1.2rem 0}
+  .facts b{display:block;font:400 clamp(2.4rem,5vw,3.6rem)/1 var(--display);color:var(--text)}
+  .facts small{font:500 .75rem var(--cond);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+  @media(max-width:860px){.founder{grid-template-columns:1fr}}
 
-  /* EVENTS */
-  .ev{display:grid;grid-template-columns:110px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--line)}
-  .ev:last-child{border-bottom:1px solid var(--line)}
-  .ev .date b{font-family:var(--display);font-size:3rem;font-weight:400;line-height:1;display:block}
-  .ev .date small{color:var(--mute);text-transform:uppercase;letter-spacing:.14em;font-size:.72rem}
-  .ev h3{font-size:clamp(1.4rem,3vw,2rem)}
-  .ev .venue{color:var(--mute);font-size:.95rem}
-  .ev .tags span{display:inline-block;border:1px solid var(--line);font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;padding:.25rem .5rem;margin:.5rem .4rem 0 0;color:var(--mute)}
-  .ev.past{opacity:.55}
-  .ev .pill{font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:.6rem 1rem;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-  .empty{border:1px dashed var(--line);padding:2rem;text-align:center;color:var(--mute);margin-bottom:2.5rem}
-  .empty strong{display:block;font-family:var(--display);font-weight:400;font-size:1.8rem;color:var(--bone);text-transform:uppercase;margin-bottom:.3rem}
-  .past-label{margin:0 0 .5rem;color:var(--mute);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
-  @media(max-width:640px){.ev{grid-template-columns:70px 1fr}.ev .date b{font-size:2.2rem}.ev .act{grid-column:2}}
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem)}
+  .about p{color:var(--mute);font-size:1.08rem;margin-bottom:1rem}
+  .kicker{font:400 clamp(2rem,4vw,3rem)/1 var(--display);color:var(--text)!important;letter-spacing:.04em}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:2.4rem}
+  .stats div{background:var(--bg);padding:1.6rem 1.2rem}
+  .stats b{display:block;font:400 clamp(2.6rem,6vw,4.4rem)/1 var(--display);color:var(--red)}
+  .stats small{font:500 .75rem var(--cond);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
 
-  /* MERCH */
-  .merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.4rem}
-  .item{background:var(--ink-2);border:1px solid var(--line);display:flex;flex-direction:column}
-  .item .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#1b1b1e}
-  .item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-  .item:hover .ph img{transform:scale(1.05)}
-  .item .ph .new{position:absolute;top:.8rem;left:.8rem;background:var(--red);color:#fff;font-size:.65rem;font-weight:800;letter-spacing:.16em;padding:.3rem .55rem}
-  .item .ph .sample{position:absolute;bottom:.6rem;right:.6rem;background:rgba(0,0,0,.65);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .45rem;color:#ccc}
-  .item .body{padding:1.1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
-  .item h3{font-family:var(--body);font-weight:800;text-transform:none;font-size:1.05rem;letter-spacing:0}
-  .item p{color:var(--mute);font-size:.88rem;flex:1}
-  .item .row{display:flex;justify-content:space-between;align-items:center;margin-top:.8rem}
-  .item .price{font-family:var(--display);font-size:1.6rem}
-  .item a.mini{font-size:.7rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red);text-decoration:none}
+  /* ---------- CHIPS / TABS ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+  .chip{border:1px solid var(--line);background:transparent;padding:.55rem 1rem;font:500 .8rem/1 var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer;transition:all .25s}
+  .chip:hover{color:var(--text);border-color:var(--text)}
+  .chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
 
-  /* GALLERY */
+  /* ---------- ROSTER ---------- */
+  .roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.2rem}
+  .artist{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .4s,opacity .4s}
+  .artist:hover{box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 0 1px var(--red)}
+  .artist img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.5) brightness(.9);transition:filter .6s,transform .8s var(--ease)}
+  .artist:hover img{filter:none;transform:scale(1.06)}
+  .artist .meta{position:absolute;left:0;right:0;bottom:0;padding:1.3rem;background:linear-gradient(transparent,rgba(0,0,0,.92));color:#fff;transform:translateZ(30px)}
+  .artist h3{font-size:2.3rem}
+  .artist .g{font:500 .78rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:#cfc9c0}
+  .artist .pill{position:absolute;top:1rem;left:1rem;background:var(--red);color:#fff;font:700 .7rem var(--cond);letter-spacing:.25em;padding:.35rem .6rem;text-transform:uppercase}
+  .artist .vids{position:absolute;top:1rem;right:1rem;background:rgba(0,0,0,.65);color:#fff;font:700 .7rem var(--cond);letter-spacing:.15em;padding:.35rem .6rem;display:flex;gap:.35rem;align-items:center}
+  .artist .open{all:unset;position:absolute;inset:0;z-index:3}
+  .artist .open:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
+  .fade-swap{animation:swap .5s var(--ease)}
+  @keyframes swap{from{opacity:0;transform:translateY(16px)}}
+
+  /* ---------- MODAL / DRAWER ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);z-index:120;display:grid;place-items:center;padding:3vw;animation:fade .3s}
+  @keyframes fade{from{opacity:0}}
+  .modal{position:relative;width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--bg-2);border:1px solid var(--line);display:grid;grid-template-columns:.85fr 1.15fr;animation:pop .45s var(--ease)}
+  @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}}
+  .modal img.side{width:100%;height:100%;object-fit:cover;min-height:340px}
+  .modal .in{padding:2rem}
+  .modal h3{font-size:3.4rem;margin:.5rem 0 1rem}
+  .modal p{color:var(--mute)}
+  .x{position:absolute;top:.8rem;right:.8rem;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.3rem}
+  .mini-vids{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1.3rem}
+  @media(max-width:760px){.modal{grid-template-columns:1fr}.modal img.side{max-height:300px;min-height:0}}
+  .drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg-2);border-left:1px solid var(--line);z-index:130;display:flex;flex-direction:column;animation:slide .45s var(--ease)}
+  @keyframes slide{from{transform:translateX(100%)}}
+  .drawer header{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.4rem;border-bottom:1px solid var(--line)}
+  .drawer header h3{font-size:2rem}
+  .drawer .list{flex:1;overflow:auto;padding:1rem 1.4rem}
+  .line-item{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--line)}
+  .line-item img{width:64px;height:76px;object-fit:cover}
+  .qty{display:flex;align-items:center;border:1px solid var(--line)}
+  .qty button{width:30px;height:30px;background:none;border:0;cursor:pointer}
+  .drawer footer{padding:1.3rem 1.4rem;border-top:1px solid var(--line);display:grid;gap:.8rem}
+  .total{display:flex;justify-content:space-between;font:400 1.8rem var(--display)}
+
+  /* ---------- VIDEOS ---------- */
+  .vid-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem}
+  .player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
+  .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .5s,transform 1s var(--ease)}
+  .poster:hover img{filter:brightness(.8);transform:scale(1.03)}
+  .play{position:relative;width:86px;height:86px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(227,23,10,.6);animation:pulse 2s infinite}
+  .play::after{content:"";border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+  @keyframes pulse{70%{box-shadow:0 0 0 26px rgba(227,23,10,0)}100%{box-shadow:0 0 0 0 rgba(227,23,10,0)}}
+  .now{margin-top:1rem}
+  .now h3{font-size:2.2rem}
+  .now p{color:var(--mute);font:500 .85rem var(--cond);letter-spacing:.2em;text-transform:uppercase}
+  .playlist{display:flex;flex-direction:column;gap:.6rem;max-height:560px;overflow:auto;padding-right:.3rem}
+  .pl{display:grid;grid-template-columns:140px 1fr;gap:.9rem;align-items:center;padding:.5rem;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:left;transition:border-color .3s,transform .3s}
+  .pl:hover{transform:translateX(4px);border-color:var(--text)}
+  .pl[aria-current="true"]{border-color:var(--red);box-shadow:inset 3px 0 0 var(--red)}
+  .pl img{width:140px;aspect-ratio:16/9;object-fit:cover}
+  .pl b{display:block;font:600 .95rem/1.25 var(--body)}
+  .pl small{font:500 .72rem var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+  .yt-note{margin-top:1rem;font-size:.8rem;color:var(--mute)}
+  @media(max-width:900px){.vid-grid{grid-template-columns:1fr}.pl{grid-template-columns:120px 1fr}.pl img{width:120px}}
+
+  /* ---------- SHOWS ---------- */
+  .next{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;padding:2rem;border:1px solid var(--red);background:linear-gradient(120deg,rgba(227,23,10,.14),transparent 60%);margin-bottom:2rem}
+  .count{display:flex;gap:1rem}
+  .count div{text-align:center;min-width:64px}
+  .count b{display:block;font:400 3rem/1 var(--display)}
+  .count small{font:500 .7rem var(--cond);letter-spacing:.25em;color:var(--mute);text-transform:uppercase}
+  .show-bar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem}
+  .show{display:grid;grid-template-columns:110px 90px 1fr auto;gap:1.4rem;align-items:center;padding:1.3rem 0;border-top:1px solid var(--line);transition:background .3s,padding .3s}
+  .show:hover{background:color-mix(in srgb,var(--card) 70%,transparent);padding-inline:1rem}
+  .show:last-child{border-bottom:1px solid var(--line)}
+  .show .d b{display:block;font:400 3.2rem/1 var(--display)}
+  .show .d small{font:500 .75rem var(--cond);letter-spacing:.2em;color:var(--mute);text-transform:uppercase}
+  .show .thumb{width:90px;height:90px;object-fit:cover;border:1px solid var(--line)}
+  .show .thumb.blank{display:grid;place-items:center;font:400 1.6rem var(--display);color:var(--mute);background:var(--card)}
+  .show h3{font-size:clamp(1.6rem,3vw,2.2rem)}
+  .show .v{color:var(--mute)}
+  .show .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.4rem}
+  .show .tags span{font:500 .68rem var(--cond);letter-spacing:.18em;text-transform:uppercase;border:1px solid var(--line);padding:.2rem .5rem;color:var(--mute)}
+  .show .acts{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+  .show.past{opacity:.6}
+  .empty{border:1px dashed var(--line);padding:2.4rem;text-align:center;color:var(--mute)}
+  .empty b{display:block;font:400 2.2rem var(--display);color:var(--text)}
+  @media(max-width:760px){.show{grid-template-columns:70px 1fr}.show .thumb{display:none}.show .acts{grid-column:1/-1;justify-content:flex-start}.next{grid-template-columns:1fr}}
+
+  /* ---------- MERCH ---------- */
+  .merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem}
+  .item{background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s}
+  .item:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(0,0,0,.25)}
+  .item .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg-2)}
+  .item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+  .item:hover .ph img{transform:scale(1.07)}
+  .item .new{position:absolute;top:.8rem;left:.8rem;background:var(--red);color:#fff;font:700 .7rem var(--cond);letter-spacing:.2em;padding:.3rem .55rem}
+  .item .sample{position:absolute;bottom:.6rem;right:.6rem;background:rgba(0,0,0,.65);color:#ddd;font:500 .62rem var(--cond);letter-spacing:.15em;text-transform:uppercase;padding:.25rem .5rem}
+  .item .body{padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+  .item h3{font:700 1.08rem var(--body);letter-spacing:0}
+  .item p{color:var(--mute);font-size:.9rem;flex:1}
+  .item .price{font:400 2rem/1 var(--display)}
+  .sizes{display:flex;gap:.3rem;flex-wrap:wrap}
+  .sizes button{min-width:38px;height:34px;border:1px solid var(--line);background:transparent;cursor:pointer;font:600 .8rem var(--body)}
+  .sizes button[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+
+  /* ---------- GALLERY ---------- */
   .gallery{columns:3 260px;column-gap:1rem}
-  .gallery figure{break-inside:avoid;margin-bottom:1rem;position:relative;cursor:zoom-in;overflow:hidden;background:var(--ink-2)}
-  .gallery img{width:100%;transition:transform .6s}
-  .gallery figure:hover img{transform:scale(1.04)}
-  .gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;font-size:.65rem;font-weight:800;letter-spacing:.2em;background:var(--ink);padding:.3rem .55rem}
+  .gallery figure{break-inside:avoid;margin-bottom:1rem;position:relative;overflow:hidden;background:var(--card);cursor:zoom-in}
+  .gallery img{width:100%;transition:transform .9s var(--ease),filter .6s}
+  .gallery figure:hover img{transform:scale(1.05)}
+  .gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;background:var(--bg);color:var(--text);font:700 .7rem var(--cond);letter-spacing:.25em;padding:.3rem .6rem}
   .gallery button{all:unset;position:absolute;inset:0}
   .gallery button:focus-visible{outline:2px solid var(--red);outline-offset:-4px}
-  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;place-items:center;z-index:100;padding:4vw}
-  .lightbox.on{display:grid}
-  .lightbox img{max-height:86vh;width:auto;box-shadow:0 30px 80px #000}
-  .lightbox .x{position:absolute;top:1rem;right:1rem;background:none;border:1px solid var(--line);color:var(--bone);width:48px;height:48px;font-size:1.6rem;cursor:pointer}
+  .lightbox{position:fixed;inset:0;z-index:150;background:rgba(0,0,0,.94);display:grid;place-items:center;animation:fade .3s}
+  .lightbox img{max-width:88vw;max-height:84vh;object-fit:contain;animation:pop .4s var(--ease)}
+  .lightbox .cap{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;color:#bbb;font:500 .85rem var(--cond);letter-spacing:.2em}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.5);color:#fff;font-size:1.5rem;cursor:pointer}
+  .lb-nav.prev{left:2vw}.lb-nav.nextb{right:2vw}
 
-  /* ARTIST MODAL */
-  dialog{margin:auto;max-width:min(860px,94vw);background:var(--ink-2);color:var(--bone);border:1px solid var(--line);padding:0}
-  dialog::backdrop{background:rgba(0,0,0,.8)}
-  .dlg{display:grid;grid-template-columns:1fr 1.2fr}
-  .dlg img{width:100%;height:100%;object-fit:cover;max-height:560px}
-  .dlg .in{padding:2rem}
-  .dlg h3{font-size:3rem;margin:.4rem 0 1rem}
-  .dlg p{color:#d8d2c8}
-  .dlg .close{position:absolute;top:.6rem;right:.6rem;background:var(--ink);border:1px solid var(--line);color:var(--bone);width:42px;height:42px;font-size:1.4rem;cursor:pointer}
-  @media(max-width:700px){.dlg{grid-template-columns:1fr}.dlg img{max-height:300px}}
+  /* ---------- BOOKING ---------- */
+  .book{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem)}
+  .feat{display:flex;gap:1rem;padding:1.3rem 0;border-top:1px solid var(--line)}
+  .feat b{font:400 1.6rem var(--display);color:var(--red);min-width:2.4rem}
+  .feat h3{font:700 1.05rem var(--body);letter-spacing:0;margin-bottom:.2rem}
+  .feat p{color:var(--mute);font-size:.95rem}
+  .form{background:var(--card);border:1px solid var(--line);padding:clamp(1.4rem,4vw,2.4rem)}
+  .steps{display:flex;gap:.4rem;margin-bottom:1.6rem}
+  .steps i{flex:1;height:4px;background:var(--line);position:relative;overflow:hidden}
+  .steps i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .steps i.on::after{transform:none}
+  .step-title{font:500 .8rem var(--cond);letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:1rem}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1rem;animation:swap .45s var(--ease)}
+  .fields .full{grid-column:1/-1}
+  label{display:block;font:600 .75rem var(--cond);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
+  input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);padding:.9rem 1rem;font:inherit;border-radius:0;transition:border-color .25s,box-shadow .25s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(227,23,10,.15)}
+  .type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+  .type-grid button{border:1px solid var(--line);background:var(--bg);padding:1rem .6rem;cursor:pointer;font:600 .85rem var(--body);transition:all .25s}
+  .type-grid button[aria-pressed="true"]{border-color:var(--red);background:rgba(227,23,10,.12);color:var(--text)}
+  .form-actions{display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;flex-wrap:wrap}
+  .err{color:var(--red);font-size:.85rem;margin-top:.8rem}
+  .summary{display:grid;gap:.4rem;font-size:.95rem}
+  .summary div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.45rem 0}
+  .summary span{color:var(--mute)}
+  @media(max-width:860px){.book{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.type-grid{grid-template-columns:1fr 1fr}}
 
-  /* BOOKINGS */
-  .book{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem)}
-  .feature{display:flex;gap:1rem;padding:1.2rem 0;border-top:1px solid var(--line)}
-  .feature b{font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--red);min-width:2.2rem}
-  .feature h3{font-family:var(--body);font-weight:800;font-size:1rem;text-transform:none;letter-spacing:0;margin-bottom:.2rem}
-  .feature p{color:var(--mute);font-size:.92rem}
-  form{background:var(--ink-2);border:1px solid var(--line);padding:clamp(1.4rem,4vw,2.4rem);display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-  form .full{grid-column:1/-1}
-  label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:.4rem}
-  input,select,textarea{width:100%;background:var(--ink);border:1px solid var(--line);color:var(--bone);padding:.9rem 1rem;font:inherit;border-radius:0}
-  input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none}
-  .note{font-size:.82rem;color:var(--mute)}
-  @media(max-width:860px){.book{grid-template-columns:1fr}form{grid-template-columns:1fr}}
-
-  /* CONTACT + FOOTER */
+  /* ---------- CONTACT / FOOTER ---------- */
   .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
-  .contact > div{background:var(--ink);padding:1.6rem}
-  .contact h3{font-family:var(--body);font-size:.72rem;font-weight:700;letter-spacing:.2em;color:var(--red);margin-bottom:.8rem}
-  .contact p,.contact a{color:#d8d2c8;text-decoration:none;font-size:.98rem}
+  .contact>div{background:var(--bg);padding:1.7rem}
+  .contact h3{font:700 .75rem var(--cond);letter-spacing:.3em;color:var(--red);margin-bottom:.8rem}
+  .contact a{text-decoration:none}
   .contact a:hover{color:var(--red)}
-  .socials{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
-  .socials span,.socials a{border:1px solid var(--line);padding:.35rem .6rem;font-size:.75rem}
-  footer{border-top:1px solid var(--line);padding:3rem 0 6rem;color:var(--mute);font-size:.82rem}
-  footer .big{font-family:var(--display);font-size:clamp(4rem,16vw,13rem);line-height:.8;color:#1a1a1d;letter-spacing:.02em;margin-bottom:2rem;user-select:none}
+  .contact p{color:var(--mute)}
+  .socials{display:flex;flex-wrap:wrap;gap:.5rem}
+  .socials>*{border:1px solid var(--line);padding:.35rem .65rem;font-size:.8rem;color:var(--mute)}
+  footer{border-top:1px solid var(--line);padding:3rem 0 5rem;color:var(--mute);font-size:.85rem}
+  footer .big{font:400 clamp(5rem,20vw,16rem)/.8 var(--display);color:transparent;-webkit-text-stroke:1px var(--line);margin-bottom:2rem;user-select:none;letter-spacing:.05em}
   footer .cols{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-  footer a{color:var(--mute)}
-  .credits{margin-top:1rem;font-size:.72rem;line-height:1.7}
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+  .credits{margin-top:1rem;font-size:.75rem;line-height:1.8}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:.9rem 1.4rem;font:600 .9rem var(--body);z-index:160;animation:toast .4s var(--ease)}
+  @keyframes toast{from{opacity:0;transform:translate(-50%,20px)}}
+  .to-top{position:fixed;right:20px;bottom:20px;z-index:55;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+  .to-top.show{opacity:1;pointer-events:auto}
+  .fab{position:fixed;left:20px;bottom:20px;z-index:56;box-shadow:0 12px 40px rgba(227,23,10,.45);animation:toast .4s var(--ease)}
+  .fab svg{width:18px;height:18px}
+  .loading{min-height:100vh;display:grid;place-items:center;font:500 .9rem var(--cond);letter-spacing:.4em;color:var(--mute)}
+
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    [data-reveal],.split span{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}
+  }
 </style>
+<script>
+  // Apply the saved light/dark choice before the page paints (no flash)
+  try{ var t = localStorage.getItem('goat-theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+</script>
 </head>
 <body>
 
-<!-- ===================== NAVIGATION ===================== -->
-<header class="nav" id="nav">
-  <div class="wrap">
-    <a href="#top" class="logo" aria-label="GOAT Records home">GOAT<span>.</span>RECORDS</a>
-    <nav aria-label="Main">
-      <ul id="menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#artists">Artists</a></li>
-        <li><a href="#events">Shows</a></li>
-        <li><a href="#merch">Merch</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a href="#bookings" class="btn">Book an artist</a>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  </div>
-</header>
-
-<main id="top">
-<!-- ===================== HERO ===================== -->
-<section class="hero grain" aria-label="Introduction">
-  <div class="hero-bg" id="heroBg" role="img" aria-label="Performer on a red-lit stage"></div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow" id="heroEyebrow">Paarl · Western Cape · Est. 2020</span>
-      <h1>Built for <em>Greatness.</em></h1>
-      <p class="lead" id="heroLead">Powered by sound. A record label from Paarl that signs, develops and books the new voices of South African rap, R&amp;B and club music.</p>
-      <div class="ctas">
-        <a href="#bookings" class="btn">Book an artist →</a>
-        <a href="#artists" class="btn ghost">Meet the roster</a>
-      </div>
-    </div>
-    <aside class="feat-card" id="featured" aria-label="Featured artist"></aside>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
-
-<!-- ===================== ABOUT ===================== -->
-<section id="about">
-  <div class="wrap about-grid reveal">
-    <div>
-      <span class="eyebrow">About the label</span>
-      <h2 style="margin-top:1rem">We don't chase charts.<br>We create them.</h2>
-      <div class="stats" id="stats"></div>
-    </div>
-    <div id="aboutText"></div>
-  </div>
-</section>
-
-<!-- ===================== ARTISTS ===================== -->
-<section id="artists" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">The roster</span><h2 style="margin-top:1rem">Our Artists</h2></div>
-      <p>Tap an artist to read their story.</p>
-    </div>
-    <div class="artists" id="artistGrid"></div>
-  </div>
-</section>
-
-<!-- ===================== EVENTS ===================== -->
-<section id="events" style="background:var(--ink-2)">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Live</span><h2 style="margin-top:1rem">Shows &amp; Tours</h2></div>
-      <p>Shows move to "Past shows" by themselves once their date has gone by.</p>
-    </div>
-    <div id="eventList"></div>
-  </div>
-</section>
-
-<!-- ===================== MERCH ===================== -->
-<section id="merch">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Official store</span><h2 style="margin-top:1rem">Merch</h2></div>
-      <p>Rep the label. Order on email or WhatsApp. Delivery anywhere in South Africa.</p>
-    </div>
-    <div class="merch" id="merchGrid"></div>
-  </div>
-</section>
-
-<!-- ===================== GALLERY ===================== -->
-<section id="gallery" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div><span class="eyebrow">Behind the sound</span><h2 style="margin-top:1rem">Gallery</h2></div>
-    </div>
-    <div class="gallery" id="galleryGrid"></div>
-  </div>
-</section>
-
-<!-- ===================== BOOKINGS ===================== -->
-<section id="bookings" style="background:var(--ink-2)">
-  <div class="wrap book">
-    <div class="reveal">
-      <span class="eyebrow">Bookings</span>
-      <h2 style="margin:1rem 0 1.5rem">Bring GOAT to your stage</h2>
-      <div id="bookFeatures"></div>
-    </div>
-    <form id="bookForm" class="reveal" novalidate>
-      <div><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
-      <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
-      <div><label for="f-type">Event type</label>
-        <select id="f-type" name="type" required>
-          <option value="" disabled selected>Select type</option>
-          <option>Club Night</option><option>Festival</option><option>Private Event</option>
-          <option>Corporate Event</option><option>Brand Partnership</option><option>Other</option>
-        </select></div>
-      <div><label for="f-date">Event date</label><input id="f-date" name="date" type="date"></div>
-      <div><label for="f-artist">Artist wanted</label><select id="f-artist" name="artist"><option>Any / not sure</option></select></div>
-      <div><label for="f-budget">Budget range</label>
-        <select id="f-budget" name="budget">
-          <option value="" disabled selected>Select range</option>
-          <option>R5,000 – R15,000</option><option>R15,000 – R50,000</option>
-          <option>R50,000 – R150,000</option><option>R150,000+</option>
-        </select></div>
-      <div class="full"><label for="f-venue">Venue &amp; town</label><input id="f-venue" name="venue"></div>
-      <div class="full"><label for="f-msg">Tell us about the event</label><textarea id="f-msg" name="msg" rows="4"></textarea></div>
-      <div class="full" style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
-        <button class="btn" type="submit">Send booking request</button>
-        <span class="note" id="formNote">Opens your email app with everything filled in. We reply within 48 hours.</span>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- ===================== CONTACT ===================== -->
-<section id="contact">
-  <div class="wrap">
-    <div class="sec-head reveal"><div><span class="eyebrow">Get in touch</span><h2 style="margin-top:1rem">Contact</h2></div></div>
-    <div class="contact reveal" id="contactGrid"></div>
-  </div>
-</section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="big" aria-hidden="true">GOAT</div>
-    <div class="cols">
-      <span>© <span id="yr"></span> GOAT Records · Paarl, Western Cape</span>
-      <span>Concept demo prepared by <a href="https://www.intersacks.co.za">InterSacks Digital</a> for GOAT Records</span>
-    </div>
-    <p class="credits" id="credits"></p>
-  </div>
-</footer>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
-  <button class="x" id="lbClose" aria-label="Close">×</button>
-  <img id="lbImg" alt="">
-</div>
-<dialog id="artistDlg" aria-labelledby="dlgName"><div class="dlg" id="dlgBody"></div></dialog>
-
-<script>
-/* =====================================================================
-   SITE CONTENT — EDIT HERE
-   Everything below is plain text. Change what is between the "quotes".
-   Images: put new photos in the "img" folder next to this file and
-   write their file name, e.g. "img/new-photo.webp".
-   ===================================================================== */
-const SITE = {
-  label: {
-    name: "GOAT Records",
-    established: 2020,
-    location: "Paarl, Western Cape, South Africa",
-    about: [
+<!-- =====================================================================
+     SITE CONTENT — EDIT HERE
+     This is plain data. Change the text between the "quotes".
+     Photos written as "img/name.webp" live in the img folder of this demo.
+     ===================================================================== -->
+<script type="application/json" id="site-content">
+{
+  "label": {
+    "name": "GOAT Records",
+    "tagline": "Built for Greatness. Powered by Sound.",
+    "established": 2020,
+    "location": "Paarl, Western Cape, South Africa",
+    "about": [
       "GOAT RECORDS was born from one relentless vision: to build the most dominant music label on the continent. We don't chase charts — we create them. Founded by artists, for artists, we operate at the intersection of raw talent and strategic excellence.",
-      "From underground cyphers to main-stage headliners, every act we sign carries the GOAT standard — unbothered, undeniable, and undeniably elite. Our roster spans hip-hop, Afrobeats, electronic, and beyond."
+      "From underground cyphers to main-stage headliners, every act we sign carries the GOAT standard — unbothered, undeniable, and undeniably elite."
     ],
-    kicker: "We don't just sign artists. We build legacies.",
-    // [confirm] these three numbers come from the original site. Check they are still accurate.
-    stats: [ ["40+","Artists signed"], ["200M","Global streams"], ["80+","Events per year"] ],
-    contact: {
-      generalEmail: "info@goatrecords.co.za",
-      bookingsEmail: "bookings@goatrecords.co.za",
-      // The original site showed +27 21 000 0000, which is a placeholder, so it is hidden here.
-      // Add the real number like this: "+27 82 123 4567". The call and WhatsApp buttons will appear on their own.
-      phone: "",
-      hours: [ ["Mon – Fri","9:00 – 18:00"], ["Saturday","10:00 – 14:00"], ["Sunday","Closed"] ]
+    "kicker": "We don't just sign artists. We build legacies.",
+    "stats": [
+      { "value": 40, "suffix": "+", "label": "Artists signed" },
+      { "value": 200, "suffix": "M", "label": "Global streams" },
+      { "value": 80, "suffix": "+", "label": "Events per year" }
+    ],
+    "contact": {
+      "generalEmail": "info@goatrecords.co.za",
+      "bookingsEmail": "bookings@goatrecords.co.za",
+      "phone": "",
+      "hours": [["Mon – Fri", "9:00 – 18:00"], ["Saturday", "10:00 – 14:00"], ["Sunday", "Closed"]]
     },
-    // Add the real link in "url" when you have it. Without a link only the handle is shown.
-    socials: [
-      { name:"Instagram", handle:"@goatrecordssa", url:"" },
-      { name:"X / Twitter", handle:"@goatrecords", url:"" },
-      { name:"YouTube", handle:"GOAT RECORDS Official", url:"" },
-      { name:"TikTok", handle:"@goatrecords", url:"" },
-      { name:"Spotify", handle:"GOAT Records on Spotify", url:"" }
+    "socials": [
+      { "name": "Instagram", "handle": "@goatrecordssa", "url": "" },
+      { "name": "X / Twitter", "handle": "@goatrecords", "url": "" },
+      { "name": "YouTube", "handle": "GOAT RECORDS Official", "url": "" },
+      { "name": "TikTok", "handle": "@goatrecords", "url": "" },
+      { "name": "Spotify", "handle": "GOAT Records on Spotify", "url": "" }
     ]
   },
 
-  // Hero background photo (Unsplash, credited in the footer)
-  heroImage: "https://images.unsplash.com/photo-1573460532456-55c00b654160?auto=format&fit=crop&w=1800&q=70",
+  "founder": {
+    "name": "Justin Yak Energy",
+    "role": "Founder & Manager",
+    "image": "img/young-og.webp",
+    "bio": [
+      "Justin Yak Energy is the founder of GOAT Records and the manager behind its roster.",
+      "From Paarl, he runs the label day to day: signing artists, steering their releases and putting GOAT on stages across the Western Cape."
+    ]
+  },
 
-  // ARTISTS — the one with featured:true shows in the hero card
-  artists: [
-    { name:"LUDA G", status:"Signed", featured:true, rank:"★ #1 Lead Artist", genres:["Rap","Hip-Hop"], location:"Paarl, SA", image:"img/luda-g.webp",
-      bio:"Born and raised in the streets of Paarl, LUDA G is the cornerstone of GOAT RECORDS. His razor-sharp lyricism, cinematic delivery, and relentless work ethic have made him the face of a new generation of South African rap.",
-      stats:[["50+","Tracks"],["50K+","Monthly listeners"],["3","Years active"]] },
-    { name:"DJ-LES", status:"Signed", genres:["Hip-Hop","R&B","Amapiano"], location:"South Africa", image:"img/dj-les.webp",
-      bio:"Multi-platinum selling artist with a signature Afro-fusion sound. 3 albums, 40M+ streams and counting." },
-    { name:"KAY_MEDUSA", status:"Signed", genres:["Hip-Hop","Rap"], location:"South Africa", image:"img/kay-medusa.webp",
-      bio:"Making history as the first female rapper in SA under the GOAT RECORDS banner. Untouchable flow and groundbreaking energy." },
-    { name:"GEO FLAME", status:"Signed", genres:["R&B","Soul"], location:"Paarl, SA", image:"img/geo-flame.webp",
-      bio:"Hailing from Paarl, Geo Flame brings the smoothest R&B and soul to the label. His vocal depth and emotional delivery are unmatched." },
-    { name:"YOUNG OG CPT", status:"Signed", genres:["Rap","Soul"], location:"Cape Town, SA", image:"img/young-og-cpt.webp",
-      bio:"The perfect blend of raw rap energy and smooth soul. Young brings a unique and versatile sound to the GOAT roster." },
-    { name:"YOUNG OG", status:"Signed", genres:["Rap","Hip-Hop","R&B"], location:"South Africa", image:"img/young-og.webp",
-      bio:"A versatile powerhouse who effortlessly bridges the gap between hard-hitting rap verses and melodic R&B hooks." },
-    { name:"BLXCKOUT", status:"Upcoming", genres:["Gqom","Club"], location:"South Africa", image:"img/midnight-frequencies.webp",
-      bio:"Pure Durban energy meeting next-level production. The clubs shut down when BLXCKOUT drops a set." }
+  "artists": [
+    { "id": "luda-g", "name": "LUDA G", "status": "Lead Artist", "genres": ["Rap", "Hip-Hop"], "location": "Paarl, SA", "image": "img/luda-g.webp",
+      "bio": "Born and raised in the streets of Paarl, LUDA G is the cornerstone of GOAT RECORDS. His razor-sharp lyricism, cinematic delivery, and relentless work ethic have made him the face of a new generation of South African rap." },
+    { "id": "kay-medusa", "name": "KAY_MEDUSA", "status": "Signed", "genres": ["Hip-Hop", "Rap"], "location": "South Africa", "image": "img/kay-medusa.webp",
+      "bio": "Making history as the first female rapper in SA under the GOAT RECORDS banner. Untouchable flow and groundbreaking energy." },
+    { "id": "geo-flame", "name": "GEO FLAME", "status": "Signed", "genres": ["R&B", "Soul"], "location": "Paarl, SA", "image": "img/geo-flame.webp",
+      "bio": "Hailing from Paarl, Geo Flame brings the smoothest R&B and soul to the label. His vocal depth and emotional delivery are unmatched." },
+    { "id": "young-og-cpt", "name": "YOUNG OG CPT", "status": "Signed", "genres": ["Rap", "Soul"], "location": "Cape Town, SA", "image": "img/young-og-cpt.webp",
+      "bio": "The perfect blend of raw rap energy and smooth soul. Young brings a unique and versatile sound to the GOAT roster." }
   ],
 
-  // EVENTS — date format YYYY-MM-DD. Set ticketUrl to a Quicket/Howler link to show a "Get tickets" button.
-  events: [
-    { title:"GOAT Records Showcase", date:"2026-04-04", venue:"Pearl Valley, Paarl", tags:["Live Show","All Artists"], ticketUrl:"" },
-    { title:"LUDA G — Paarl Homecoming", date:"2026-04-12", venue:"Bolandse Kloof, Paarl", tags:["Headline","Rap"], ticketUrl:"" },
-    { title:"DÆMON B2B Set", date:"2026-04-25", venue:"Fabric, London", tags:["DJ Set","Electronic"], soldOut:true, ticketUrl:"" },
-    { title:"RXGE — Rage Tour", date:"2026-05-09", venue:"Lyric Theatre, Johannesburg", tags:["Trap","Tour"], ticketUrl:"" },
-    { title:"ZΛRΛ NOIR — Debut Showcase", date:"2026-05-22", venue:"The Grand, Nairobi", tags:["R&B","Debut"], ticketUrl:"" },
-    { title:"GOAT Records Festival", date:"2026-06-14", venue:"Dal Josaphat Oval, Paarl", tags:["Festival","All Roster","Outdoor"], ticketUrl:"" }
+  "videos": [
+    { "youtubeId": "V7w1b5x45VI", "title": "Kani Wagi", "credit": "Luda G — Official Music Video", "artists": ["luda-g"] },
+    { "youtubeId": "VwiPERiLHbM", "title": "First Day Out (freestyle)", "credit": "Luda G x Young OG CPT — Official Video", "artists": ["luda-g", "young-og-cpt"] },
+    { "youtubeId": "xA_EuiPJhOc", "title": "Hoeveel", "credit": "Priddy Prince ft. Luda G — Official Music Video", "artists": ["luda-g"] },
+    { "youtubeId": "R_bBupENhIM", "title": "White House", "credit": "Luda G ft. Pengii — Official Music Video", "artists": ["luda-g"] },
+    { "youtubeId": "57IjnhnDFoc", "title": "Pull n Stunt", "credit": "Pengii ft. Luda G — Official Music Video", "artists": ["luda-g"] }
   ],
 
-  // MERCH — prices in Rand. "sample:true" shows a small "Sample photo" tag until you swap in your own product photo.
-  merch: [
-    { name:"Classic Logo Hoodie", desc:"Premium heavyweight fleece — Black / Red", price:750, isNew:true, sample:true,
-      image:"https://images.unsplash.com/photo-1652823780977-b22c0ed84c97?auto=format&fit=crop&w=700&q=70" },
-    { name:"Bold Logo Tee", desc:"100% ringspun cotton — Washed Black", price:420, sample:false,
-      image:"img/young-og.webp" },
-    { name:"GOAT Snapback Cap", desc:"Structured 6-panel — Black / Red embroidery", price:380, isNew:true, sample:true,
-      image:"https://images.unsplash.com/photo-1523380744952-b7e00e6e2ffa?auto=format&fit=crop&w=700&q=70" },
-    { name:"Varsity Jacket", desc:"Limited edition — Black wool / Red leather sleeves", price:1800, sample:true,
-      image:"https://images.unsplash.com/photo-1760458955495-9712cc8f79c0?auto=format&fit=crop&w=700&q=70" }
+  "events": [
+    { "title": "GOAT Records Showcase", "date": "2026-04-04", "time": "", "venue": "Pearl Valley", "city": "Paarl", "tags": ["Live Show", "All Artists"], "ticketUrl": "", "image": "" },
+    { "title": "LUDA G — Paarl Homecoming", "date": "2026-04-12", "time": "", "venue": "Bolandse Kloof", "city": "Paarl", "tags": ["Headline", "Rap"], "ticketUrl": "", "image": "img/luda-g.webp" },
+    { "title": "DÆMON B2B Set", "date": "2026-04-25", "time": "", "venue": "Fabric", "city": "London", "tags": ["DJ Set", "Electronic"], "ticketUrl": "", "image": "", "soldOut": true },
+    { "title": "RXGE — Rage Tour", "date": "2026-05-09", "time": "", "venue": "Lyric Theatre", "city": "Johannesburg", "tags": ["Trap", "Tour"], "ticketUrl": "", "image": "" },
+    { "title": "ZΛRΛ NOIR — Debut Showcase", "date": "2026-05-22", "time": "", "venue": "The Grand", "city": "Nairobi", "tags": ["R&B", "Debut"], "ticketUrl": "", "image": "" },
+    { "title": "Midnight Frequencies", "date": "2026-05-29", "time": "21:00", "venue": "Defect Paarden Island", "city": "Cape Town", "tags": ["Club Night", "Luda G", "Kay_Medusa", "Young OG CPT"], "ticketUrl": "", "image": "img/midnight-frequencies.webp" },
+    { "title": "GOAT Records Festival", "date": "2026-06-14", "time": "", "venue": "Dal Josaphat Oval", "city": "Paarl", "tags": ["Festival", "All Roster", "Outdoor"], "ticketUrl": "", "image": "" }
   ],
 
-  // GALLERY — label shows on the photo, alt describes it for screen readers
-  gallery: [
-    { label:"STAGE", alt:"Performer silhouetted on a red-lit stage", image:"https://images.unsplash.com/photo-1552595458-3df9ba563207?auto=format&fit=crop&w=900&q=70" },
-    { label:"ARTIST", alt:"DJ LES vinyl-style cover art with GOAT Records logo", image:"img/g-dj-les-vinyl.webp" },
-    { label:"CROWD", alt:"Crowd with hands in the air under red lights", image:"https://images.unsplash.com/photo-1729867302119-0cd9f7dcc9c8?auto=format&fit=crop&w=900&q=70" },
-    { label:"EVENT", alt:"Midnight Frequencies event flyer featuring GOAT Records artists", image:"img/midnight-frequencies.webp" },
-    { label:"STUDIO", alt:"Condenser microphone with pop filter in a recording studio", image:"https://images.unsplash.com/photo-1531651008558-ed1740375b39?auto=format&fit=crop&w=900&q=70" },
-    { label:"ARTIST", alt:"GOAT Records presents Young OG CPT promo poster", image:"img/g-young-og-cpt.webp" },
-    { label:"LIGHTS", alt:"DJ at a red-lit deck", image:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=70" },
-    { label:"COVER ART", alt:"Streets Ahead Volume One cover art", image:"img/g-streets-ahead.webp" },
-    { label:"ARTIST", alt:"Kattie artist promo artwork", image:"img/g-kattie.webp" },
-    { label:"ARTIST", alt:"Kaytlin Filander portrait", image:"img/g-kaytlin.webp" },
-    { label:"MERCH", alt:"Artist wearing a GOAT logo tee", image:"img/young-og.webp" },
-    { label:"BACKSTAGE", alt:"Label artist in a lilac tracksuit beside a car", image:"img/g-street.webp" }
+  "merch": [
+    { "id": "hoodie", "name": "Classic Logo Hoodie", "desc": "Premium heavyweight fleece — Black / Red", "price": 750, "sizes": ["S", "M", "L", "XL", "XXL"], "isNew": true, "sample": true,
+      "image": "https://images.unsplash.com/photo-1652823780977-b22c0ed84c97?auto=format&fit=crop&w=700&q=70" },
+    { "id": "tee", "name": "Bold Logo Tee", "desc": "100% ringspun cotton — Washed Black", "price": 420, "sizes": ["S", "M", "L", "XL", "XXL"], "sample": false,
+      "image": "img/young-og.webp" },
+    { "id": "cap", "name": "GOAT Snapback Cap", "desc": "Structured 6-panel — Black / Red embroidery", "price": 380, "sizes": ["One size"], "isNew": true, "sample": true,
+      "image": "https://images.unsplash.com/photo-1523380744952-b7e00e6e2ffa?auto=format&fit=crop&w=700&q=70" },
+    { "id": "varsity", "name": "Varsity Jacket", "desc": "Limited edition — Black wool / Red leather sleeves", "price": 1800, "sizes": ["S", "M", "L", "XL"], "sample": true,
+      "image": "https://images.unsplash.com/photo-1760458955495-9712cc8f79c0?auto=format&fit=crop&w=700&q=70" }
   ],
 
-  bookingFeatures: [
-    ["Live Performances","Full live shows with bands, backing tracks, and visuals"],
-    ["DJ Sets","Club nights, festivals, private events — our DJs go all night"],
-    ["Brand Partnerships","Artist endorsements, brand events, and media appearances"]
+  "gallery": [
+    { "label": "STAGE", "alt": "Performer silhouetted on a red-lit stage", "image": "https://images.unsplash.com/photo-1552595458-3df9ba563207?auto=format&fit=crop&w=900&q=70" },
+    { "label": "EVENT", "alt": "Midnight Frequencies flyer: Luda G, Kay_Medusa and Young OG CPT at Defect Paarden Island", "image": "img/midnight-frequencies.webp" },
+    { "label": "CROWD", "alt": "Crowd with hands in the air under red lights", "image": "https://images.unsplash.com/photo-1729867302119-0cd9f7dcc9c8?auto=format&fit=crop&w=900&q=70" },
+    { "label": "FOUNDER", "alt": "Justin Yak Energy, founder of GOAT Records, in a GOAT tee", "image": "img/young-og.webp" },
+    { "label": "STUDIO", "alt": "Condenser microphone with pop filter in a recording studio", "image": "https://images.unsplash.com/photo-1531651008558-ed1740375b39?auto=format&fit=crop&w=900&q=70" },
+    { "label": "ARTIST", "alt": "GOAT Records presents Young OG CPT promo poster", "image": "img/g-young-og-cpt.webp" },
+    { "label": "LIGHTS", "alt": "DJ at a red-lit deck", "image": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=900&q=70" },
+    { "label": "COVER ART", "alt": "Streets Ahead Volume One cover art", "image": "img/g-streets-ahead.webp" },
+    { "label": "ARTIST", "alt": "Kattie artist promo artwork", "image": "img/g-kattie.webp" },
+    { "label": "ARTIST", "alt": "Kaytlin Filander portrait", "image": "img/g-kaytlin.webp" },
+    { "label": "BACKSTAGE", "alt": "Label artist in a lilac tracksuit beside a car", "image": "img/g-street.webp" }
   ],
 
-  // Unsplash photo credits (required when using their photos)
-  credits: [
-    ["A J.","antoinejulien"],["Viktor Talashuk","viktortalashuk"],["Bennie Bates","bennieray"],
-    ["Leo Wieling","leowieling"],["Marcela Laskoski","marcelalaskoski"],["Maria Fernanda Pissioli","mxpissioli"],
-    ["Keagan Henman","henmankk"],["Omar Fernández","oferr_gr"]
-  ]
-};
-/* ===================== END OF SITE CONTENT ===================== */
+  "bookingFeatures": [
+    ["Live Performances", "Full live shows with bands, backing tracks, and visuals"],
+    ["DJ Sets", "Club nights, festivals, private events — our DJs go all night"],
+    ["Brand Partnerships", "Artist endorsements, brand events, and media appearances"]
+  ],
 
-/* --- You don't need to edit anything below this line --- */
+  "credits": [
+    ["A J.", "antoinejulien"], ["Viktor Talashuk", "viktortalashuk"], ["Bennie Bates", "bennieray"], ["Leo Wieling", "leowieling"],
+    ["Marcela Laskoski", "marcelalaskoski"], ["Maria Fernanda Pissioli", "mxpissioli"], ["Keagan Henman", "henmankk"], ["Omar Fernández", "oferr_gr"]
+  ],
 
-// Photos written as "img/..." are loaded from the GitHub Pages copy of this folder,
-// so they also show when the page is opened through the Vercel link.
-const IMG_BASE = "https://lesleysacks.github.io/client-demos/goat-records/";
-const fixImg = o => { if(o.image && o.image.startsWith('img/')) o.image = IMG_BASE + o.image; };
-[...SITE.artists, ...SITE.merch, ...SITE.gallery].forEach(fixImg);
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const L = SITE.label, C = L.contact;
-const waNum = C.phone.replace(/\D/g,'').replace(/^0/,'27');
+  "heroImage": "https://images.unsplash.com/photo-1573460532456-55c00b654160?auto=format&fit=crop&w=1800&q=70"
+}
+</script>
+<!-- ===================== END OF SITE CONTENT ===================== -->
 
-// Hero
-$('#heroBg').style.backgroundImage = `url("${SITE.heroImage}")`;
-const F = SITE.artists.find(a => a.featured) || SITE.artists[0];
-$('#featured').innerHTML = `<img src="${F.image}" alt="${esc(F.name)} portrait" width="400" height="400">
-  <div class="fc-body"><span class="tag">${esc(F.rank||'Featured artist')}</span><h3>${esc(F.name)}</h3>
-  <div class="feat-stats">${(F.stats||[]).map(s=>`<div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div>`).join('')}</div></div>`;
-const mq = SITE.artists.map(a=>a.name+' ✦').join(' ');
-$('#marquee').textContent = (mq+' ')+(mq+' ');
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div id="app"><div class="loading">ENTERING THE STUDIO…</div></div>
+<noscript><p style="padding:2rem">GOAT Records — please switch on JavaScript to enter the studio. Email info@goatrecords.co.za</p></noscript>
 
-// About
-$('#stats').innerHTML = L.stats.map(s=>`<div><b>${esc(s[0])}</b><small>${esc(s[1])}</small></div>`).join('');
-$('#aboutText').innerHTML = L.about.map(p=>`<p>${esc(p)}</p>`).join('') + `<p class="kicker">${esc(L.kicker)}</p>`;
+<!-- Libraries: Preact (a 4 KB version of React) + htm, loaded from the jsDelivr CDN -->
+<script type="importmap">
+{ "imports": {
+  "preact": "https://cdn.jsdelivr.net/npm/preact@10.24.3/dist/preact.module.js",
+  "preact/hooks": "https://cdn.jsdelivr.net/npm/preact@10.24.3/hooks/dist/hooks.module.js",
+  "htm": "https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.module.js"
+} }
+</script>
 
-// Artists
-$('#artistGrid').innerHTML = SITE.artists.map((a,i)=>`<article class="artist">
-  <img src="${a.image}" alt="${esc(a.name)}" loading="lazy" width="450" height="600">
-  <span class="badge ${a.status==='Upcoming'?'up':''}">${esc(a.status)}</span>
-  <div class="meta"><h3>${esc(a.name)}</h3><div class="genres">${a.genres.map(esc).join(' · ')} — ${esc(a.location)}</div></div>
-  <button data-i="${i}" aria-label="Read about ${esc(a.name)}"></button></article>`).join('');
-const dlg = $('#artistDlg');
-$('#artistGrid').addEventListener('click', e => {
-  const b = e.target.closest('button[data-i]'); if(!b) return;
-  const a = SITE.artists[b.dataset.i];
-  $('#dlgBody').innerHTML = `<img src="${a.image}" alt="${esc(a.name)}"><div class="in">
-    <span class="eyebrow">${esc(a.status)} · ${esc(a.location)}</span><h3 id="dlgName">${esc(a.name)}</h3>
-    <p>${esc(a.bio)}</p><p class="note" style="margin-top:1rem">${a.genres.map(esc).join(' · ')}</p>
-    <a class="btn" style="margin-top:1.5rem" href="#bookings" data-book="${esc(a.name)}">Book ${esc(a.name)}</a></div>
-    <button class="close" aria-label="Close">×</button>`;
-  dlg.showModal();
-});
-dlg.addEventListener('click', e => {
-  if(e.target===dlg || e.target.closest('.close')) dlg.close();
-  const bk = e.target.closest('[data-book]'); if(bk){ $('#f-artist').value = bk.dataset.book; dlg.close(); }
-});
-$('#f-artist').innerHTML += SITE.artists.map(a=>`<option>${esc(a.name)}</option>`).join('');
+<script type="module">
+/* ======================== APP — no need to edit ======================== */
+import { h, render, Fragment } from 'preact';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'preact/hooks';
+import htm from 'htm';
+const html = htm.bind(h);
 
-// Events — split upcoming / past automatically by today's date
-const today = new Date(); today.setHours(0,0,0,0);
-const evs = SITE.events.map(e=>({...e,d:new Date(e.date+'T00:00:00')})).sort((a,b)=>a.d-b.d);
-const up = evs.filter(e=>e.d>=today), past = evs.filter(e=>e.d<today).reverse();
-const evRow = (e,isPast) => `<div class="ev ${isPast?'past':''}">
-  <div class="date"><b>${String(e.d.getDate()).padStart(2,'0')}</b><small>${e.d.toLocaleString('en-ZA',{month:'short',year:'numeric'})}</small></div>
-  <div><h3>${esc(e.title)}</h3><div class="venue">${esc(e.venue)}</div><div class="tags">${e.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>
-  <div class="act">${isPast?'<span class="pill">Past show</span>': e.soldOut?'<span class="pill">Sold out</span>': e.ticketUrl?`<a class="btn" href="${e.ticketUrl}" target="_blank" rel="noopener">Get tickets</a>`:'<span class="pill">Tickets soon</span>'}</div></div>`;
-$('#eventList').innerHTML =
-  (up.length ? up.map(e=>evRow(e,false)).join('') :
-   `<div class="empty"><strong>New dates dropping soon</strong>Follow ${esc(L.socials[0].handle)} for the next announcement, or <a href="#bookings" style="color:var(--red)">book GOAT for your event</a>.</div>`) +
-  (past.length ? `<p class="past-label" style="margin-top:2rem">Past shows</p>` + past.map(e=>evRow(e,true)).join('') : '');
+const DATA = JSON.parse(document.getElementById('site-content').textContent);
+// "img/..." photos are served from the GitHub Pages copy so they also load through Vercel
+const IMG_BASE = 'https://lesleysacks.github.io/client-demos/goat-records/';
+const img = p => (p && p.startsWith('img/')) ? IMG_BASE + p : p;
+const L = DATA.label, C = L.contact;
+const waNum = (C.phone || '').replace(/\D/g, '').replace(/^0/, '27');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rand = n => 'R' + Number(n).toLocaleString('en-ZA').replace(/\s/g, ',');
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const store = { get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+                set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
 
-// Merch
-const rand = n => 'R' + n.toLocaleString('en-ZA').replace(/\s/g,',');
-const orderLink = m => waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent('Hi GOAT Records, I\'d like to order the '+m.name+' ('+rand(m.price)+').')}`
-                             : `mailto:${C.generalEmail}?subject=${encodeURIComponent('Merch order: '+m.name)}`;
-$('#merchGrid').innerHTML = SITE.merch.map(m=>`<article class="item">
-  <div class="ph"><img src="${m.image}" alt="${esc(m.name)}" loading="lazy" width="460" height="575">
-  ${m.isNew?'<span class="new">NEW</span>':''}${m.sample?'<span class="sample">Sample photo</span>':''}</div>
-  <div class="body"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p>
-  <div class="row"><span class="price">${rand(m.price)}</span><a class="mini" href="${orderLink(m)}" ${waNum?'target="_blank" rel="noopener"':''}>Order →</a></div></div></article>`).join('');
+/* ---------- small hooks ---------- */
+function useReveal(deps = []){
+  useEffect(() => {
+    const els = document.querySelectorAll('[data-reveal]:not(.in), .split:not(.in)');
+    if(reduced){ els.forEach(e => e.classList.add('in')); return; }
+    const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .14, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(e => io.observe(e));
+    return () => io.disconnect();
+  }, deps);
+}
+function useTilt(){
+  const ref = useRef();
+  useEffect(() => {
+    const el = ref.current; if(!el || reduced || matchMedia('(hover: none)').matches) return;
+    const move = e => { const r = el.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`; };
+    const leave = () => el.style.transform = '';
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+  }, []);
+  return ref;
+}
+function useMagnet(){
+  const ref = useRef();
+  useEffect(() => {
+    const el = ref.current; if(!el || reduced || matchMedia('(hover: none)').matches) return;
+    const move = e => { const r = el.getBoundingClientRect(); el.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .25}px, ${(e.clientY - r.top - r.height/2) * .35}px)`; };
+    const leave = () => el.style.transform = '';
+    el.addEventListener('pointermove', move); el.addEventListener('pointerleave', leave);
+    return () => { el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); };
+  }, []);
+  return ref;
+}
+function useEsc(fn){ useEffect(() => { const k = e => e.key === 'Escape' && fn(); addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [fn]); }
+function useLockScroll(on){ useEffect(() => { document.body.style.overflow = on ? 'hidden' : ''; return () => document.body.style.overflow = ''; }, [on]); }
 
-// Gallery + lightbox
-$('#galleryGrid').innerHTML = SITE.gallery.map((g,i)=>`<figure>
-  <img src="${g.image}" alt="${esc(g.alt)}" loading="lazy"><figcaption>${esc(g.label)}</figcaption>
-  <button data-g="${i}" aria-label="View larger: ${esc(g.alt)}"></button></figure>`).join('');
-const lb = $('#lightbox');
-let lastFocus;
-$('#galleryGrid').addEventListener('click', e => {
-  const b = e.target.closest('button[data-g]'); if(!b) return;
-  const g = SITE.gallery[b.dataset.g]; lastFocus = b;
-  $('#lbImg').src = g.image.replace('w=900','w=1600'); $('#lbImg').alt = g.alt;
-  lb.classList.add('on'); $('#lbClose').focus();
-});
-const closeLb = () => { lb.classList.remove('on'); lastFocus && lastFocus.focus(); };
-lb.addEventListener('click', e => { if(e.target!==$('#lbImg')) closeLb(); });
-document.addEventListener('keydown', e => { if(e.key==='Escape' && lb.classList.contains('on')) closeLb(); });
+const Split = ({ text, tag = 'h2' }) => h(tag, { class: 'split', 'aria-label': text },
+  text.split(' ').map((w, i) => html`<span aria-hidden="true" style=${{ transitionDelay: (i * 70) + 'ms' }}>${w}</span> `));
 
-// Bookings
-$('#bookFeatures').innerHTML = SITE.bookingFeatures.map((f,i)=>`<div class="feature"><b>0${i+1}</b><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div></div>`).join('');
-$('#bookForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const f = e.target;
-  if(!f.name.value || !f.email.value || !f.type.value){ $('#formNote').textContent = 'Please add your name, email and event type.'; $('#formNote').style.color='var(--red)'; return; }
-  const body = `Name: ${f.name.value}\nEmail: ${f.email.value}\nEvent type: ${f.type.value}\nDate: ${f.date.value}\nArtist: ${f.artist.value}\nBudget: ${f.budget.value}\nVenue: ${f.venue.value}\n\n${f.msg.value}`;
-  location.href = `mailto:${C.bookingsEmail}?subject=${encodeURIComponent('Booking request — '+f.type.value)}&body=${encodeURIComponent(body)}`;
-  $('#formNote').textContent = 'Your email app should now open. Just press send.'; $('#formNote').style.color='';
-});
+/* ---------- icons ---------- */
+const MicIcon = () => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>`;
+const BagIcon = () => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>`;
+const MenuIcon = ({ open }) => html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${open ? html`<path d="M6 6l12 12M18 6L6 18"/>` : html`<path d="M4 7h16M4 12h16M4 17h16"/>`}</svg>`;
 
-// Contact
-const soc = L.socials.map(s => s.url ? `<a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)} ${esc(s.handle)}</a>` : `<span>${esc(s.name)} ${esc(s.handle)}</span>`).join('');
-$('#contactGrid').innerHTML = `
-  <div><h3>GENERAL</h3><p><a href="mailto:${C.generalEmail}">${C.generalEmail}</a></p>
-    ${C.phone?`<p><a href="tel:+${waNum}">${esc(C.phone)}</a></p><p><a href="https://wa.me/${waNum}" target="_blank" rel="noopener">WhatsApp us →</a></p>`:''}</div>
-  <div><h3>BOOKINGS</h3><p><a href="mailto:${C.bookingsEmail}">${C.bookingsEmail}</a></p><p class="note" style="margin-top:.4rem">Replies within 48 hours</p></div>
-  <div><h3>OFFICE HOURS</h3>${C.hours.map(h=>`<p>${esc(h[0])}: ${esc(h[1])}</p>`).join('')}<p class="note">${esc(L.location)}</p></div>
-  <div><h3>FOLLOW</h3><div class="socials">${soc}</div></div>`;
+/* ---------- INTRO ---------- */
+function Intro({ done }){
+  const [open, setOpen] = useState(false);
+  useEffect(() => { const t1 = setTimeout(() => setOpen(true), 900), t2 = setTimeout(done, 2100); return () => { clearTimeout(t1); clearTimeout(t2); }; }, []);
+  return html`<div class=${'intro' + (open ? ' open' : '')} aria-hidden="true">
+    <div class="door l"></div><div class="door r"></div>
+    <div class="sign"><span class="onair">● ON AIR</span><small>ENTERING THE STUDIO</small></div></div>`;
+}
 
-// Footer
-$('#yr').textContent = new Date().getFullYear();
-$('#credits').innerHTML = 'Stock photos on <a href="https://unsplash.com/?utm_source=goat_records_demo&utm_medium=referral">Unsplash</a> by ' +
-  SITE.credits.map(c=>`<a href="https://unsplash.com/@${c[1]}?utm_source=goat_records_demo&utm_medium=referral">${esc(c[0])}</a>`).join(', ') +
-  '. Artist photos and artwork © GOAT Records.';
+/* ---------- NAV ---------- */
+const SECTIONS = [['founder','Founder'],['artists','Artists'],['videos','Videos'],['shows','Shows'],['merch','Merch'],['gallery','Gallery'],['bookings','Bookings']];
+function Nav({ theme, toggleTheme, bagCount, openBag }){
+  const [solid, setSolid] = useState(false), [hide, setHide] = useState(false), [menu, setMenu] = useState(false), [active, setActive] = useState('');
+  useEffect(() => {
+    let last = scrollY;
+    const s = () => { setSolid(scrollY > 40); setHide(scrollY > 400 && scrollY > last && !menu); last = scrollY; };
+    addEventListener('scroll', s, { passive: true });
+    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' });
+    SECTIONS.forEach(([id]) => { const el = document.getElementById(id); el && io.observe(el); });
+    return () => { removeEventListener('scroll', s); io.disconnect(); };
+  }, [menu]);
+  return html`<header class=${'nav' + (solid ? ' solid' : '') + (hide ? ' hide' : '')}>
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="GOAT Records home">GOAT<b>.</b>RECORDS</a>
+      <nav aria-label="Main"><ul class=${'links' + (menu ? ' open' : '')} id="menu">
+        ${SECTIONS.map(([id, t]) => html`<li><a href=${'#' + id} class=${active === id ? 'on' : ''} onClick=${() => setMenu(false)}>${t}</a></li>`)}
+      </ul></nav>
+      <button class=${'icon-btn mic' + (theme === 'dark' ? ' live' : '')} onClick=${toggleTheme}
+        aria-label=${theme === 'dark' ? 'Studio lights on (switch to light mode)' : 'Studio lights off (switch to dark mode)'} title=${theme === 'dark' ? 'Lights on' : 'Lights off'}>
+        <${MicIcon}/><span class="dot"></span></button>
+      <button class="icon-btn" onClick=${openBag} aria-label=${`Order list, ${bagCount} items`}><${BagIcon}/>${bagCount > 0 && html`<span class="badge-n">${bagCount}</span>`}</button>
+      <button class="icon-btn burger" aria-label="Menu" aria-expanded=${menu} aria-controls="menu" onClick=${() => setMenu(!menu)}><${MenuIcon} open=${menu}/></button>
+    </div></header>`;
+}
 
-// Nav: solid on scroll + mobile menu
-const nav = $('#nav'), menu = $('#menu'), burger = $('#burger');
-addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), {passive:true});
-burger.addEventListener('click', () => { const o = menu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
-menu.addEventListener('click', e => { if(e.target.tagName==='A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+/* ---------- HERO ---------- */
+function Typewriter({ text }){
+  const [n, setN] = useState(reduced ? text.length : 0);
+  useEffect(() => { if(reduced) return; let i = 0; const t = setInterval(() => { i++; setN(i); if(i >= text.length) clearInterval(t); }, 55); return () => clearInterval(t); }, [text]);
+  return html`<span>${text.slice(0, n)}</span><span class="caret"> </span>`;
+}
+function Hero(){
+  const F = DATA.founder, tilt = useTilt(), mag = useMagnet();
+  const [burst, setBurst] = useState(false);
+  useEffect(() => { if(reduced) return; const t = setInterval(() => { setBurst(true); setTimeout(() => setBurst(false), 950); }, 7000); return () => clearInterval(t); }, []);
+  return html`<section class="hero" id="top" aria-label="GOAT Records">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-pre" data-reveal="up"><span class="rec"></span>Est. ${L.established} — The Pinnacle of Sound</div>
+        <h1 class="hero-title" onPointerEnter=${() => setBurst(true)} onPointerLeave=${() => setBurst(false)}>
+          <span class=${'glitch flicker' + (burst ? ' burst' : '')} data-text="GOAT">GOAT</span><br/>
+          <span class=${'glitch' + (burst ? ' burst' : '')} data-text="RECORDS">RECORDS</span>
+        </h1>
+        <p class="hero-sub"><${Typewriter} text=${L.tagline}/></p>
+        <div class="ctas">
+          <a ref=${mag} href="#bookings" class="btn">Book an artist →</a>
+          <a href="#videos" class="btn ghost">▶ Watch videos</a>
+        </div>
+        <div class="eq" aria-hidden="true">${Array.from({ length: 22 }, (_, i) => html`<span style=${{ animationDelay: (i * 73 % 900) + 'ms', animationDuration: (600 + i * 37 % 500) + 'ms' }}></span>`)}<small>Live from Paarl</small></div>
+      </div>
+      <a href="#founder" class="founder-card" ref=${tilt} data-reveal="scale" style="text-decoration:none">
+        <span class="tag">FOUNDER</span>
+        <div class="frame"><img src=${img(F.image)} alt=${F.name + ', ' + F.role + ' of GOAT Records'} width="600" height="750" fetchpriority="high"/>
+          <div class="cap"><small>The man behind the label</small><h3>${F.name}</h3><p>${F.role} · GOAT Records</p></div></div>
+      </a>
+    </div>
+    <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
+  </section>`;
+}
 
-// Reveal on scroll
-const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.12});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+/* ---------- FOUNDER ---------- */
+function Founder(){
+  const F = DATA.founder;
+  return html`<section id="founder"><div class="wrap founder">
+    <div class="portrait" data-reveal="left"><img src=${img(F.image)} alt=${F.name} loading="lazy" width="600" height="800"/></div>
+    <div data-reveal="right">
+      <span class="eyebrow">Meet the founder</span>
+      <${Split} text=${F.name}/>
+      <div class="role">${F.role}</div>
+      ${F.bio.map(p => html`<p>${p}</p>`)}
+      <div class="facts">
+        <div><b>${L.established}</b><small>Founded</small></div>
+        <div><b>${DATA.artists.length}</b><small>Artists on roster</small></div>
+        <div><b>${DATA.videos.length}</b><small>Music videos</small></div>
+      </div>
+      <div class="ctas"><a class="btn" href="#bookings">Talk to management</a><a class="btn ghost" href="#artists">See the roster</a></div>
+    </div></div></section>`;
+}
+
+/* ---------- ABOUT + COUNTERS ---------- */
+function Counter({ value, suffix }){
+  const ref = useRef(), [n, setN] = useState(reduced ? value : 0);
+  useEffect(() => { if(reduced) return; const io = new IntersectionObserver(([e]) => { if(!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1600; const tick = t => { const p = Math.min(1, (t - t0) / dur); setN(Math.round(value * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    io.observe(ref.current); return () => io.disconnect(); }, []);
+  return html`<b ref=${ref}>${n}${suffix}</b>`;
+}
+function About(){
+  return html`<section id="about" style="padding-top:0"><div class="wrap about">
+    <div data-reveal="up"><span class="eyebrow">About the label</span><${Split} text="We don't chase charts. We create them."/>
+      <div class="stats">${L.stats.map(s => html`<div><${Counter} value=${s.value} suffix=${s.suffix}/><small>${s.label}</small></div>`)}</div></div>
+    <div data-reveal="up" style="transition-delay:.15s">${L.about.map(p => html`<p>${p}</p>`)}<p class="kicker">${L.kicker}</p></div>
+  </div></section>`;
+}
+
+/* ---------- VIDEO PLAYER (click-to-load, privacy-friendly) ---------- */
+function Player({ video, autoplay }){
+  const [on, setOn] = useState(false);
+  useEffect(() => setOn(!!autoplay), [video.youtubeId]);
+  return html`<div class="player">
+    ${on ? html`<iframe src=${`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`} title=${video.title + ' — ' + video.credit}
+                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+         : html`<button class="poster" onClick=${() => setOn(true)} aria-label=${'Play ' + video.title}><img src=${ytThumb(video.youtubeId)} alt="" loading="lazy"/><span class="play"></span></button>`}
+  </div>`;
+}
+
+/* ---------- ARTISTS ---------- */
+function ArtistCard({ a, onOpen }){
+  const tilt = useTilt(); const count = DATA.videos.filter(v => v.artists.includes(a.id)).length;
+  return html`<article class="artist fade-swap" ref=${tilt}>
+    <img src=${img(a.image)} alt=${a.name} loading="lazy" width="450" height="600"/>
+    <span class="pill">${a.status}</span>${count > 0 && html`<span class="vids">▶ ${count}</span>`}
+    <div class="meta"><h3>${a.name}</h3><div class="g">${a.genres.join(' · ')} — ${a.location}</div></div>
+    <button class="open" onClick=${() => onOpen(a)} aria-label=${'Open ' + a.name}></button></article>`;
+}
+function ArtistModal({ a, close, book }){
+  useEsc(close); useLockScroll(true);
+  const vids = DATA.videos.filter(v => v.artists.includes(a.id)); const [cur, setCur] = useState(vids[0]);
+  return html`<div class="scrim" onClick=${e => e.target === e.currentTarget && close()} role="dialog" aria-modal="true" aria-label=${a.name}>
+    <div class="modal"><button class="x" onClick=${close} aria-label="Close" autofocus>×</button>
+      <img class="side" src=${img(a.image)} alt=${a.name}/>
+      <div class="in"><span class="eyebrow">${a.status} · ${a.location}</span><h3>${a.name}</h3><p>${a.bio}</p>
+        <p style="margin-top:1rem;font:500 .85rem var(--cond);letter-spacing:.2em;text-transform:uppercase">${a.genres.join(' · ')}</p>
+        ${cur && html`<div style="margin-top:1.4rem"><${Player} video=${cur}/>
+          ${vids.length > 1 && html`<div class="mini-vids">${vids.map(v => html`<button class=${'pl'} style="grid-template-columns:1fr" aria-current=${v === cur} onClick=${() => setCur(v)}><img style="width:100%" src=${ytThumb(v.youtubeId)} alt=""/><b>${v.title}</b></button>`)}</div>`}</div>`}
+        <div class="ctas"><button class="btn" onClick=${() => { book(a.name); close(); }}>Book ${a.name}</button></div>
+      </div></div></div>`;
+}
+function Artists({ book }){
+  const genres = useMemo(() => ['All', ...new Set(DATA.artists.flatMap(a => a.genres))], []);
+  const [g, setG] = useState('All'), [open, setOpen] = useState(null);
+  const list = DATA.artists.filter(a => g === 'All' || a.genres.includes(g));
+  return html`<section id="artists"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">The roster</span><${Split} text="Our Artists"/></div>
+      <div class="chips" role="group" aria-label="Filter by genre">${genres.map(x => html`<button class="chip" aria-pressed=${g === x} onClick=${() => setG(x)}>${x}</button>`)}</div></div>
+    <div class="roster">${list.map(a => html`<${ArtistCard} key=${a.id + g} a=${a} onOpen=${setOpen}/>`)}</div>
+    ${open && html`<${ArtistModal} a=${open} close=${() => setOpen(null)} book=${book}/>`}
+  </div></section>`;
+}
+
+/* ---------- VIDEOS ---------- */
+function Videos(){
+  const names = Object.fromEntries(DATA.artists.map(a => [a.id, a.name]));
+  const who = ['all', ...new Set(DATA.videos.flatMap(v => v.artists))];
+  const [f, setF] = useState('all'); const list = DATA.videos.filter(v => f === 'all' || v.artists.includes(f));
+  const [cur, setCur] = useState(DATA.videos[0]); const [auto, setAuto] = useState(false);
+  if(!DATA.videos.length) return null;
+  return html`<section id="videos" style="background:color-mix(in srgb,var(--bg-2) 70%,transparent)"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">On screen</span><${Split} text="Music Videos"/></div>
+      <div class="chips" role="group" aria-label="Filter videos by artist">${who.map(x => html`<button class="chip" aria-pressed=${f === x} onClick=${() => setF(x)}>${x === 'all' ? 'All' : names[x] || x}</button>`)}</div></div>
+    <div class="vid-grid" data-reveal="up">
+      <div><${Player} video=${cur} autoplay=${auto}/><div class="now"><h3>${cur.title}</h3><p>${cur.credit}</p></div>
+        <p class="yt-note">Videos play from YouTube when you press play.</p></div>
+      <div class="playlist" role="list">${list.map((v, i) => html`<button role="listitem" class="pl fade-swap" style=${{ animationDelay: i * 60 + 'ms' }} aria-current=${v.youtubeId === cur.youtubeId}
+          onClick=${() => { setCur(v); setAuto(true); }}><img src=${ytThumb(v.youtubeId)} alt="" loading="lazy"/><span><b>${v.title}</b><small>${v.credit}</small></span></button>`)}</div>
+    </div></div></section>`;
+}
+
+/* ---------- SHOWS ---------- */
+const evDate = e => new Date(`${e.date}T${e.time || '20:00'}:00+02:00`);
+function Countdown({ to }){
+  const [now, setNow] = useState(Date.now()); useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  let s = Math.max(0, Math.floor((to - now) / 1000)); const d = Math.floor(s / 86400); s %= 86400; const hh = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60);
+  return html`<div class="count" aria-label=${`${d} days ${hh} hours ${m} minutes to go`}>${[[d,'Days'],[hh,'Hrs'],[m,'Min'],[s % 60,'Sec']].map(([v,l]) => html`<div><b>${String(v).padStart(2,'0')}</b><small>${l}</small></div>`)}</div>`;
+}
+function icsFor(e){
+  const start = evDate(e), end = new Date(start.getTime() + 4 * 3600e3), f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//GOAT Records//EN','BEGIN:VEVENT',`UID:${e.date}-${e.title.replace(/\W/g,'')}@goatrecords.co.za`,`DTSTAMP:${f(new Date())}`,
+    `DTSTART:${f(start)}`,`DTEND:${f(end)}`,`SUMMARY:${e.title}`,`LOCATION:${e.venue}, ${e.city}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = e.title.replace(/[^\w ]/g, '') + '.ics'; a.click();
+}
+function Shows({ toast }){
+  const now = Date.now(); const all = DATA.events.map(e => ({ ...e, t: evDate(e).getTime() })).sort((a, b) => a.t - b.t);
+  const up = all.filter(e => e.t >= now - 6 * 3600e3), past = all.filter(e => e.t < now - 6 * 3600e3).reverse();
+  const [tab, setTab] = useState(up.length ? 'up' : 'past'); const [city, setCity] = useState('All');
+  const base = tab === 'up' ? up : past; const cities = ['All', ...new Set(base.map(e => e.city))];
+  const list = base.filter(e => city === 'All' || e.city === city);
+  const share = async e => { const text = `${e.title} — ${e.venue}, ${e.city} (${e.date})`; try{ if(navigator.share) await navigator.share({ title: e.title, text, url: location.href.split('#')[0] + '#shows' }); else { await navigator.clipboard.writeText(text + ' ' + location.href); toast('Show details copied'); } }catch(x){} };
+  const next = up[0];
+  return html`<section id="shows"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">Live</span><${Split} text="Shows & Tours"/></div><p>Shows move to “Past” by themselves once the date has gone by.</p></div>
+    ${next ? html`<div class="next" data-reveal="wipe"><div><span class="eyebrow">Next show</span><h3 style="font-size:clamp(2rem,4vw,3rem);margin:.5rem 0">${next.title}</h3><p style="color:var(--mute)">${next.venue}, ${next.city}</p></div><${Countdown} to=${next.t}/></div>`
+           : html`<div class="empty" data-reveal="up" style="margin-bottom:2rem"><b>New dates dropping soon</b>Follow ${L.socials[0].handle} for the next announcement, or <a href="#bookings" style="color:var(--red)">book GOAT for your event</a>.</div>`}
+    <div class="show-bar">
+      <div class="chips" role="tablist" aria-label="Upcoming or past shows">
+        <button class="chip" role="tab" aria-selected=${tab === 'up'} onClick=${() => { setTab('up'); setCity('All'); }}>Upcoming (${up.length})</button>
+        <button class="chip" role="tab" aria-selected=${tab === 'past'} onClick=${() => { setTab('past'); setCity('All'); }}>Past (${past.length})</button></div>
+      ${cities.length > 2 && html`<div class="chips" role="group" aria-label="Filter by city">${cities.map(c => html`<button class="chip" aria-pressed=${city === c} onClick=${() => setCity(c)}>${c}</button>`)}</div>`}
+    </div>
+    <div role="tabpanel">${list.length ? list.map((e, i) => { const d = new Date(e.t), isPast = tab === 'past';
+      return html`<article class=${'show fade-swap' + (isPast ? ' past' : '')} style=${{ animationDelay: i * 50 + 'ms' }} key=${e.title + tab}>
+        <div class="d"><b>${String(d.getDate()).padStart(2,'0')}</b><small>${d.toLocaleString('en-ZA', { month: 'short', year: 'numeric', timeZone: 'Africa/Johannesburg' })}</small></div>
+        ${e.image ? html`<img class="thumb" src=${img(e.image)} alt="" loading="lazy"/>` : html`<div class="thumb blank">GOAT</div>`}
+        <div><h3>${e.title}</h3><div class="v">${e.venue}, ${e.city}${e.time ? ' · ' + e.time : ''}</div><div class="tags">${e.tags.map(t => html`<span>${t}</span>`)}</div></div>
+        <div class="acts">${isPast ? html`<span class="chip" style="cursor:default">Past show</span>`
+          : html`${e.soldOut ? html`<span class="chip" style="cursor:default">Sold out</span>` : e.ticketUrl ? html`<a class="btn small" href=${e.ticketUrl} target="_blank" rel="noopener">Tickets</a>` : html`<span class="chip" style="cursor:default">Tickets soon</span>`}
+                 <button class="btn small ghost" onClick=${() => icsFor(e)}>+ Calendar</button><button class="btn small ghost" onClick=${() => share(e)}>Share</button>`}</div>
+      </article>`; }) : html`<div class="empty"><b>Nothing here yet</b>Check back soon.</div>`}</div>
+  </div></section>`;
+}
+
+/* ---------- MERCH + ORDER LIST ---------- */
+function MerchItem({ m, add }){
+  const [size, setSize] = useState(m.sizes.length === 1 ? m.sizes[0] : '');
+  return html`<article class="item" data-reveal="up">
+    <div class="ph"><img src=${img(m.image)} alt=${m.name} loading="lazy" width="460" height="575"/>${m.isNew && html`<span class="new">NEW</span>`}${m.sample && html`<span class="sample">Sample photo</span>`}</div>
+    <div class="body"><h3>${m.name}</h3><p>${m.desc}</p>
+      <div class="sizes" role="group" aria-label=${'Size for ' + m.name}>${m.sizes.map(s => html`<button aria-pressed=${size === s} onClick=${() => setSize(s)}>${s}</button>`)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.6rem"><span class="price">${rand(m.price)}</span>
+        <button class="btn small" onClick=${() => add(m, size)} disabled=${!size} title=${size ? '' : 'Pick a size first'}>${size ? 'Add' : 'Pick size'}</button></div></div></article>`;
+}
+function Bag({ bag, setBag, close, toast }){
+  useEsc(close); useLockScroll(true);
+  const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
+  const upd = (i, d) => setBag(b => b.map((x, j) => j === i ? { ...x, qty: Math.max(0, x.qty + d) } : x).filter(x => x.qty > 0));
+  const text = 'Hi GOAT Records, I would like to order:\n' + bag.map(x => `- ${x.qty} x ${x.name} (${x.size}) ${rand(x.price * x.qty)}`).join('\n') + `\nTotal: ${rand(total)}`;
+  const send = () => { location.href = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}` : `mailto:${C.generalEmail}?subject=${encodeURIComponent('Merch order')}&body=${encodeURIComponent(text)}`; toast('Opening ' + (waNum ? 'WhatsApp' : 'your email app') + '…'); };
+  return html`<${Fragment}><div class="scrim" style="z-index:125" onClick=${close}></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Order list">
+      <header><h3>Order list</h3><button class="x" style="position:static" onClick=${close} aria-label="Close">×</button></header>
+      <div class="list">${bag.length ? bag.map((x, i) => html`<div class="line-item"><img src=${img(x.image)} alt=""/>
+          <div><b>${x.name}</b><div style="color:var(--mute);font-size:.85rem">Size ${x.size} · ${rand(x.price)}</div></div>
+          <div class="qty"><button onClick=${() => upd(i, -1)} aria-label="Less">−</button><span style="min-width:22px;text-align:center">${x.qty}</span><button onClick=${() => upd(i, 1)} aria-label="More">+</button></div></div>`)
+        : html`<div class="empty" style="margin-top:1rem"><b>Empty</b>Add some merch to start an order.</div>`}</div>
+      <footer><div class="total"><span>Total</span><span>${rand(total)}</span></div>
+        <button class="btn" onClick=${send} disabled=${!bag.length}>Send order ${waNum ? 'on WhatsApp' : 'by email'}</button>
+        <small style="color:var(--mute)">No payment online. The team confirms stock, delivery and payment with you.</small></footer></aside><//>`;
+}
+function Merch({ add }){
+  return html`<section id="merch"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">Official store</span><${Split} text="Merch"/></div><p>Pick a size, add to your order list, and send it straight to the team.</p></div>
+    <div class="merch">${DATA.merch.map(m => html`<${MerchItem} m=${m} add=${add}/>`)}</div></div></section>`;
+}
+
+/* ---------- GALLERY ---------- */
+function Gallery(){
+  const labels = ['ALL', ...new Set(DATA.gallery.map(g => g.label))];
+  const [f, setF] = useState('ALL'), [i, setI] = useState(-1);
+  const list = DATA.gallery.filter(g => f === 'ALL' || g.label === f);
+  const close = useCallback(() => setI(-1), []); useLockScroll(i >= 0);
+  useEffect(() => { if(i < 0) return; const k = e => { if(e.key === 'Escape') close(); if(e.key === 'ArrowRight') setI(x => (x + 1) % list.length); if(e.key === 'ArrowLeft') setI(x => (x - 1 + list.length) % list.length); };
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k); }, [i, list.length]);
+  const sx = useRef(0);
+  return html`<section id="gallery"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">Behind the sound</span><${Split} text="Gallery"/></div>
+      <div class="chips" role="group" aria-label="Filter gallery">${labels.map(l => html`<button class="chip" aria-pressed=${f === l} onClick=${() => setF(l)}>${l}</button>`)}</div></div>
+    <div class="gallery">${list.map((g, j) => html`<figure class="fade-swap" key=${g.image + f} style=${{ animationDelay: j * 40 + 'ms' }}><img src=${img(g.image)} alt=${g.alt} loading="lazy"/><figcaption>${g.label}</figcaption>
+      <button onClick=${() => setI(j)} aria-label=${'View larger: ' + g.alt}></button></figure>`)}</div>
+    ${i >= 0 && list[i] && html`<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" onClick=${e => e.target === e.currentTarget && close()}
+        onTouchStart=${e => sx.current = e.touches[0].clientX} onTouchEnd=${e => { const dx = e.changedTouches[0].clientX - sx.current; if(Math.abs(dx) > 50) setI(x => (x + (dx < 0 ? 1 : -1) + list.length) % list.length); }}>
+      <button class="x" onClick=${close} aria-label="Close" autofocus>×</button>
+      <button class="lb-nav prev" onClick=${() => setI((i - 1 + list.length) % list.length)} aria-label="Previous">‹</button>
+      <img key=${i} src=${img(list[i].image).replace('w=900', 'w=1600')} alt=${list[i].alt}/>
+      <button class="lb-nav nextb" onClick=${() => setI((i + 1) % list.length)} aria-label="Next">›</button>
+      <div class="cap">${i + 1} / ${list.length} · ${list[i].alt}</div></div>`}
+  </div></section>`;
+}
+
+/* ---------- BOOKING (3 steps) ---------- */
+const TYPES = ['Club Night', 'Festival', 'Private Event', 'Corporate Event', 'Brand Partnership', 'Other'];
+const BUDGETS = ['R5,000 – R15,000', 'R15,000 – R50,000', 'R50,000 – R150,000', 'R150,000+'];
+function Booking({ preset }){
+  const [step, setStep] = useState(0), [err, setErr] = useState('');
+  const [v, setV] = useState({ type: '', artist: 'Any / not sure', date: '', budget: '', venue: '', name: '', email: '', msg: '' });
+  useEffect(() => { if(preset){ setV(x => ({ ...x, artist: preset })); setStep(0); } }, [preset]);
+  const set = k => e => setV({ ...v, [k]: e.target ? e.target.value : e });
+  const ok = [() => v.type ? '' : 'Pick an event type.', () => v.date || v.venue ? '' : 'Add a date or a venue.', () => (v.name && /\S+@\S+\.\S+/.test(v.email)) ? '' : 'Add your name and a valid email.'];
+  const go = d => { if(d > 0){ const m = ok[step](); setErr(m); if(m) return; } setErr(''); setStep(step + d); };
+  const send = () => { const m = ok[2](); setErr(m); if(m) return;
+    const body = `Name: ${v.name}\nEmail: ${v.email}\nEvent type: ${v.type}\nArtist: ${v.artist}\nDate: ${v.date}\nBudget: ${v.budget}\nVenue: ${v.venue}\n\n${v.msg}`;
+    location.href = `mailto:${C.bookingsEmail}?subject=${encodeURIComponent('Booking request — ' + v.type + ' — ' + v.artist)}&body=${encodeURIComponent(body)}`; setStep(3); };
+  return html`<section id="bookings" style="background:color-mix(in srgb,var(--bg-2) 70%,transparent)"><div class="wrap book">
+    <div data-reveal="left"><span class="eyebrow">Bookings</span><${Split} text="Bring GOAT to your stage"/>
+      <div style="margin-top:1.6rem">${DATA.bookingFeatures.map((f, i) => html`<div class="feat"><b>0${i + 1}</b><div><h3>${f[0]}</h3><p>${f[1]}</p></div></div>`)}</div></div>
+    <div class="form" data-reveal="right">
+      <div class="steps" aria-hidden="true">${[0,1,2].map(i => html`<i class=${step >= i ? 'on' : ''}></i>`)}</div>
+      ${step === 0 && html`<div class="fields" key="s0"><div class="full step-title">Step 1 of 3 · What's the occasion?</div>
+          <div class="full type-grid" role="group" aria-label="Event type">${TYPES.map(t => html`<button type="button" aria-pressed=${v.type === t} onClick=${() => setV({ ...v, type: t })}>${t}</button>`)}</div>
+          <div class="full"><label for="b-artist">Artist wanted</label><select id="b-artist" value=${v.artist} onChange=${set('artist')}><option>Any / not sure</option>${DATA.artists.map(a => html`<option>${a.name}</option>`)}</select></div></div>`}
+      ${step === 1 && html`<div class="fields" key="s1"><div class="full step-title">Step 2 of 3 · When and where?</div>
+          <div><label for="b-date">Event date</label><input id="b-date" type="date" value=${v.date} onInput=${set('date')}/></div>
+          <div><label for="b-budget">Budget range</label><select id="b-budget" value=${v.budget} onChange=${set('budget')}><option value="">Select range</option>${BUDGETS.map(b => html`<option>${b}</option>`)}</select></div>
+          <div class="full"><label for="b-venue">Venue & town</label><input id="b-venue" value=${v.venue} onInput=${set('venue')} placeholder="e.g. Paarl Showgrounds"/></div></div>`}
+      ${step === 2 && html`<div class="fields" key="s2"><div class="full step-title">Step 3 of 3 · Your details</div>
+          <div><label for="b-name">Your name</label><input id="b-name" autocomplete="name" value=${v.name} onInput=${set('name')}/></div>
+          <div><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" value=${v.email} onInput=${set('email')}/></div>
+          <div class="full"><label for="b-msg">Tell us about the event</label><textarea id="b-msg" rows="3" value=${v.msg} onInput=${set('msg')}></textarea></div>
+          <div class="full summary">${[['Type', v.type], ['Artist', v.artist], ['Date', v.date || '—'], ['Venue', v.venue || '—'], ['Budget', v.budget || '—']].map(([k, x]) => html`<div><span>${k}</span><b>${x}</b></div>`)}</div></div>`}
+      ${step === 3 && html`<div class="fields" key="s3"><div class="full"><h3 style="font-size:2.6rem">Request ready ✓</h3><p style="color:var(--mute);margin-top:.6rem">Your email app should have opened with everything filled in. Just press send. The team replies within 48 hours.</p></div></div>`}
+      ${err && html`<p class="err" role="alert">${err}</p>`}
+      <div class="form-actions">
+        ${step > 0 && step < 3 ? html`<button class="btn ghost small" onClick=${() => go(-1)}>← Back</button>` : html`<span></span>`}
+        ${step < 2 && html`<button class="btn small" onClick=${() => go(1)}>Next →</button>`}
+        ${step === 2 && html`<button class="btn small" onClick=${send}>Send booking request</button>`}
+        ${step === 3 && html`<button class="btn small ghost" onClick=${() => setStep(0)}>Start another</button>`}
+      </div></div></div></section>`;
+}
+
+/* ---------- CONTACT + FOOTER ---------- */
+function Contact(){
+  return html`<section id="contact"><div class="wrap">
+    <div class="head" data-reveal="up"><div><span class="eyebrow">Get in touch</span><${Split} text="Contact"/></div></div>
+    <div class="contact" data-reveal="up">
+      <div><h3>GENERAL</h3><p><a href=${'mailto:' + C.generalEmail}>${C.generalEmail}</a></p>
+        ${C.phone && html`<p><a href=${'tel:+' + waNum}>${C.phone}</a></p><p><a href=${'https://wa.me/' + waNum} target="_blank" rel="noopener">WhatsApp us →</a></p>`}</div>
+      <div><h3>BOOKINGS</h3><p><a href=${'mailto:' + C.bookingsEmail}>${C.bookingsEmail}</a></p><p>Replies within 48 hours</p></div>
+      <div><h3>OFFICE HOURS</h3>${C.hours.map(x => html`<p>${x[0]}: ${x[1]}</p>`)}<p>${L.location}</p></div>
+      <div><h3>FOLLOW</h3><div class="socials">${L.socials.map(s => s.url ? html`<a href=${s.url} target="_blank" rel="noopener">${s.name} ${s.handle}</a>` : html`<span>${s.name} ${s.handle}</span>`)}</div></div>
+    </div></div></section>`;
+}
+function Footer(){
+  return html`<footer><div class="wrap"><div class="big" aria-hidden="true">GOAT</div>
+    <div class="cols"><span>© ${new Date().getFullYear()} GOAT Records · Founded by ${DATA.founder.name} · Paarl, Western Cape</span>
+      <span>Concept demo prepared by <a href="https://www.intersacks.co.za">InterSacks Digital</a> for GOAT Records</span></div>
+    <p class="credits">Stock photos on <a href="https://unsplash.com/?utm_source=goat_records_demo&utm_medium=referral">Unsplash</a> by ${DATA.credits.map((c, i) => html`${i ? ', ' : ''}<a href=${`https://unsplash.com/@${c[1]}?utm_source=goat_records_demo&utm_medium=referral`}>${c[0]}</a>`)}.
+      Music videos are embedded from YouTube and belong to their owners. Artist photos and artwork © GOAT Records.</p></div></footer>`;
+}
+
+/* ---------- APP ---------- */
+function App(){
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme || 'dark');
+  const [intro, setIntro] = useState(() => { try{ return !reduced && !sessionStorage.getItem('goat-intro'); }catch(e){ return false; } });
+  const [bag, setBag] = useState(() => store.get('goat-bag', [])), [bagOpen, setBagOpen] = useState(false);
+  const [msg, setMsg] = useState(''), [preset, setPreset] = useState(''), [top, setTop] = useState(false);
+  const bar = useRef();
+  useReveal([]);
+  useEffect(() => store.set('goat-bag', bag), [bag]);
+  useEffect(() => { if(!msg) return; const t = setTimeout(() => setMsg(''), 2600); return () => clearTimeout(t); }, [msg]);
+  useEffect(() => {
+    const s = () => { const p = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); if(bar.current) bar.current.style.transform = `scaleX(${p})`; setTop(scrollY > 900); };
+    const m = e => { document.documentElement.style.setProperty('--mx', e.clientX + 'px'); document.documentElement.style.setProperty('--my', e.clientY + 'px'); };
+    addEventListener('scroll', s, { passive: true }); addEventListener('pointermove', m, { passive: true }); s();
+    return () => { removeEventListener('scroll', s); removeEventListener('pointermove', m); };
+  }, []);
+  const toggleTheme = e => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const apply = () => { document.documentElement.dataset.theme = next; setTheme(next); try{ localStorage.setItem('goat-theme', next); }catch(x){} };
+    if(!document.startViewTransition || reduced){ apply(); return; }
+    const x = e.clientX || innerWidth - 60, y = e.clientY || 37, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(apply).ready.then(() => document.documentElement.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 700, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' }));
+    setMsg(next === 'light' ? 'Studio lights on' : 'Studio lights off — on air');
+  };
+  const add = (m, size) => { setBag(b => { const i = b.findIndex(x => x.id === m.id && x.size === size); return i >= 0 ? b.map((x, j) => j === i ? { ...x, qty: x.qty + 1 } : x) : [...b, { id: m.id, name: m.name, size, price: m.price, image: m.image, qty: 1 }]; }); setMsg(`${m.name} (${size}) added`); };
+  const book = name => { setPreset(name); setTimeout(() => document.getElementById('bookings').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }), 60); };
+  const marquee = [DATA.founder.name + ' — Founder', ...DATA.artists.map(a => a.name), 'Paarl', 'Built for Greatness'].join('  ✦  ');
+  return html`<${Fragment}>
+    <div class="progress" ref=${bar} style="transform:scaleX(0)" aria-hidden="true"></div>
+    ${intro && html`<${Intro} done=${() => { setIntro(false); try{ sessionStorage.setItem('goat-intro', '1'); }catch(e){} }}/>`}
+    <${Nav} theme=${theme} toggleTheme=${toggleTheme} bagCount=${bag.reduce((s, x) => s + x.qty, 0)} openBag=${() => setBagOpen(true)}/>
+    <main>
+      <${Hero}/>
+      <div class="marquee" aria-hidden="true"><div>${marquee}  ✦  ${marquee}  ✦  </div></div>
+      <${Founder}/><${About}/><${Artists} book=${book}/><${Videos}/><${Shows} toast=${setMsg}/><${Merch} add=${add}/><${Gallery}/><${Booking} preset=${preset}/><${Contact}/>
+    </main>
+    <${Footer}/>
+    ${bagOpen && html`<${Bag} bag=${bag} setBag=${setBag} close=${() => setBagOpen(false)} toast=${setMsg}/>`}
+    <a href="#top" class=${'icon-btn to-top' + (top ? ' show' : '')} aria-label="Back to top">↑</a>
+    ${bag.length > 0 && !bagOpen && html`<button class="btn fab" onClick=${() => setBagOpen(true)}><${BagIcon}/> Order list · ${bag.reduce((s, x) => s + x.qty, 0)}</button>`}
+    ${msg && html`<div class="toast" role="status">${msg}</div>`}
+  <//>`;
+}
+render(html`<${App}/>`, document.getElementById('app'));
 </script>
 </body>
 </html>
