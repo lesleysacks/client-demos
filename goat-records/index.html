@@ -9,7 +9,7 @@
 <meta property="og:title" content="GOAT Records — Built for Greatness. Powered by Sound." />
 <meta property="og:description" content="Record label from Paarl, Western Cape. Artists, shows, bookings and merch." />
 <meta property="og:type" content="website" />
-<meta property="og:image" content="img/luda-g.webp" />
+<meta property="og:image" content="https://lesleysacks.github.io/client-demos/goat-records/img/luda-g.webp" />
 <meta name="theme-color" content="#0B0B0C" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -481,6 +481,12 @@ const SITE = {
 /* ===================== END OF SITE CONTENT ===================== */
 
 /* --- You don't need to edit anything below this line --- */
+
+// Photos written as "img/..." are loaded from the GitHub Pages copy of this folder,
+// so they also show when the page is opened through the Vercel link.
+const IMG_BASE = "https://lesleysacks.github.io/client-demos/goat-records/";
+const fixImg = o => { if(o.image && o.image.startsWith('img/')) o.image = IMG_BASE + o.image; };
+[...SITE.artists, ...SITE.merch, ...SITE.gallery].forEach(fixImg);
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const L = SITE.label, C = L.contact;
