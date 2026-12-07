@@ -32,7 +32,9 @@
   - Add a show: copy one { ... } block inside "events", paste it, change the details.
       date = "YYYY-MM-DD", time = "21:00". Shows move to "Past" by themselves.
   - Add a music video: copy a block inside "videos" and paste the YouTube ID
-      (the part after watch?v= in the YouTube link). "artists" links it to artist ids.
+      (the part after watch?v= in the YouTube link). "artists" links it to artist ids,
+      "views" is optional. Age-restricted videos cannot play on other websites: the
+      player then shows a "Watch on YouTube" button automatically.
   - Change a price: edit the number in "merch" (no R, no spaces).
   - Add the phone number: "phone" in "contact". WhatsApp buttons switch on by themselves.
   =============================================================================
@@ -262,7 +264,15 @@
   /* ---------- VIDEOS ---------- */
   .vid-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:1.4rem}
   .player{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);overflow:hidden}
-  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .player iframe,.yt-box{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .blocked{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.5rem;color:#fff}
+  .blocked img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px) brightness(.35)}
+  .blocked>div{position:relative;max-width:420px}
+  .blocked b{display:block;font:400 2rem var(--display);letter-spacing:.04em}
+  .blocked p{color:#ccc;margin:.4rem 0 1rem;font-size:.9rem}
+  .vmeta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin-top:.4rem}
+  .vmeta a{font:600 .8rem var(--cond);letter-spacing:.18em;text-transform:uppercase;color:var(--red);text-decoration:none}
+  .views{font:600 .72rem var(--cond);letter-spacing:.15em;color:var(--mute)}
   .poster{all:unset;position:absolute;inset:0;cursor:pointer;display:grid;place-items:center}
   .poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.6);transition:filter .5s,transform 1s var(--ease)}
   .poster:hover img{filter:brightness(.8);transform:scale(1.03)}
@@ -456,12 +466,36 @@
       "bio": "The perfect blend of raw rap energy and smooth soul. Young brings a unique and versatile sound to the GOAT roster." }
   ],
 
+  "videosNote": "Views as of 7 Dec 2026. Only videos that YouTube allows on other websites play here; age-restricted ones show a Watch on YouTube button instead.",
+  "featuredVideo": "ygToBT35ikk",
+  "videoArtists": { "kattie": "Kattie", "kaytlin": "Kaytlin Filander" },
   "videos": [
-    { "youtubeId": "V7w1b5x45VI", "title": "Kani Wagi", "credit": "Luda G — Official Music Video", "artists": ["luda-g"] },
-    { "youtubeId": "VwiPERiLHbM", "title": "First Day Out (freestyle)", "credit": "Luda G x Young OG CPT — Official Video", "artists": ["luda-g", "young-og-cpt"] },
-    { "youtubeId": "xA_EuiPJhOc", "title": "Hoeveel", "credit": "Priddy Prince ft. Luda G — Official Music Video", "artists": ["luda-g"] },
-    { "youtubeId": "R_bBupENhIM", "title": "White House", "credit": "Luda G ft. Pengii — Official Music Video", "artists": ["luda-g"] },
-    { "youtubeId": "57IjnhnDFoc", "title": "Pull n Stunt", "credit": "Pengii ft. Luda G — Official Music Video", "artists": ["luda-g"] }
+    {"youtubeId": "gMUgfk_zpDc", "title": "My Kant", "credit": "Kattie", "artists": ["kattie"], "views": 6952933},
+    {"youtubeId": "P3zdzgA1oqg", "title": "Die Ghetto", "credit": "Junior King & Kay Medusa — Official Music Video", "artists": ["kay-medusa"], "views": 5905802},
+    {"youtubeId": "K9iIdYhddzk", "title": "Verlief Op Iemand Anders", "credit": "Kattie — Official Music Video", "artists": ["kattie"], "views": 5443266},
+    {"youtubeId": "ygToBT35ikk", "title": "Nee Fok (Remix)", "credit": "Kulture Gang & Luda G — Official Music Video", "artists": ["luda-g"], "views": 4921948},
+    {"youtubeId": "JMFFPc8fp-w", "title": "Bombe", "credit": "Luda G ft. Wally G, MastaMax, Fire Flames & Jah Uzzi — Official Music Video", "artists": ["luda-g"], "views": 4468240},
+    {"youtubeId": "47nT9UXblbk", "title": "Kyk Uit", "credit": "Ziggy4x ft. Kulture Gang & Luda G", "artists": ["luda-g"], "views": 2894345},
+    {"youtubeId": "VwiPERiLHbM", "title": "First Day Out (freestyle)", "credit": "Luda G x Young OG CPT — Official Video", "artists": ["luda-g", "young-og-cpt"], "views": 2874264},
+    {"youtubeId": "b-vs8XtGq_U", "title": "Stalaza", "credit": "Junior King & Kay Medusa — Official Video", "artists": ["kay-medusa"], "views": 2379672},
+    {"youtubeId": "UGb1nnQjOSo", "title": "Smile", "credit": "Luda G", "artists": ["luda-g"], "views": 2290012},
+    {"youtubeId": "n4hdfLnh5RU", "title": "Okay, Ek Weet", "credit": "Junior King & Kay Medusa ft. Early B — Official Music Video", "artists": ["kay-medusa"], "views": 2216720},
+    {"youtubeId": "OU4mfqKKgk8", "title": "Altyd Daar", "credit": "MJoyner ft. Kaytlin Filander", "artists": ["kaytlin"], "views": 2056770},
+    {"youtubeId": "B_E5pUGHvVU", "title": "Ons Gaan Spin", "credit": "Junior King ft. Luda G & Kay Medusa — Official Music Video", "artists": ["luda-g", "kay-medusa"], "views": 1807066},
+    {"youtubeId": "LODNNXP4i6Y", "title": "Stars Align", "credit": "Junior King & Kay Medusa — Official Music Video", "artists": ["kay-medusa"], "views": 1558103},
+    {"youtubeId": "5v4NEcnGjxs", "title": "Kaapstad is Myne", "credit": "Young OG CPT x Kulture Gang", "artists": ["young-og-cpt"], "views": 1465260},
+    {"youtubeId": "YWYCnnCb2zo", "title": "Ek Vat", "credit": "Kay Medusa & Junior King ft. Luda G — Official Music Video", "artists": ["kay-medusa", "luda-g"], "views": 1313797},
+    {"youtubeId": "Js18TcS6XB8", "title": "Hou Net Vas Om My", "credit": "Luda G", "artists": ["luda-g"], "views": 1265846},
+    {"youtubeId": "-rP0PTNrOww", "title": "Uitgemaak", "credit": "Junior King & Kay Medusa ft. Kattie Musiek — Official Music Video", "artists": ["kay-medusa", "kattie"], "views": 1174413},
+    {"youtubeId": "MPRLqPbLOaE", "title": "Beast", "credit": "Luda G — Official Music Video", "artists": ["luda-g"], "views": 1116433},
+    {"youtubeId": "OAXcJT8yHlw", "title": "Proud", "credit": "Young NBA x Luda G — Official Music Video", "artists": ["luda-g"], "views": 1109225},
+    {"youtubeId": "ZuTfykA1T_I", "title": "2 Minute Freestyle", "credit": "Luda G ft. Wally G — Official Music Video", "artists": ["luda-g"], "views": 1056934},
+    {"youtubeId": "cgqUDhD6Q1U", "title": "Dropi Location", "credit": "Kay Medusa ft. Ziggy4x & Luda G", "artists": ["kay-medusa", "luda-g"], "views": 720087},
+    {"youtubeId": "qyif3KR9Uo4", "title": "David Beckham", "credit": "Young OG CPT x Kulture Gang", "artists": ["young-og-cpt"], "views": 531628},
+    {"youtubeId": "df8jYosCaC4", "title": "The World is Mine!", "credit": "Young OG CPT x Kulture Gang", "artists": ["young-og-cpt"], "views": 478307},
+    {"youtubeId": "9H85oLovrGw", "title": "Al Die Dae", "credit": "Kaytlin Filander", "artists": ["kaytlin"], "views": 306196},
+    {"youtubeId": "n-fkFTmkCxg", "title": "Legacy", "credit": "Young OG CPT x Kulture Gang — from the EP Tall, Dark & GOATED", "artists": ["young-og-cpt"], "views": 213501},
+    {"youtubeId": "PiRSRaP1TpE", "title": "Sanctuary", "credit": "HotBoyGeo — Official Music Video", "artists": ["geo-flame"], "views": 595}
   ],
 
   "events": [
@@ -698,14 +732,37 @@ function About(){
   </div></section>`;
 }
 
-/* ---------- VIDEO PLAYER (click-to-load, privacy-friendly) ---------- */
+/* ---------- VIDEO PLAYER (YouTube IFrame API, click-to-load) ---------- */
+let ytApi;
+const loadYT = () => ytApi || (ytApi = new Promise(res => {
+  if(window.YT && window.YT.Player) return res(window.YT);
+  const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); res(window.YT); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+}));
+const ytUrl = id => 'https://www.youtube.com/watch?v=' + id;
+const fmtViews = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'K' : String(n);
 function Player({ video, autoplay }){
-  const [on, setOn] = useState(false);
-  useEffect(() => setOn(!!autoplay), [video.youtubeId]);
+  const [state, setState] = useState('idle'); // idle | loading | playing | blocked
+  const box = useRef(), yt = useRef();
+  useEffect(() => { setState(autoplay ? 'loading' : 'idle'); return () => { try{ yt.current && yt.current.destroy(); }catch(e){} yt.current = null; if(box.current) box.current.innerHTML = ''; }; }, [video.youtubeId]);
+  useEffect(() => {
+    if(state !== 'loading' || yt.current) return;
+    let dead = false;
+    loadYT().then(YT => { if(dead || !box.current) return;
+      const el = document.createElement('div'); box.current.innerHTML = ''; box.current.appendChild(el);
+      yt.current = new YT.Player(el, { host: 'https://www.youtube-nocookie.com', videoId: video.youtubeId, width: '100%', height: '100%',
+        playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+        events: { onReady: e => { try{ e.target.playVideo(); }catch(x){} }, onStateChange: e => { if(e.data === 1) setState('playing'); },
+                  onError: () => { try{ yt.current.destroy(); }catch(x){} yt.current = null; if(box.current) box.current.innerHTML = ''; setState('blocked'); } } });
+    });
+    return () => { dead = true; };
+  }, [state, video.youtubeId]);
   return html`<div class="player">
-    ${on ? html`<iframe src=${`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0&modestbranding=1`} title=${video.title + ' — ' + video.credit}
-                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-         : html`<button class="poster" onClick=${() => setOn(true)} aria-label=${'Play ' + video.title}><img src=${ytThumb(video.youtubeId)} alt="" loading="lazy"/><span class="play"></span></button>`}
+    <div class="yt-box" ref=${box}></div>
+    ${state === 'idle' && html`<button class="poster" onClick=${() => setState('loading')} aria-label=${'Play ' + video.title}><img src=${ytThumb(video.youtubeId)} alt="" loading="lazy"/><span class="play"></span></button>`}
+    ${state === 'blocked' && html`<div class="blocked"><img src=${ytThumb(video.youtubeId)} alt=""/><div><b>This one only plays on YouTube</b>
+      <p>The video's owner limits where it can play (for example an age restriction).</p>
+      <a class="btn small" href=${ytUrl(video.youtubeId)} target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>`}
   </div>`;
 }
 
@@ -744,20 +801,21 @@ function Artists({ book }){
 }
 
 /* ---------- VIDEOS ---------- */
+const artistName = id => (DATA.artists.find(a => a.id === id) || {}).name || (DATA.videoArtists || {})[id] || id;
 function Videos(){
-  const names = Object.fromEntries(DATA.artists.map(a => [a.id, a.name]));
-  const who = ['all', ...new Set(DATA.videos.flatMap(v => v.artists))];
-  const [f, setF] = useState('all'); const list = DATA.videos.filter(v => f === 'all' || v.artists.includes(f));
-  const [cur, setCur] = useState(DATA.videos[0]); const [auto, setAuto] = useState(false);
   if(!DATA.videos.length) return null;
+  const who = ['all', ...DATA.artists.map(a => a.id).filter(id => DATA.videos.some(v => v.artists.includes(id))), ...Object.keys(DATA.videoArtists || {})];
+  const [f, setF] = useState('all'); const list = DATA.videos.filter(v => f === 'all' || v.artists.includes(f));
+  const [cur, setCur] = useState(DATA.videos.find(v => v.youtubeId === DATA.featuredVideo) || DATA.videos[0]); const [auto, setAuto] = useState(false);
   return html`<section id="videos" style="background:color-mix(in srgb,var(--bg-2) 70%,transparent)"><div class="wrap">
     <div class="head" data-reveal="up"><div><span class="eyebrow">On screen</span><${Split} text="Music Videos"/></div>
-      <div class="chips" role="group" aria-label="Filter videos by artist">${who.map(x => html`<button class="chip" aria-pressed=${f === x} onClick=${() => setF(x)}>${x === 'all' ? 'All' : names[x] || x}</button>`)}</div></div>
+      <div class="chips" role="group" aria-label="Filter videos by artist">${who.map(x => html`<button class="chip" aria-pressed=${f === x} onClick=${() => setF(x)}>${x === 'all' ? 'All' : artistName(x)}</button>`)}</div></div>
     <div class="vid-grid" data-reveal="up">
-      <div><${Player} video=${cur} autoplay=${auto}/><div class="now"><h3>${cur.title}</h3><p>${cur.credit}</p></div>
-        <p class="yt-note">Videos play from YouTube when you press play.</p></div>
-      <div class="playlist" role="list">${list.map((v, i) => html`<button role="listitem" class="pl fade-swap" style=${{ animationDelay: i * 60 + 'ms' }} aria-current=${v.youtubeId === cur.youtubeId}
-          onClick=${() => { setCur(v); setAuto(true); }}><img src=${ytThumb(v.youtubeId)} alt="" loading="lazy"/><span><b>${v.title}</b><small>${v.credit}</small></span></button>`)}</div>
+      <div><${Player} video=${cur} autoplay=${auto}/><div class="now"><h3>${cur.title}</h3><p>${cur.credit}</p>
+        <div class="vmeta">${cur.views && html`<span class="views">${fmtViews(cur.views)} views on YouTube</span>`}<a href=${ytUrl(cur.youtubeId)} target="_blank" rel="noopener">Open on YouTube ↗</a></div></div>
+        <p class="yt-note">${DATA.videosNote || ''}</p></div>
+      <div class="playlist" role="list" aria-label=${list.length + ' videos'}>${list.map((v, i) => html`<button role="listitem" class="pl fade-swap" key=${v.youtubeId + f} style=${{ animationDelay: Math.min(i, 8) * 50 + 'ms' }} aria-current=${v.youtubeId === cur.youtubeId}
+          onClick=${() => { setCur(v); setAuto(true); }}><img src=${ytThumb(v.youtubeId)} alt="" loading="lazy"/><span><b>${v.title}</b><small>${v.credit}</small>${v.views && html`<small class="views" style="display:block;margin-top:.2rem">${fmtViews(v.views)} views</small>`}</span></button>`)}</div>
     </div></div></section>`;
 }
 
