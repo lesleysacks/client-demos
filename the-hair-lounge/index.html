@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Hair Lounge | Hair salon in Paarl area (concept demo)</title>
+<title>The Hair Lounge | Hair salon in Wellington (concept demo)</title>
 <meta name="description" content="Book your hair appointment with The Hair Lounge on WhatsApp or by phone. Concept demo prepared by InterSacks Digital.">
-<meta property="og:title" content="The Hair Lounge | Hair salon in Paarl area (concept demo)">
+<meta property="og:title" content="The Hair Lounge | Hair salon in Wellington (concept demo)">
 <meta property="og:description" content="Book your hair appointment with The Hair Lounge on WhatsApp or by phone. Concept demo prepared by InterSacks Digital.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,7 @@
 const DATA = {
   "business": {
     "name": "The Hair Lounge",
-    "area": "Paarl area [confirm]"
+    "area": "Wellington [confirm]"
   },
   "contact": {
     "ctaLabel": "WhatsApp to book",
@@ -186,7 +186,8 @@ const DATA = {
     }
   ],
   "visit": {
-    "address": "[confirm street address]",
+    "address": "42 Protea, Wellington, 7654 [confirm]",
+    "mapQuery": "The Hair Lounge, 42 Protea, Wellington, 7654",
     "hours": [
       "Mon – Fri: [confirm]",
       "Sat: [confirm]",
@@ -265,9 +266,7 @@ const DATA = {
         <h2 class="text-3xl md:text-4xl">Visit us</h2>
         <div id="visitinfo" class="mt-6 space-y-3 text-lg"></div>
       </div>
-      <div class="rounded-3xl bg-white/10 min-h-[260px] flex items-center justify-center p-8 text-center">
-        <div><span class="badge">Placeholder</span><p class="mt-4">Map embed or photo of the salon front goes here.</p></div>
-      </div>
+      <div id="mapbox" class="rounded-3xl overflow-hidden min-h-[320px] bg-white/10"></div>
     </div>
   </section>
   <section id="book" class="mx-auto max-w-4xl px-5 py-16 md:py-24 text-center">
@@ -597,7 +596,12 @@ const DATA = {
     <p>${esc(D.visit.address)}</p>
     <p>Phone: <a class="underline" href="${TEL}">${esc(D.contact.phoneDisplay)}</a></p>
     <p>${D.visit.hours.map(esc).join('<br>')}</p>
-    <p class="text-base opacity-85">${esc(D.visit.parking)}</p>`;
+    <p class="text-base opacity-85">${esc(D.visit.parking)}</p>
+    <p><a class="underline" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(D.visit.mapQuery)}">Open in Google Maps</a></p>`;
+
+  // Embedded Google map. It uses the listing's name and address from DATA.visit.mapQuery.
+  document.getElementById('mapbox').innerHTML = `
+    <iframe title="Map showing ${BIZ}" src="https://www.google.com/maps?q=${encodeURIComponent(D.visit.mapQuery)}&output=embed" class="block w-full h-[340px] md:h-full min-h-[320px]" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`;
 
   // 8. Closing call to action
   document.getElementById('ctahead').textContent = D.cta.headline;
