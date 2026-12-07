@@ -37,6 +37,7 @@
       player then shows a "Watch on YouTube" button automatically.
   - Change a price: edit the number in "merch" (no R, no spaces).
   - Add the phone number: "phone" in "contact". WhatsApp buttons switch on by themselves.
+  - Booking requests go to "bookingWhatsApp" on WhatsApp. Leave it "" to send them by email.
   =============================================================================
 -->
 <style>
@@ -434,6 +435,7 @@
       "generalEmail": "info@goatrecords.co.za",
       "bookingsEmail": "bookings@goatrecords.co.za",
       "phone": "",
+      "bookingWhatsApp": "076 587 0772",
       "hours": [["Mon – Fri", "9:00 – 18:00"], ["Saturday", "10:00 – 14:00"], ["Sunday", "Closed"]]
     },
     "socials": [
@@ -577,6 +579,7 @@ const IMG_BASE = 'https://lesleysacks.github.io/client-demos/goat-records/';
 const img = p => (p && p.startsWith('img/')) ? IMG_BASE + p : p;
 const L = DATA.label, C = L.contact;
 const waNum = (C.phone || '').replace(/\D/g, '').replace(/^0/, '27');
+const bookWa = (C.bookingWhatsApp || '').replace(/\D/g, '').replace(/^0/, '27');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rand = n => 'R' + Number(n).toLocaleString('en-ZA').replace(/\s/g, ',');
 const ytThumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -930,8 +933,10 @@ function Booking({ preset }){
   const ok = [() => v.type ? '' : 'Pick an event type.', () => v.date || v.venue ? '' : 'Add a date or a venue.', () => (v.name && /\S+@\S+\.\S+/.test(v.email)) ? '' : 'Add your name and a valid email.'];
   const go = d => { if(d > 0){ const m = ok[step](); setErr(m); if(m) return; } setErr(''); setStep(step + d); };
   const send = () => { const m = ok[2](); setErr(m); if(m) return;
-    const body = `Name: ${v.name}\nEmail: ${v.email}\nEvent type: ${v.type}\nArtist: ${v.artist}\nDate: ${v.date}\nBudget: ${v.budget}\nVenue: ${v.venue}\n\n${v.msg}`;
-    location.href = `mailto:${C.bookingsEmail}?subject=${encodeURIComponent('Booking request — ' + v.type + ' — ' + v.artist)}&body=${encodeURIComponent(body)}`; setStep(3); };
+    const body = `Name: ${v.name}\nEmail: ${v.email}\nEvent type: ${v.type}\nArtist: ${v.artist}\nDate: ${v.date || '-'}\nBudget: ${v.budget || '-'}\nVenue: ${v.venue || '-'}\n\n${v.msg}`;
+    if(bookWa) window.open(`https://wa.me/${bookWa}?text=${encodeURIComponent('Hi GOAT Records, booking request:\n\n' + body)}`, '_blank', 'noopener');
+    else location.href = `mailto:${C.bookingsEmail}?subject=${encodeURIComponent('Booking request — ' + v.type + ' — ' + v.artist)}&body=${encodeURIComponent(body)}`;
+    setStep(3); };
   return html`<section id="bookings" style="background:color-mix(in srgb,var(--bg-2) 70%,transparent)"><div class="wrap book">
     <div data-reveal="left"><span class="eyebrow">Bookings</span><${Split} text="Bring GOAT to your stage"/>
       <div style="margin-top:1.6rem">${DATA.bookingFeatures.map((f, i) => html`<div class="feat"><b>0${i + 1}</b><div><h3>${f[0]}</h3><p>${f[1]}</p></div></div>`)}</div></div>
@@ -949,12 +954,12 @@ function Booking({ preset }){
           <div><label for="b-email">Email</label><input id="b-email" type="email" autocomplete="email" value=${v.email} onInput=${set('email')}/></div>
           <div class="full"><label for="b-msg">Tell us about the event</label><textarea id="b-msg" rows="3" value=${v.msg} onInput=${set('msg')}></textarea></div>
           <div class="full summary">${[['Type', v.type], ['Artist', v.artist], ['Date', v.date || '—'], ['Venue', v.venue || '—'], ['Budget', v.budget || '—']].map(([k, x]) => html`<div><span>${k}</span><b>${x}</b></div>`)}</div></div>`}
-      ${step === 3 && html`<div class="fields" key="s3"><div class="full"><h3 style="font-size:2.6rem">Request ready ✓</h3><p style="color:var(--mute);margin-top:.6rem">Your email app should have opened with everything filled in. Just press send. The team replies within 48 hours.</p></div></div>`}
+      ${step === 3 && html`<div class="fields" key="s3"><div class="full"><h3 style="font-size:2.6rem">Request ready ✓</h3><p style="color:var(--mute);margin-top:.6rem">${bookWa ? 'WhatsApp should have opened with your booking details filled in. Just press send.' : 'Your email app should have opened with everything filled in. Just press send.'} The team replies within 48 hours.</p></div></div>`}
       ${err && html`<p class="err" role="alert">${err}</p>`}
       <div class="form-actions">
         ${step > 0 && step < 3 ? html`<button class="btn ghost small" onClick=${() => go(-1)}>← Back</button>` : html`<span></span>`}
         ${step < 2 && html`<button class="btn small" onClick=${() => go(1)}>Next →</button>`}
-        ${step === 2 && html`<button class="btn small" onClick=${send}>Send booking request</button>`}
+        ${step === 2 && html`<button class="btn small" onClick=${send}>${bookWa ? 'Send on WhatsApp' : 'Send booking request'}</button>`}
         ${step === 3 && html`<button class="btn small ghost" onClick=${() => setStep(0)}>Start another</button>`}
       </div></div></div></section>`;
 }
