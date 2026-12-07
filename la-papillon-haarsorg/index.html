@@ -10,6 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
@@ -18,17 +19,26 @@
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
   .ph { border: 2px dashed color-mix(in srgb, var(--primary) 35%, transparent); }
   .badge { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
+  .hscroll { scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .hscroll::-webkit-scrollbar { display: none; }
+  .hscroll > * { scroll-snap-align: start; }
 </style>
 </head>
 <body class="bg-[var(--bg)] text-[var(--text)] antialiased">
 
 <!-- ============================================================
-     CONTENT DATA — edit everything in this block.
-     Text marked [confirm] or in a "placeholder" box is a stand-in.
-     Replace it with the real detail before sending to the business.
-     Colours: change the hex codes under "colors".
-     Phone numbers: use +27 format; the WhatsApp link is built from
-     the number in "contact.whatsappNumber" (27 + the number without 0).
+     CONTENT DATA. Edit everything in this block.
+     - Text marked [confirm] or in a "Placeholder" badge is a stand-in.
+       Replace it with real detail before sending to the business.
+     - Colours: change the hex codes under "colors".
+     - Phone numbers: +27 format. The WhatsApp link is built from
+       "contact.whatsapp".
+     - Photos: each photo has src, alt, credit, creditUrl and unsplashUrl.
+       To swap a photo, change src and keep the credit fields matching
+       the photographer. These are Unsplash stock photos, not pictures
+       of the salon. Replace them with the salon's own photos when you get them.
+     - Layout: layout.key picks the look (split, fullbleed, editorial,
+       organic or bold). layout.order sets the section order.
      ============================================================ -->
 <script>
 const DATA = {
@@ -116,13 +126,49 @@ const DATA = {
     ]
   },
   "images": {
-    "hero": "Hero photo: salon interior or stylist at work (1600×1800)",
-    "about": "Photo of the team or salon (1200×1000)",
+    "hero": {
+      "src": "https://images.unsplash.com/photo-1617391654484-2894196c2cc9?auto=format&fit=crop&w=1400&q=80",
+      "alt": "A hairdresser colouring a client's hair in a salon",
+      "credit": "Maksim Chernishev",
+      "creditUrl": "https://unsplash.com/@primipil",
+      "unsplashUrl": "https://unsplash.com/photos/PaEFID0r2yo"
+    },
+    "about": {
+      "src": "https://images.unsplash.com/photo-1707979577466-2d6109c68a45?auto=format&fit=crop&w=1400&q=80",
+      "alt": "A woman having her hair styled by a stylist",
+      "credit": "Ionela Mat",
+      "creditUrl": "https://unsplash.com/@ionelaaaaa",
+      "unsplashUrl": "https://unsplash.com/photos/qMjrFNDdjpw"
+    },
     "gallery": [
-      "Salon interior, wide shot (1600×1000)",
-      "Stylist at work (1000×1000)",
-      "Colour or styling close-up (1000×1000)",
-      "Salon front or entrance (1000×1000)"
+      {
+        "src": "https://images.unsplash.com/photo-1647957902397-de1bd309fc21?auto=format&fit=crop&w=1400&q=80",
+        "alt": "A woman having her make-up done",
+        "credit": "Andile Mnothoza",
+        "creditUrl": "https://unsplash.com/@mnotho_zar",
+        "unsplashUrl": "https://unsplash.com/photos/lKSrpE7i_0o"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1699802696698-443eb25fe956?auto=format&fit=crop&w=1400&q=80",
+        "alt": "A woman standing in front of a mirror",
+        "credit": "Bhong Bahala",
+        "creditUrl": "https://unsplash.com/@bhongbahala10",
+        "unsplashUrl": "https://unsplash.com/photos/dqBZZbprZ5Y"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1647462742006-adc8b77b52d2?auto=format&fit=crop&w=1400&q=80",
+        "alt": "A woman cutting another woman's hair with scissors",
+        "credit": "Gabriela",
+        "creditUrl": "https://unsplash.com/@gabigi",
+        "unsplashUrl": "https://unsplash.com/photos/8CLerODobnc"
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1707979577466-2d6109c68a45?auto=format&fit=crop&w=1400&q=80",
+        "alt": "A woman having her hair styled by a stylist",
+        "credit": "Ionela Mat",
+        "creditUrl": "https://unsplash.com/@ionelaaaaa",
+        "unsplashUrl": "https://unsplash.com/photos/qMjrFNDdjpw"
+      }
     ]
   },
   "faq": [
@@ -162,6 +208,19 @@ const DATA = {
   "fonts": {
     "heading": "Cormorant Garamond",
     "body": "Nunito"
+  },
+  "layout": {
+    "key": "editorial",
+    "order": [
+      "hero",
+      "gallery",
+      "services",
+      "about",
+      "reviews",
+      "faq",
+      "visit",
+      "book"
+    ]
   }
 };
 </script>
@@ -181,25 +240,10 @@ const DATA = {
 </header>
 
 <main id="top">
-  <section id="hero" class="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center"></section>
-  <section id="services" class="bg-[var(--surface)] py-16 md:py-24">
-    <div class="mx-auto max-w-6xl px-5">
-      <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Services</h2>
-      <p class="mt-3 max-w-2xl opacity-80">Service names and prices are placeholders. Confirm them with the salon before sending this demo.</p>
-      <div id="servicegrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-    </div>
-  </section>
-  <section id="about" class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-    <div class="rounded-3xl ph min-h-[300px] flex items-center justify-center p-8 text-center" id="aboutimg"></div>
-    <div>
-      <h2 class="text-3xl md:text-4xl text-[var(--primary)]" id="abouttitle"></h2>
-      <div id="aboutbody" class="mt-5 space-y-4 text-lg opacity-85 leading-relaxed"></div>
-    </div>
-  </section>
-  <section id="gallery" class="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
-    <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Our work</h2>
-    <div id="gallerygrid" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
-  </section>
+  <section id="hero"></section>
+  <section id="services"></section>
+  <section id="about"></section>
+  <section id="gallery"></section>
   <section id="reviews" class="bg-[var(--surface)] py-16 md:py-24">
     <div class="mx-auto max-w-6xl px-5">
       <h2 class="text-3xl md:text-4xl text-[var(--primary)]">What clients say</h2>
@@ -242,6 +286,7 @@ const DATA = {
 
 <script>
   const D = DATA;
+  const LY = D.layout.key;
   const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const root = document.documentElement.style;
 
@@ -258,6 +303,8 @@ const DATA = {
   const WA = D.contact.whatsapp;
   const TEL = `tel:${D.contact.phoneTel}`;
   const primaryHref = WA || TEL;
+  const BIZ = esc(D.business.name);
+  const SERVICE_NOTE = 'Service names and prices are placeholders. Confirm them with the salon before sending this demo.';
 
   // 3. Header
   document.getElementById('brand').textContent = D.business.name;
@@ -270,76 +317,296 @@ const DATA = {
   navcta.textContent = D.contact.ctaLabel;
   navcta.href = primaryHref;
 
-  // 4. Hero
-  const ratingPill = D.rating ? `
-    <div class="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--surface)] px-5 py-2 text-sm">
+  // ---------- Shared building blocks ----------
+  const photoCredit = p => `Photo by <a class="underline" href="${esc(p.creditUrl)}" target="_blank" rel="noopener">${esc(p.credit)}</a> on <a class="underline" href="${esc(p.unsplashUrl)}" target="_blank" rel="noopener">Unsplash</a>.`;
+  const figure = (p, imgCls, capCls, eager) => `
+    <figure>
+      <img src="${esc(p.src)}" alt="${esc(p.alt)}" class="${imgCls}" decoding="async" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      <figcaption class="${capCls}">${photoCredit(p)} Stock photo, not a picture of ${BIZ}.</figcaption>
+    </figure>`;
+  const galleryCredits = () => {
+    const seen = new Map();
+    D.images.gallery.forEach(p => seen.set(p.unsplashUrl, p));
+    return [...seen.values()].map(p => `<a class="underline" href="${esc(p.creditUrl)}" target="_blank" rel="noopener">${esc(p.credit)}</a>`).join(', ');
+  };
+  const galleryNote = `<p class="mt-6 text-xs opacity-70">Photos by ${galleryCredits()} on Unsplash. Stock photos, not pictures of ${BIZ}.</p>`;
+  const heroText = (dark, align) => `
+    <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">${esc(D.hero.eyebrow)}</p>
+    <h1 class="mt-4 text-4xl md:text-6xl leading-tight ${dark ? 'text-white' : 'text-[var(--primary)]'}">${esc(D.hero.headline)}</h1>
+    <p class="mt-5 text-lg md:text-xl max-w-xl ${dark ? 'text-white/85' : 'opacity-80'} ${align}">${esc(D.hero.subhead)}</p>`;
+  const btns = (dark, align) => `
+    <div class="mt-8 flex flex-wrap gap-3 ${align}">
+      <a href="${primaryHref}" class="rounded-full px-6 py-3 font-semibold ${dark ? 'bg-white text-[var(--primary)]' : 'text-white bg-[var(--primary)] hover:opacity-90'}">${esc(D.contact.ctaLabel)}</a>
+      <a href="${TEL}" class="rounded-full px-6 py-3 font-semibold border-2 ${dark ? 'border-white text-white' : 'border-[var(--primary)] text-[var(--primary)]'}">Call ${esc(D.contact.phoneDisplay)}</a>
+    </div>`;
+  const ratingPill = dark => !D.rating ? '' : `
+    <div class="mt-6 inline-flex items-center gap-3 rounded-full px-5 py-2 text-sm ${dark ? 'bg-white/10 text-white' : 'bg-[var(--surface)]'}">
       <span class="text-[var(--accent)] text-lg" aria-hidden="true">★</span>
       <span><strong>${esc(D.rating.score)}</strong> ${D.rating.count ? `from ${esc(D.rating.count)} Google reviews` : 'on Google'}</span>
-    </div>` : '';
-  document.getElementById('hero').innerHTML = `
-    <div>
-      <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">${esc(D.hero.eyebrow)}</p>
-      <h1 class="mt-4 text-4xl md:text-6xl leading-tight text-[var(--primary)]">${esc(D.hero.headline)}</h1>
-      <p class="mt-5 text-lg md:text-xl opacity-80 max-w-xl">${esc(D.hero.subhead)}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a href="${primaryHref}" class="rounded-full px-6 py-3 font-semibold text-white bg-[var(--primary)] hover:opacity-90">${esc(D.contact.ctaLabel)}</a>
-        <a href="${TEL}" class="rounded-full px-6 py-3 font-semibold border-2 border-[var(--primary)] text-[var(--primary)]">Call ${esc(D.contact.phoneDisplay)}</a>
-      </div>
-      ${ratingPill}
-    </div>
-    <div class="rounded-3xl ph aspect-[4/5] flex items-center justify-center p-8 text-center">
-      <div>
-        <span class="badge">Placeholder</span>
-        <p class="mt-4 font-semibold">${esc(D.images.hero)}</p>
-      </div>
     </div>`;
+  const paras = () => D.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
+  const put = (id, html) => {
+    const el = document.getElementById(id);
+    el.className = CLS[LY][id] || '';
+    el.innerHTML = html;
+  };
 
-  // 5. Services. Each card shows a placeholder price until the salon confirms it.
-  document.getElementById('servicegrid').innerHTML = D.services.map(s => `
-    <article class="rounded-2xl bg-white p-6 shadow-sm border border-black/5">
-      <h3 class="text-xl text-[var(--primary)]">${esc(s.name)}</h3>
-      <p class="mt-2 opacity-75">${esc(s.desc)}</p>
-      <p class="mt-4 font-semibold">${esc(s.price)} <span class="badge">Placeholder</span></p>
-    </article>`).join('');
+  // Section wrapper classes for each layout
+  const CLS = {
+    split:     {hero: 'bg-[var(--primary)] text-white', services: 'bg-[var(--surface)] py-16 md:py-24', about: 'py-16 md:py-24', gallery: 'py-16 md:py-24'},
+    fullbleed: {hero: 'p-0 overflow-hidden', services: 'bg-[var(--surface)] py-16 md:py-24', about: 'py-20 md:py-28', gallery: 'py-16 md:py-24'},
+    editorial: {hero: '', services: 'py-16 md:py-24', about: 'pb-16 md:pb-24', gallery: 'pt-16 md:pt-24 pb-16 md:pb-24 bg-[var(--surface)]'},
+    organic:   {hero: '', services: 'bg-[var(--surface)] py-16 md:py-24 rounded-[48px] mx-3 md:mx-6', about: 'py-16 md:py-24', gallery: 'py-16 md:py-24'},
+    bold:      {hero: '', services: 'bg-[var(--primary)] text-white py-16 md:py-24', about: '', gallery: 'py-16 md:py-24'}
+  };
 
-  // 6. About
-  document.getElementById('abouttitle').textContent = D.about.title;
-  document.getElementById('aboutbody').innerHTML = D.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
-  document.getElementById('aboutimg').innerHTML = `<div><span class="badge">Placeholder</span><p class="mt-4 font-semibold">${esc(D.images.about)}</p></div>`;
+  // ---------- HERO: one function per layout ----------
+  const HERO = {
+    // Split: dark panel, text left, photo right
+    split: () => `
+      <div class="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center">
+        <div>${heroText(true, '')}${btns(true, '')}${ratingPill(true)}</div>
+        ${figure(D.images.hero, 'w-full h-[460px] md:h-[560px] object-cover rounded-[2rem]', 'mt-3 text-xs text-white/75', true)}
+      </div>`,
+    // Full bleed: photo fills the hero, text sits on a colour overlay
+    fullbleed: () => `
+      <div class="relative min-h-[82vh] flex items-center">
+        <img src="${esc(D.images.hero.src)}" alt="${esc(D.images.hero.alt)}" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" decoding="async">
+        <div class="absolute inset-0" style="background: color-mix(in srgb, var(--primary) 78%, transparent)"></div>
+        <div class="relative mx-auto max-w-3xl px-5 py-24 text-center text-white">
+          ${heroText(true, 'mx-auto')}
+          ${btns(true, 'justify-center')}
+          <div class="flex justify-center">${ratingPill(true)}</div>
+        </div>
+        <p class="absolute bottom-3 left-4 right-4 text-xs text-white/80">${photoCredit(D.images.hero)} Stock photo, not a picture of ${BIZ}.</p>
+      </div>`,
+    // Editorial: centred headline, wide photo below
+    editorial: () => `
+      <div class="mx-auto max-w-6xl px-5 pt-14 pb-10 md:pt-24 text-center">
+        ${heroText(false, 'mx-auto')}
+        ${btns(false, 'justify-center')}
+        <div class="flex justify-center">${ratingPill(false)}</div>
+      </div>
+      <div class="mx-auto max-w-5xl px-5 pb-16 md:pb-24">
+        ${figure(D.images.hero, 'w-full h-[360px] md:h-[560px] object-cover rounded-sm', 'mt-3 text-xs opacity-70 text-center', true)}
+      </div>`,
+    // Organic: arched photo, soft rounded corners
+    organic: () => `
+      <div class="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-12 gap-10 items-center">
+        <div class="md:col-span-6 order-2 md:order-1">${heroText(false, '')}${btns(false, '')}${ratingPill(false)}</div>
+        <div class="md:col-span-6 order-1 md:order-2">${figure(D.images.hero, 'w-full h-[480px] object-cover rounded-t-[999px] rounded-b-[28px]', 'mt-3 text-xs opacity-70', true)}</div>
+      </div>`,
+    // Bold: thick accent rule, big type, photo card
+    bold: () => `
+      <div class="border-t-8 border-[var(--accent)]">
+        <div class="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-5 gap-10 items-end">
+          <div class="md:col-span-3">${heroText(false, '')}${btns(false, '')}${ratingPill(false)}</div>
+          <div class="md:col-span-2">${figure(D.images.hero, 'w-full h-[420px] object-cover rounded-2xl shadow-2xl', 'mt-3 text-xs opacity-70', true)}</div>
+        </div>
+      </div>`
+  };
 
-  // 7. Gallery tiles
-  document.getElementById('gallerygrid').innerHTML = D.images.gallery.map(g => `
-    <div class="ph rounded-2xl aspect-square flex items-center justify-center p-4 text-center text-sm">
-      <span>${esc(g)}</span>
-    </div>`).join('');
+  // ---------- SERVICES: one function per layout ----------
+  const SERVICES_VIEW = {
+    // Split: ruled list, name left, price right
+    split: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Services</h2>
+        <p class="mt-3 max-w-2xl opacity-80">${SERVICE_NOTE}</p>
+        <div class="mt-10 divide-y divide-black/10 border-y border-black/10">
+          ${D.services.map(s => `
+            <div class="py-6 flex justify-between gap-6 items-start">
+              <div><h3 class="text-xl text-[var(--primary)]">${esc(s.name)}</h3><p class="mt-1 opacity-75">${esc(s.desc)}</p></div>
+              <p class="font-semibold whitespace-nowrap">${esc(s.price)} <span class="badge">Placeholder</span></p>
+            </div>`).join('')}
+        </div>
+      </div>`,
+    // Full bleed: swipeable cards in a row
+    fullbleed: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Services</h2>
+        <p class="mt-3 max-w-2xl opacity-80">${SERVICE_NOTE}</p>
+      </div>
+      <div class="hscroll mt-10 flex gap-5 overflow-x-auto px-5 pb-4">
+        ${D.services.map(s => `
+          <article class="flex-none w-[270px] md:w-[300px] rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="text-xl text-[var(--primary)]">${esc(s.name)}</h3>
+            <p class="mt-2 opacity-75">${esc(s.desc)}</p>
+            <p class="mt-4 font-semibold">${esc(s.price)} <span class="badge">Placeholder</span></p>
+          </article>`).join('')}
+      </div>`,
+    // Editorial: centred heading, two columns of entries with rules
+    editorial: () => `
+      <div class="mx-auto max-w-6xl px-5 text-center">
+        <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">What we do</p>
+        <h2 class="mt-3 text-3xl md:text-5xl text-[var(--primary)]">Services</h2>
+        <p class="mt-3 max-w-2xl mx-auto opacity-80">${SERVICE_NOTE}</p>
+      </div>
+      <div class="mx-auto max-w-5xl px-5 mt-12 grid md:grid-cols-2 gap-x-14">
+        ${D.services.map(s => `
+          <div class="border-t border-black/15 py-7">
+            <div class="flex justify-between gap-4 items-baseline">
+              <h3 class="text-2xl text-[var(--primary)]">${esc(s.name)}</h3>
+              <span class="font-semibold text-sm whitespace-nowrap">${esc(s.price)}</span>
+            </div>
+            <p class="mt-2 opacity-75">${esc(s.desc)}</p>
+          </div>`).join('')}
+      </div>`,
+    // Organic: soft pill cards in a two-column grid
+    organic: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Services</h2>
+        <p class="mt-3 max-w-2xl opacity-80">${SERVICE_NOTE}</p>
+        <div class="mt-10 grid sm:grid-cols-2 gap-4">
+          ${D.services.map(s => `
+            <article class="rounded-[28px] bg-white px-6 py-5 flex items-center justify-between gap-4">
+              <div><h3 class="text-lg text-[var(--primary)]">${esc(s.name)}</h3><p class="text-sm opacity-75">${esc(s.desc)}</p></div>
+              <p class="text-sm font-semibold whitespace-nowrap">${esc(s.price)}</p>
+            </article>`).join('')}
+        </div>
+      </div>`,
+    // Bold: numbered list on a dark band
+    bold: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-4xl md:text-6xl text-white uppercase tracking-tight">Services</h2>
+        <p class="mt-3 max-w-2xl text-white/80">${SERVICE_NOTE}</p>
+        <div class="mt-12 grid md:grid-cols-2 gap-x-12 gap-y-12">
+          ${D.services.map((s, i) => `
+            <div class="flex gap-6">
+              <span class="text-5xl font-bold leading-none text-[var(--accent)]">${String(i + 1).padStart(2, '0')}</span>
+              <div><h3 class="text-2xl text-white">${esc(s.name)}</h3><p class="mt-1 text-white/80">${esc(s.desc)}</p><p class="mt-2 font-semibold text-white">${esc(s.price)}</p></div>
+            </div>`).join('')}
+        </div>
+      </div>`
+  };
 
-  // 8. Reviews block
+  // ---------- ABOUT: one function per layout ----------
+  const ABOUT = {
+    // Split: photo left, story right
+    split: () => `
+      <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-12 items-center">
+        ${figure(D.images.about, 'w-full h-[420px] md:h-[520px] object-cover rounded-3xl', 'mt-3 text-xs opacity-70')}
+        <div>
+          <h2 class="text-3xl md:text-4xl text-[var(--primary)]">${esc(D.about.title)}</h2>
+          <div class="mt-5 space-y-4 text-lg opacity-85 leading-relaxed">${paras()}</div>
+        </div>
+      </div>`,
+    // Full bleed: centred story, no photo
+    fullbleed: () => `
+      <div class="mx-auto max-w-2xl px-5 text-center">
+        <h2 class="text-3xl md:text-5xl text-[var(--primary)]">${esc(D.about.title)}</h2>
+        <div class="mt-6 space-y-5 text-xl leading-relaxed opacity-85">${paras()}</div>
+      </div>`,
+    // Editorial: heading in a narrow left column, story on the right
+    editorial: () => `
+      <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-[1fr_2fr] gap-10">
+        <h2 class="text-3xl md:text-5xl text-[var(--primary)]">${esc(D.about.title)}</h2>
+        <div class="space-y-5 text-lg leading-relaxed opacity-85">${paras()}</div>
+      </div>`,
+    // Organic: round photo, story beside it
+    organic: () => `
+      <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-12 items-center">
+        <div class="mx-auto w-full max-w-md">${figure(D.images.about, 'w-full aspect-square object-cover rounded-full', 'mt-3 text-xs opacity-70 text-center')}</div>
+        <div>
+          <h2 class="text-3xl md:text-4xl text-[var(--primary)]">${esc(D.about.title)}</h2>
+          <div class="mt-5 space-y-4 text-lg opacity-85 leading-relaxed">${paras()}</div>
+        </div>
+      </div>`,
+    // Bold: text panel and photo side by side
+    bold: () => `
+      <div class="mx-auto max-w-6xl grid md:grid-cols-2">
+        <div class="bg-[var(--surface)] px-5 md:px-14 py-14 md:py-20">
+          <h2 class="text-3xl md:text-5xl text-[var(--primary)]">${esc(D.about.title)}</h2>
+          <div class="mt-6 space-y-4 text-lg leading-relaxed">${paras()}</div>
+        </div>
+        <div>${figure(D.images.about, 'w-full h-full min-h-[360px] object-cover', 'px-5 py-3 text-xs opacity-70')}</div>
+      </div>`
+  };
+
+  // ---------- GALLERY: one function per layout ----------
+  const GALLERY = {
+    // Split: one large tile and smaller tiles around it
+    split: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Our work</h2>
+        <div class="mt-8 grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[200px] md:auto-rows-[240px]">
+          ${D.images.gallery.map((p, i) => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-2xl ${i === 0 ? 'col-span-2 md:row-span-2' : ''}">`).join('')}
+        </div>
+        ${galleryNote}
+      </div>`,
+    // Full bleed: horizontal strip you swipe through
+    fullbleed: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Our work</h2>
+      </div>
+      <div class="hscroll mt-8 flex gap-4 overflow-x-auto px-5 pb-4">
+        ${D.images.gallery.map(p => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" class="h-[400px] w-[80vw] max-w-[440px] flex-none object-cover rounded-xl">`).join('')}
+      </div>
+      <div class="mx-auto max-w-6xl px-5">${galleryNote}</div>`,
+    // Editorial: three tall portrait tiles
+    editorial: () => `
+      <div class="mx-auto max-w-6xl px-5 text-center">
+        <h2 class="text-3xl md:text-5xl text-[var(--primary)]">Our work</h2>
+      </div>
+      <div class="mx-auto max-w-6xl px-5 mt-10 grid md:grid-cols-3 gap-6">
+        ${D.images.gallery.slice(0, 3).map(p => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" class="w-full aspect-[3/4] object-cover">`).join('')}
+      </div>
+      <div class="mx-auto max-w-6xl px-5 text-center">${galleryNote}</div>`,
+    // Organic: two columns, the right one dropped down
+    organic: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Our work</h2>
+        <div class="mt-8 grid grid-cols-2 gap-4 md:gap-6">
+          ${D.images.gallery.map((p, i) => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" class="w-full aspect-[4/5] object-cover rounded-[24px] ${i % 2 ? 'mt-10' : ''}">`).join('')}
+        </div>
+        ${galleryNote}
+      </div>`,
+    // Bold: tight 2 by 2 grid of square photos
+    bold: () => `
+      <div class="mx-auto max-w-6xl px-5">
+        <h2 class="text-4xl md:text-6xl text-[var(--primary)] uppercase tracking-tight">Our work</h2>
+        <div class="mt-8 grid grid-cols-2 gap-3">
+          ${D.images.gallery.slice(0, 4).map(p => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy" decoding="async" class="w-full aspect-square object-cover">`).join('')}
+        </div>
+        ${galleryNote}
+      </div>`
+  };
+
+  // 4. Build the sections for this layout, then put them in the layout's order
+  put('hero', HERO[LY]());
+  put('services', SERVICES_VIEW[LY]());
+  put('about', ABOUT[LY]());
+  put('gallery', GALLERY[LY]());
+  const main = document.getElementById('top');
+  D.layout.order.forEach(id => main.appendChild(document.getElementById(id)));
+
+  // 5. Reviews block
   document.getElementById('ratingbig').innerHTML = D.rating ? `
     <p class="text-5xl font-bold text-[var(--primary)]">${esc(D.rating.score)} <span class="text-[var(--accent)]">★</span></p>
     <p class="mt-2 opacity-75">${D.rating.count ? `Average of ${esc(D.rating.count)} Google reviews` : 'Average Google rating'} · Source: Google</p>` : '';
 
-  // 9. FAQ accordions
+  // 6. FAQ accordions
   document.getElementById('faqlist').innerHTML = D.faq.map(f => `
     <details class="rounded-2xl bg-white border border-black/10 p-5 group">
       <summary class="cursor-pointer font-semibold list-none flex justify-between items-center">${esc(f.q)}<span class="text-[var(--accent)] group-open:rotate-45 transition text-xl">+</span></summary>
       <p class="mt-3 opacity-80">${esc(f.a)}</p>
     </details>`).join('');
 
-  // 10. Visit details
+  // 7. Visit details
   document.getElementById('visitinfo').innerHTML = `
     <p>${esc(D.visit.address)}</p>
     <p>Phone: <a class="underline" href="${TEL}">${esc(D.contact.phoneDisplay)}</a></p>
     <p>${D.visit.hours.map(esc).join('<br>')}</p>
     <p class="text-base opacity-85">${esc(D.visit.parking)}</p>`;
 
-  // 11. Closing call to action
+  // 8. Closing call to action
   document.getElementById('ctahead').textContent = D.cta.headline;
   document.getElementById('ctatext').textContent = D.cta.text;
   document.getElementById('ctabuttons').innerHTML = `
     <a href="${primaryHref}" class="rounded-full px-7 py-3 font-semibold text-white bg-[var(--primary)]">${esc(D.contact.ctaLabel)}</a>
     <a href="${TEL}" class="rounded-full px-7 py-3 font-semibold border-2 border-[var(--primary)] text-[var(--primary)]">Call ${esc(D.contact.phoneDisplay)}</a>`;
 
-  // 12. Footer
+  // 9. Footer
   document.getElementById('footname').textContent = D.business.name + ' · ' + D.business.area;
   document.getElementById('footcredit').textContent = `Concept demo prepared by InterSacks Digital for ${D.business.name}. Not the official website.`;
 </script>
