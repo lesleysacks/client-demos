@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Papillon Haarsorg | Hair salon in Wellington (concept demo)</title>
+<meta name="description" content="Book your hair appointment with La Papillon Haarsorg on WhatsApp or by phone. Concept demo prepared by InterSacks Digital.">
+<meta property="og:title" content="La Papillon Haarsorg | Hair salon in Wellington (concept demo)">
+<meta property="og:description" content="Book your hair appointment with La Papillon Haarsorg on WhatsApp or by phone. Concept demo prepared by InterSacks Digital.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body { font-family: var(--body-font); }
+  h1, h2, h3 { font-family: var(--head-font); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .ph { border: 2px dashed color-mix(in srgb, var(--primary) 35%, transparent); }
+  .badge { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
+</style>
+</head>
+<body class="bg-[var(--bg)] text-[var(--text)] antialiased">
+
+<!-- ============================================================
+     CONTENT DATA — edit everything in this block.
+     Text marked [confirm] or in a "placeholder" box is a stand-in.
+     Replace it with the real detail before sending to the business.
+     Colours: change the hex codes under "colors".
+     Phone numbers: use +27 format; the WhatsApp link is built from
+     the number in "contact.whatsappNumber" (27 + the number without 0).
+     ============================================================ -->
+<script>
+const DATA = {
+  "business": {
+    "name": "La Papillon Haarsorg",
+    "area": "Wellington"
+  },
+  "contact": {
+    "ctaLabel": "WhatsApp to book",
+    "phoneDisplay": "+27 61 465 0992",
+    "phoneTel": "+27614650992",
+    "whatsapp": "https://wa.me/27614650992"
+  },
+  "nav": [
+    [
+      "#services",
+      "Services"
+    ],
+    [
+      "#about",
+      "Our story"
+    ],
+    [
+      "#gallery",
+      "Our work"
+    ],
+    [
+      "#reviews",
+      "Reviews"
+    ],
+    [
+      "#faq",
+      "FAQ"
+    ],
+    [
+      "#visit",
+      "Visit"
+    ]
+  ],
+  "hero": {
+    "eyebrow": "Hair and beauty",
+    "headline": "Hair care that feels like a treat.",
+    "subhead": "Friendly, professional hair care in Wellington. Book your visit on WhatsApp."
+  },
+  "rating": {
+    "score": "4.8",
+    "count": null
+  },
+  "services": [
+    {
+      "name": "Cut & style",
+      "desc": "Consultation, cut and finish, styled to suit you.",
+      "price": "R[confirm]"
+    },
+    {
+      "name": "Colour & highlights",
+      "desc": "Full colour, highlights or balayage.",
+      "price": "R[confirm]"
+    },
+    {
+      "name": "Blow-dry",
+      "desc": "Smooth, shiny blow-dry for everyday or occasions.",
+      "price": "R[confirm]"
+    },
+    {
+      "name": "Treatments",
+      "desc": "Conditioning and repair treatments for healthier hair.",
+      "price": "R[confirm]"
+    },
+    {
+      "name": "Bridal & occasions",
+      "desc": "Hair for weddings, matric dances and events.",
+      "price": "R[confirm]"
+    },
+    {
+      "name": "Consultation",
+      "desc": "Talk through your hair goals before you book.",
+      "price": "Free"
+    }
+  ],
+  "about": {
+    "title": "Our story",
+    "paragraphs": [
+      "La Papillon Haarsorg is a Wellington hair salon. This page is a concept demo. Replace this with the salon's own story, the team and what makes the salon different. [confirm]"
+    ]
+  },
+  "images": {
+    "hero": "Hero photo: salon interior or stylist at work (1600×1800)",
+    "about": "Photo of the team or salon (1200×1000)",
+    "gallery": [
+      "Salon interior, wide shot (1600×1000)",
+      "Stylist at work (1000×1000)",
+      "Colour or styling close-up (1000×1000)",
+      "Salon front or entrance (1000×1000)"
+    ]
+  },
+  "faq": [
+    {
+      "q": "How do I book?",
+      "a": "Message us on WhatsApp or call. [confirm booking process]"
+    },
+    {
+      "q": "Where are you?",
+      "a": "Wellington. [confirm street address and parking]"
+    },
+    {
+      "q": "Do you take walk-ins?",
+      "a": "[confirm walk-in policy]"
+    }
+  ],
+  "visit": {
+    "address": "Wellington [confirm street address]",
+    "hours": [
+      "Mon – Fri: [confirm]",
+      "Sat: [confirm]",
+      "Sun: [confirm]"
+    ],
+    "parking": "[confirm parking details]"
+  },
+  "cta": {
+    "headline": "Ready for your next visit?",
+    "text": "Message us on WhatsApp or call to book. We'll reply as soon as we can."
+  },
+  "colors": {
+    "bg": "#FBF7FA",
+    "text": "#2E1A31",
+    "primary": "#5B2A5E",
+    "accent": "#C77B8B",
+    "surface": "#EFE6F2"
+  },
+  "fonts": {
+    "heading": "Cormorant Garamond",
+    "body": "Nunito"
+  }
+};
+</script>
+
+<header class="sticky top-0 z-50 bg-[var(--bg)]/95 backdrop-blur border-b border-black/5">
+  <nav class="mx-auto max-w-6xl px-5 py-4 flex items-center justify-between gap-4" aria-label="Main">
+    <a href="#top" id="brand" class="text-lg font-semibold text-[var(--primary)]"></a>
+    <div id="navlinks" class="hidden md:flex gap-7 text-sm font-medium"></div>
+    <div class="flex items-center gap-3">
+      <a id="navcta" class="hidden sm:inline-flex rounded-full px-5 py-2 text-sm font-semibold text-white bg-[var(--primary)] hover:opacity-90"></a>
+      <details class="md:hidden relative">
+        <summary class="list-none cursor-pointer rounded-md border border-black/15 px-3 py-2 text-sm font-medium">Menu</summary>
+        <div id="mobilemenu" class="absolute right-0 mt-3 w-60 rounded-2xl bg-white shadow-xl p-5 flex flex-col gap-3 text-sm"></div>
+      </details>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <section id="hero" class="mx-auto max-w-6xl px-5 pt-12 pb-16 md:pt-20 md:pb-24 grid md:grid-cols-2 gap-12 items-center"></section>
+  <section id="services" class="bg-[var(--surface)] py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Services</h2>
+      <p class="mt-3 max-w-2xl opacity-80">Service names and prices are placeholders. Confirm them with the salon before sending this demo.</p>
+      <div id="servicegrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+  <section id="about" class="mx-auto max-w-6xl px-5 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+    <div class="rounded-3xl ph min-h-[300px] flex items-center justify-center p-8 text-center" id="aboutimg"></div>
+    <div>
+      <h2 class="text-3xl md:text-4xl text-[var(--primary)]" id="abouttitle"></h2>
+      <div id="aboutbody" class="mt-5 space-y-4 text-lg opacity-85 leading-relaxed"></div>
+    </div>
+  </section>
+  <section id="gallery" class="mx-auto max-w-6xl px-5 pb-16 md:pb-24">
+    <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Our work</h2>
+    <div id="gallerygrid" class="mt-8 grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  </section>
+  <section id="reviews" class="bg-[var(--surface)] py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5">
+      <h2 class="text-3xl md:text-4xl text-[var(--primary)]">What clients say</h2>
+      <div id="ratingbig" class="mt-6"></div>
+      <div class="ph mt-8 rounded-2xl p-8 text-center">
+        <span class="badge">Placeholder</span>
+        <p class="mt-4 font-semibold">Add two or three real Google review quotes here.</p>
+        <p class="mt-2 text-sm opacity-75">Use the reviewer's first name only, and quote the wording exactly. Do not invent testimonials.</p>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="mx-auto max-w-3xl px-5 py-16 md:py-24">
+    <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Questions</h2>
+    <div id="faqlist" class="mt-8 space-y-3"></div>
+  </section>
+  <section id="visit" class="bg-[var(--primary)] text-white py-16 md:py-24">
+    <div class="mx-auto max-w-6xl px-5 grid md:grid-cols-2 gap-12">
+      <div>
+        <h2 class="text-3xl md:text-4xl">Visit us</h2>
+        <div id="visitinfo" class="mt-6 space-y-3 text-lg"></div>
+      </div>
+      <div class="rounded-3xl bg-white/10 min-h-[260px] flex items-center justify-center p-8 text-center">
+        <div><span class="badge">Placeholder</span><p class="mt-4">Map embed or photo of the salon front goes here.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="book" class="mx-auto max-w-4xl px-5 py-16 md:py-24 text-center">
+    <h2 class="text-3xl md:text-4xl text-[var(--primary)]" id="ctahead"></h2>
+    <p class="mt-4 text-lg opacity-80" id="ctatext"></p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3" id="ctabuttons"></div>
+  </section>
+</main>
+
+<footer class="border-t border-black/10 py-10">
+  <div class="mx-auto max-w-6xl px-5 flex flex-col md:flex-row justify-between gap-4 text-sm opacity-80">
+    <p id="footname" class="font-semibold"></p>
+    <p id="footcredit"></p>
+  </div>
+</footer>
+
+<script>
+  const D = DATA;
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const root = document.documentElement.style;
+
+  // 1. Colours and fonts come from DATA.colors and DATA.fonts
+  root.setProperty('--bg', D.colors.bg);
+  root.setProperty('--text', D.colors.text);
+  root.setProperty('--primary', D.colors.primary);
+  root.setProperty('--accent', D.colors.accent);
+  root.setProperty('--surface', D.colors.surface);
+  root.setProperty('--head-font', `'${D.fonts.heading}', serif`);
+  root.setProperty('--body-font', `'${D.fonts.body}', sans-serif`);
+
+  // 2. Links: the main booking button uses WhatsApp when the salon has a mobile number, otherwise it calls
+  const WA = D.contact.whatsapp;
+  const TEL = `tel:${D.contact.phoneTel}`;
+  const primaryHref = WA || TEL;
+
+  // 3. Header
+  document.getElementById('brand').textContent = D.business.name;
+  document.getElementById('navlinks').innerHTML = D.nav.map(([href, label]) =>
+    `<a href="${href}" class="hover:text-[var(--accent)]">${esc(label)}</a>`).join('');
+  document.getElementById('mobilemenu').innerHTML = D.nav.map(([href, label]) =>
+    `<a href="${href}">${esc(label)}</a>`).join('') +
+    `<a href="${primaryHref}" class="mt-2 rounded-full px-4 py-2 text-center font-semibold text-white bg-[var(--primary)]">${esc(D.contact.ctaLabel)}</a>`;
+  const navcta = document.getElementById('navcta');
+  navcta.textContent = D.contact.ctaLabel;
+  navcta.href = primaryHref;
+
+  // 4. Hero
+  const ratingPill = D.rating ? `
+    <div class="mt-8 inline-flex items-center gap-3 rounded-full bg-[var(--surface)] px-5 py-2 text-sm">
+      <span class="text-[var(--accent)] text-lg" aria-hidden="true">★</span>
+      <span><strong>${esc(D.rating.score)}</strong> ${D.rating.count ? `from ${esc(D.rating.count)} Google reviews` : 'on Google'}</span>
+    </div>` : '';
+  document.getElementById('hero').innerHTML = `
+    <div>
+      <p class="text-xs uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">${esc(D.hero.eyebrow)}</p>
+      <h1 class="mt-4 text-4xl md:text-6xl leading-tight text-[var(--primary)]">${esc(D.hero.headline)}</h1>
+      <p class="mt-5 text-lg md:text-xl opacity-80 max-w-xl">${esc(D.hero.subhead)}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="${primaryHref}" class="rounded-full px-6 py-3 font-semibold text-white bg-[var(--primary)] hover:opacity-90">${esc(D.contact.ctaLabel)}</a>
+        <a href="${TEL}" class="rounded-full px-6 py-3 font-semibold border-2 border-[var(--primary)] text-[var(--primary)]">Call ${esc(D.contact.phoneDisplay)}</a>
+      </div>
+      ${ratingPill}
+    </div>
+    <div class="rounded-3xl ph aspect-[4/5] flex items-center justify-center p-8 text-center">
+      <div>
+        <span class="badge">Placeholder</span>
+        <p class="mt-4 font-semibold">${esc(D.images.hero)}</p>
+      </div>
+    </div>`;
+
+  // 5. Services. Each card shows a placeholder price until the salon confirms it.
+  document.getElementById('servicegrid').innerHTML = D.services.map(s => `
+    <article class="rounded-2xl bg-white p-6 shadow-sm border border-black/5">
+      <h3 class="text-xl text-[var(--primary)]">${esc(s.name)}</h3>
+      <p class="mt-2 opacity-75">${esc(s.desc)}</p>
+      <p class="mt-4 font-semibold">${esc(s.price)} <span class="badge">Placeholder</span></p>
+    </article>`).join('');
+
+  // 6. About
+  document.getElementById('abouttitle').textContent = D.about.title;
+  document.getElementById('aboutbody').innerHTML = D.about.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
+  document.getElementById('aboutimg').innerHTML = `<div><span class="badge">Placeholder</span><p class="mt-4 font-semibold">${esc(D.images.about)}</p></div>`;
+
+  // 7. Gallery tiles
+  document.getElementById('gallerygrid').innerHTML = D.images.gallery.map(g => `
+    <div class="ph rounded-2xl aspect-square flex items-center justify-center p-4 text-center text-sm">
+      <span>${esc(g)}</span>
+    </div>`).join('');
+
+  // 8. Reviews block
+  document.getElementById('ratingbig').innerHTML = D.rating ? `
+    <p class="text-5xl font-bold text-[var(--primary)]">${esc(D.rating.score)} <span class="text-[var(--accent)]">★</span></p>
+    <p class="mt-2 opacity-75">${D.rating.count ? `Average of ${esc(D.rating.count)} Google reviews` : 'Average Google rating'} · Source: Google</p>` : '';
+
+  // 9. FAQ accordions
+  document.getElementById('faqlist').innerHTML = D.faq.map(f => `
+    <details class="rounded-2xl bg-white border border-black/10 p-5 group">
+      <summary class="cursor-pointer font-semibold list-none flex justify-between items-center">${esc(f.q)}<span class="text-[var(--accent)] group-open:rotate-45 transition text-xl">+</span></summary>
+      <p class="mt-3 opacity-80">${esc(f.a)}</p>
+    </details>`).join('');
+
+  // 10. Visit details
+  document.getElementById('visitinfo').innerHTML = `
+    <p>${esc(D.visit.address)}</p>
+    <p>Phone: <a class="underline" href="${TEL}">${esc(D.contact.phoneDisplay)}</a></p>
+    <p>${D.visit.hours.map(esc).join('<br>')}</p>
+    <p class="text-base opacity-85">${esc(D.visit.parking)}</p>`;
+
+  // 11. Closing call to action
+  document.getElementById('ctahead').textContent = D.cta.headline;
+  document.getElementById('ctatext').textContent = D.cta.text;
+  document.getElementById('ctabuttons').innerHTML = `
+    <a href="${primaryHref}" class="rounded-full px-7 py-3 font-semibold text-white bg-[var(--primary)]">${esc(D.contact.ctaLabel)}</a>
+    <a href="${TEL}" class="rounded-full px-7 py-3 font-semibold border-2 border-[var(--primary)] text-[var(--primary)]">Call ${esc(D.contact.phoneDisplay)}</a>`;
+
+  // 12. Footer
+  document.getElementById('footname').textContent = D.business.name + ' · ' + D.business.area;
+  document.getElementById('footcredit').textContent = `Concept demo prepared by InterSacks Digital for ${D.business.name}. Not the official website.`;
+</script>
+</body>
+</html>
