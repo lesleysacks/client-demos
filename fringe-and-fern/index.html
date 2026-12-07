@@ -222,6 +222,72 @@ const DATA = {
       "faq",
       "book"
     ]
+  },
+  "pricing": {
+    "note": "Prices as listed on the salon's Fresha booking page. Confirm before sending.",
+    "bookUrl": "https://www.fresha.com/a/fringe-fern-hair-and-beauty-salon-wellington-64-church-street-x5b8k2r8/booking?configToken=3zvmp0jpj&pId=3123496&sl=3zvmp0jpj&cartId=15a718dd-59d9-4646-be8a-1d1cd0117257",
+    "groups": [
+      {
+        "name": "Haircuts and blow-dries",
+        "items": [
+          {
+            "name": "Blow-dry, short hair",
+            "meta": "1 hour",
+            "price": "R200"
+          },
+          {
+            "name": "Pensioner blow-dry",
+            "meta": "1 hour",
+            "price": "R150"
+          },
+          {
+            "name": "Ladies' haircut",
+            "meta": "1 hour 15 min",
+            "price": "from R250"
+          },
+          {
+            "name": "Pensioner ladies' haircut",
+            "meta": "1 hour",
+            "price": "R170"
+          },
+          {
+            "name": "Girls' haircut (under 13)",
+            "meta": "1 hour 10 min",
+            "price": "R180"
+          }
+        ]
+      },
+      {
+        "name": "Hair colour",
+        "items": [
+          {
+            "name": "Root colour / regrowth",
+            "meta": "1 hour 45 min. Does not include blow-dry.",
+            "price": "from R350"
+          }
+        ]
+      },
+      {
+        "name": "Brows and lashes",
+        "items": [
+          {
+            "name": "Brow wax",
+            "meta": "20 min. Tint not included.",
+            "price": "R100"
+          },
+          {
+            "name": "Brow wax and tint",
+            "meta": "40 min. Female only.",
+            "price": "R180 (was R200)"
+          },
+          {
+            "name": "Brow lamination and lash lift combo",
+            "meta": "1 hour 30 min. Female only. Includes brow lamination, tint, shape and wax, plus lash lift and tint.",
+            "price": "R700 (was R800)"
+          }
+        ]
+      }
+    ]
   }
 };
 </script>
@@ -573,7 +639,29 @@ const DATA = {
 
   // 4. Build the sections for this layout, then put them in the layout's order
   put('hero', HERO[LY]());
-  put('services', SERVICES_VIEW[LY]());
+  // Pricing list, used only where DATA.pricing is set (taken from the salon's own booking page)
+  const PRICING_VIEW = () => `
+    <div class="mx-auto max-w-4xl px-5">
+      <h2 class="text-3xl md:text-4xl text-[var(--primary)]">Prices</h2>
+      <p class="mt-3 max-w-2xl opacity-80">${esc(D.pricing.note)}</p>
+      <div class="mt-10 space-y-10">
+        ${D.pricing.groups.map(g => `
+          <div>
+            <h3 class="text-sm uppercase tracking-[0.2em] font-semibold text-[var(--accent)]">${esc(g.name)}</h3>
+            <div class="mt-3 divide-y divide-black/10 border-y border-black/10">
+              ${g.items.map(i => `
+                <div class="py-4 flex justify-between gap-6 items-start">
+                  <div><p class="font-semibold text-[var(--primary)]">${esc(i.name)}</p><p class="text-sm opacity-70">${esc(i.meta)}</p></div>
+                  <p class="font-semibold whitespace-nowrap">${esc(i.price)}</p>
+                </div>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="mt-10">
+        <a href="${esc(D.pricing.bookUrl)}" target="_blank" rel="noopener" class="inline-flex rounded-full px-6 py-3 font-semibold border-2 border-[var(--primary)] text-[var(--primary)]">Book online on Fresha</a>
+      </div>
+    </div>`;
+  put('services', D.pricing ? PRICING_VIEW() : SERVICES_VIEW[LY]());
   put('about', ABOUT[LY]());
   put('gallery', GALLERY[LY]());
   const main = document.getElementById('top');
