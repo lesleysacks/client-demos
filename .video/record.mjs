@@ -62,12 +62,16 @@ await step('artists', async () => {
   await page.keyboard.press('Escape'); await wait(800);
 });
 await step('videos', async () => {
-  await cap('06', '26 music videos play right on the site');
+  await cap('06', '26 music videos, sorted by YouTube views');
   await scrollToSel('#videos'); await wait(800);
-  await clickEl(page.locator('#videos .poster')); await wait(7000);
-  await cap('06', 'Filter by artist, sorted by YouTube views');
-  await clickEl(page.locator('#videos .chip', { hasText: 'KAY_MEDUSA' })); await wait(1500);
-  await clickEl(page.locator('#videos .pl').first()); await wait(5000);
+  const pb = await page.locator('#videos .poster').boundingBox(); if (pb) await moveTo(pb.x + pb.width / 2, pb.y + pb.height / 2, 30);
+  await wait(1800);
+  await page.locator('#videos .playlist').evaluate(el => el.scrollTo({ top: 600, behavior: 'smooth' })); await wait(1600);
+  await page.locator('#videos .playlist').evaluate(el => el.scrollTo({ top: 0, behavior: 'smooth' })); await wait(1000);
+  await cap('06', 'Filter by artist: each video plays right on the site');
+  await clickEl(page.locator('#videos .chip', { hasText: 'KAY_MEDUSA' })); await wait(1800);
+  await clickEl(page.locator('#videos .chip', { hasText: 'YOUNG OG CPT' })); await wait(1800);
+  await clickEl(page.locator('#videos .chip', { hasText: 'LUDA G' })); await wait(1800);
 });
 await step('shows', async () => { await cap('07', 'Shows sort themselves into upcoming and past'); await scrollToSel('#shows'); await wait(1200); await moveTo(700, 500, 25); await wait(2000); });
 await step('merch', async () => {
