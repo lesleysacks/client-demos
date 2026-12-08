@@ -38,6 +38,9 @@
   - Change a price: edit the number in "merch" (no R, no spaces).
   - Add the phone number: "phone" in "contact". WhatsApp buttons switch on by themselves.
   - Booking requests go to "bookingWhatsApp" on WhatsApp. Leave it "" to send them by email.
+  - Emails: the site SHOWS "generalEmail" and "bookingsEmail" (the GOAT Records addresses),
+      but every email button and form actually sends to "sendEmailsTo". When the
+      goatrecords.co.za mailboxes are live, set "sendEmailsTo" to "" and mail goes to them.
   =============================================================================
 -->
 <style>
@@ -434,6 +437,7 @@
     "contact": {
       "generalEmail": "info@goatrecords.co.za",
       "bookingsEmail": "bookings@goatrecords.co.za",
+      "sendEmailsTo": "justinbeukes88@gmail.com",
       "phone": "",
       "bookingWhatsApp": "076 587 0772",
       "hours": [["Mon – Fri", "9:00 – 18:00"], ["Saturday", "10:00 – 14:00"], ["Sunday", "Closed"]]
@@ -579,6 +583,7 @@ const IMG_BASE = 'https://lesleysacks.github.io/client-demos/goat-records/';
 const img = p => (p && p.startsWith('img/')) ? IMG_BASE + p : p;
 const L = DATA.label, C = L.contact;
 const waNum = (C.phone || '').replace(/\D/g, '').replace(/^0/, '27');
+const mailGeneral = C.sendEmailsTo || C.generalEmail, mailBookings = C.sendEmailsTo || C.bookingsEmail;
 const bookWa = (C.bookingWhatsApp || '').replace(/\D/g, '').replace(/^0/, '27');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rand = n => 'R' + Number(n).toLocaleString('en-ZA').replace(/\s/g, ',');
@@ -880,7 +885,7 @@ function Bag({ bag, setBag, close, toast }){
   const total = bag.reduce((s, x) => s + x.price * x.qty, 0);
   const upd = (i, d) => setBag(b => b.map((x, j) => j === i ? { ...x, qty: Math.max(0, x.qty + d) } : x).filter(x => x.qty > 0));
   const text = 'Hi GOAT Records, I would like to order:\n' + bag.map(x => `- ${x.qty} x ${x.name} (${x.size}) ${rand(x.price * x.qty)}`).join('\n') + `\nTotal: ${rand(total)}`;
-  const send = () => { location.href = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}` : `mailto:${C.generalEmail}?subject=${encodeURIComponent('Merch order')}&body=${encodeURIComponent(text)}`; toast('Opening ' + (waNum ? 'WhatsApp' : 'your email app') + '…'); };
+  const send = () => { location.href = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(text)}` : `mailto:${mailGeneral}?subject=${encodeURIComponent('Merch order')}&body=${encodeURIComponent(text)}`; toast('Opening ' + (waNum ? 'WhatsApp' : 'your email app') + '…'); };
   return html`<${Fragment}><div class="scrim" style="z-index:125" onClick=${close}></div>
     <aside class="drawer" role="dialog" aria-modal="true" aria-label="Order list">
       <header><h3>Order list</h3><button class="x" style="position:static" onClick=${close} aria-label="Close">×</button></header>
@@ -935,7 +940,7 @@ function Booking({ preset }){
   const send = () => { const m = ok[2](); setErr(m); if(m) return;
     const body = `Name: ${v.name}\nEmail: ${v.email}\nEvent type: ${v.type}\nArtist: ${v.artist}\nDate: ${v.date || '-'}\nBudget: ${v.budget || '-'}\nVenue: ${v.venue || '-'}\n\n${v.msg}`;
     if(bookWa) window.open(`https://wa.me/${bookWa}?text=${encodeURIComponent('Hi GOAT Records, booking request:\n\n' + body)}`, '_blank', 'noopener');
-    else location.href = `mailto:${C.bookingsEmail}?subject=${encodeURIComponent('Booking request — ' + v.type + ' — ' + v.artist)}&body=${encodeURIComponent(body)}`;
+    else location.href = `mailto:${mailBookings}?subject=${encodeURIComponent('Booking request — ' + v.type + ' — ' + v.artist)}&body=${encodeURIComponent(body)}`;
     setStep(3); };
   return html`<section id="bookings" style="background:color-mix(in srgb,var(--bg-2) 70%,transparent)"><div class="wrap book">
     <div data-reveal="left"><span class="eyebrow">Bookings</span><${Split} text="Bring GOAT to your stage"/>
@@ -969,9 +974,9 @@ function Contact(){
   return html`<section id="contact"><div class="wrap">
     <div class="head" data-reveal="up"><div><span class="eyebrow">Get in touch</span><${Split} text="Contact"/></div></div>
     <div class="contact" data-reveal="up">
-      <div><h3>GENERAL</h3><p><a href=${'mailto:' + C.generalEmail}>${C.generalEmail}</a></p>
+      <div><h3>GENERAL</h3><p><a href=${'mailto:' + mailGeneral + '?subject=' + encodeURIComponent('Enquiry via GOAT Records website')}>${C.generalEmail}</a></p>
         ${C.phone && html`<p><a href=${'tel:+' + waNum}>${C.phone}</a></p><p><a href=${'https://wa.me/' + waNum} target="_blank" rel="noopener">WhatsApp us →</a></p>`}</div>
-      <div><h3>BOOKINGS</h3><p><a href=${'mailto:' + C.bookingsEmail}>${C.bookingsEmail}</a></p><p>Replies within 48 hours</p></div>
+      <div><h3>BOOKINGS</h3><p><a href=${'mailto:' + mailBookings + '?subject=' + encodeURIComponent('Booking enquiry via GOAT Records website')}>${C.bookingsEmail}</a></p><p>Replies within 48 hours</p></div>
       <div><h3>OFFICE HOURS</h3>${C.hours.map(x => html`<p>${x[0]}: ${x[1]}</p>`)}<p>${L.location}</p></div>
       <div><h3>FOLLOW</h3><div class="socials">${L.socials.map(s => s.url ? html`<a href=${s.url} target="_blank" rel="noopener">${s.name} ${s.handle}</a>` : html`<span>${s.name} ${s.handle}</span>`)}</div></div>
     </div></div></section>`;
